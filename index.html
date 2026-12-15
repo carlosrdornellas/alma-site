@@ -4,166 +4,289 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ALMA Energia</title>
-<meta name="claude:search" content="Site institucional de uma página de uma consultoria boutique em energia: regulação, mercados, transição energética e capacitação no setor elétrico. Fundo escuro com detalhes em verde-oliva, foto de linhas de transmissão ao entardecer, frentes de atuação, casos de referência, perfil do fundador com linha do tempo e contato. Também chamado de landing page ou site de consultor.">
-<meta name="description" content="ALMA Energia, consultoria boutique em energia: regulação, mercados, estratégia e transição energética com atenção sênior em cada engajamento.">
+<meta name="claude:search" content="Site institucional de uma página de uma consultoria boutique em energia: regulação, mercados, transição energética e capacitação no setor elétrico. Abertura escura em tela cheia com ilustração de torres de transmissão ao entardecer, perfis de cliente em abas, formatos de contratação, casos, parcerias, perfil do fundador e formulário de contato. Também chamado de landing page ou site de consultor.">
+<meta name="description" content="ALMA Energia, consultoria boutique em regulação, mercados e estratégia no setor elétrico brasileiro. Estudos, pareceres, modelagem e contribuições a consultas públicas com atenção sênior.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#141d26;--panel:#1b2631;--ink:#eef2f5;--soft:#a9b6c2;--green:#7fa823;--olive:#56761a;--orange:#f5821f;--line:#2a3845}
+:root{color-scheme:dark;--bg:#111a22;--bg2:#0c1319;--panel:#18232d;--ink:#eef2f5;--soft:#a3b0bd;--green:#8bb82a;--olive:#56761a;--orange:#f5821f;--line:#263441}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Unbounded,Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
-h2{font-size:clamp(26px,3.2vw,38px);margin-bottom:12px}
-h3{font-size:16px;line-height:1.3;margin-bottom:8px;color:var(--green)}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.08;margin:0;font-weight:600}
+h2{font-size:clamp(28px,3.4vw,44px);margin-bottom:14px;max-width:22ch}
+h3{font-size:17px;line-height:1.3;margin-bottom:8px}
 p{margin:0 0 12px}
 a{color:inherit}
 img{max-width:100%;display:block}
-a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.band{padding-block:clamp(44px,6vw,90px);padding-inline:max(5vw,16px)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.band{padding-block:clamp(56px,7vw,112px);padding-inline:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
-.lead{font-size:clamp(17px,1.4vw,19px);color:var(--soft);max-width:64ch}
-.tag{display:inline-block;border:1px solid var(--green);color:var(--green);font-size:13px;font-weight:600;padding:3px 10px;border-radius:4px;margin-bottom:18px}
-
-header{position:sticky;top:0;z-index:5;background:rgba(20,29,38,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
-header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.logo{background:#fff;border-radius:8px;padding:5px 10px}
-.logo img{height:38px;width:auto}
-nav{display:flex;gap:2px;flex-wrap:wrap}
-nav a{text-decoration:none;font-weight:600;font-size:15px;padding:11px 12px;border-radius:8px;color:var(--ink)}
-nav a:hover{background:var(--panel)}
-nav a.cta{background:var(--olive)}
-nav a.cta:hover{background:var(--green)}
-
-.hero{padding-bottom:0}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch}
-.hero h1{font-size:clamp(36px,5vw,56px);margin-bottom:22px}
-.hero .txt{padding-bottom:clamp(28px,4vw,56px);align-self:center}
-.photo{border-radius:16px 16px 0 0;overflow:hidden;min-height:340px;background:url(torres.jpg) center 70%/cover}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none}
-.btn.p{background:var(--olive)}.btn.p:hover{background:var(--green)}
-.btn.s{border:2px solid var(--line)}.btn.s:hover{border-color:var(--soft)}
-.facts{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
-.facts .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.facts div div{padding:24px 16px 24px 0}
-.facts b{display:block;font:600 clamp(26px,3vw,38px)/1 Unbounded,sans-serif;color:var(--orange)}
-.facts span{display:block;margin-top:10px;color:var(--soft);font-size:15px;line-height:1.4}
-
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:start}
-.fronts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.lead{font-size:clamp(17px,1.4vw,20px);color:var(--soft);max-width:62ch}
+.alt{background:var(--bg2)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
 .card p{color:var(--soft);font-size:16px;margin:0}
+.grid{display:grid;gap:16px;margin-top:36px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.p{background:var(--orange);color:#1b1007}.btn.p:hover{background:#ff9640}
+.btn.s{border:1.5px solid rgba(255,255,255,.35);color:#fff;background:rgba(10,16,22,.35)}.btn.s:hover{border-color:#fff}
+
+header{position:fixed;inset:0 0 auto;z-index:9;padding:12px max(5vw,16px);transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+header.on{background:rgba(12,19,25,.92);backdrop-filter:blur(10px);border-color:var(--line)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{background:#fff;border-radius:10px;padding:5px 10px;flex:none}
+.logo img{height:36px;width:auto}
+nav{display:flex;gap:2px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+nav a{text-decoration:none;font-weight:500;font-size:15px;padding:11px 12px;border-radius:999px;color:#fff}
+nav a:hover{background:rgba(255,255,255,.08)}
+nav a.btn{padding:0 18px;min-height:44px;margin-left:6px;color:#1b1007}
+
+.hero{position:relative;min-height:min(100vh,860px);display:flex;align-items:flex-end;padding-top:120px;padding-bottom:clamp(40px,6vw,80px);overflow:hidden;background:#0d1620}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;width:100%}
+.hero h1{font-size:clamp(38px,6vw,76px);max-width:14ch;margin-bottom:22px;font-weight:700}
+.hero .lead{color:#d5dde6;max-width:54ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:34px;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:8px;font-size:14px;color:#e3e9ef;background:rgba(10,16,22,.55);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px}
+.chips li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange);flex:none}
+
+.facts{background:var(--bg2);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.facts .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts .f{padding:30px 20px 30px 0;border-right:1px solid var(--line)}
+.facts .f:last-child{border:0}
+.facts .f+.f{padding-left:20px}
+.facts b{display:block;font:600 clamp(28px,3.2vw,42px)/1 Unbounded,sans-serif;color:var(--orange)}
+.facts span{display:block;margin-top:10px;color:var(--soft);font-size:15px;line-height:1.4}
+.trail{padding:22px max(5vw,16px);border-bottom:1px solid var(--line)}
+.trail .in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 34px}
+.trail small{font-size:14px;color:var(--soft)}
+.trail b{font:600 clamp(15px,1.5vw,19px) Unbounded,sans-serif;color:#c6d0d9}
+
+.fr .card{display:flex;flex-direction:column;gap:6px}
+.fr .card i{display:block;width:44px;height:44px;border-radius:12px;background:rgba(139,184,42,.14);margin-bottom:12px;position:relative}
+.fr .card i::after{content:"";position:absolute;inset:14px;border-radius:50%;border:3px solid var(--green)}
+.fr .card:nth-child(2) i::after{border-radius:3px}
+.fr .card:nth-child(3) i::after{border-color:var(--orange)}
+.fr .card:nth-child(4) i::after{border-radius:3px;border-color:var(--orange)}
 .segs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
-.segs li{border:1px solid var(--olive);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink)}
-.small{color:var(--soft);font-size:15px;margin-top:22px}
+.segs li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--soft)}
 
-.alt{background:#101820}
-.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
-.why .card{border-color:var(--olive)}
-.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;border-top:1px solid var(--line)}
-.ways div{padding:18px 18px 0 0}
-.ways b{display:block;font-weight:600}
-.ways span{color:var(--soft);font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:34px}
+.tabs button{font:500 15px Inter,sans-serif;color:var(--soft);background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 18px;min-height:46px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#10170a;font-weight:600}
+.pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);margin-top:26px;align-items:start}
+.pane h3{font-size:clamp(20px,2vw,26px)}
+.pane ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pane li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px 18px 52px;position:relative;font-size:16px}
+.pane li::before{content:"?";position:absolute;left:16px;top:16px;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#1b1007;font:700 14px/24px Inter,sans-serif;text-align:center}
 
-.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+.why .card{background:transparent;border-color:var(--olive)}
+.why h3{color:var(--green)}
+
+.hire .card{display:flex;flex-direction:column;gap:10px}
+.hire .card small{color:var(--orange);font-weight:600;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:2px solid var(--olive)}
+.steps div{padding:18px 18px 0 0;position:relative}
+.steps div::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--green);border:3px solid var(--bg2)}
+.steps b{display:block;font-weight:600}
+.steps span{color:var(--soft);font-size:15px}
+
 .cases .card{border-left:4px solid var(--green)}
 
-.bio{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.bio img{border-radius:14px;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.pt .card{display:flex;flex-direction:column;gap:10px}
+.pt .card small{color:var(--green);font-weight:600;font-size:14px}
+.pt ul{margin:4px 0 0;padding-left:18px;color:var(--soft);font-size:16px}
+.pt a.more{margin-top:auto;padding-top:10px;font-weight:600;color:var(--orange);text-decoration:none}
+.pt a.more:hover{text-decoration:underline}
+
+.bio{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.bio img{border-radius:20px;width:100%;height:auto;background:#3a414b;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.bio figure{margin:0;position:sticky;top:96px}
+.bio figcaption{margin-top:12px;font-size:14px;color:var(--soft)}
 .tl{margin-top:26px;display:grid;gap:9px}
 .row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:14px;align-items:center}
 .row .n{font-weight:600;line-height:1.3;font-size:15px}
 .row .n small{display:block;font-weight:400;color:var(--soft);font-size:13px}
-.trk{position:relative;height:30px;background:#202d39;border-radius:6px}
-.bar{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--olive);font-size:13px;font-weight:600;display:flex;align-items:center;padding:0 8px;white-space:nowrap}
+.trk{position:relative;height:30px;background:#1c2833;border-radius:8px}
+.bar{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--olive);font-size:13px;font-weight:600;display:flex;align-items:center;padding:0 8px;white-space:nowrap}
 .bar.now{background:var(--orange);color:#1a1205}
 .axis{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:14px;font-size:13px;color:var(--soft)}
 .axis div{display:flex;justify-content:space-between}
-ul.l{list-style:none;padding:0;margin:22px 0 0;columns:2;column-gap:32px}
+ul.l{list-style:none;padding:0;margin:24px 0 0;columns:2;column-gap:32px}
 ul.l li{padding:10px 0;border-top:1px solid var(--line);break-inside:avoid;font-size:15px}
 
-.contact{background:var(--olive)}
-.contact .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
-.contact h2{font-size:clamp(28px,3.6vw,44px)}
-.contact .lead{color:#e8f0d6}
-.cbox{background:var(--bg);border-radius:16px;padding:26px;display:grid;gap:16px}
-.cbox small{color:var(--soft);font-size:14px;display:block}
-.cbox a{font-weight:600;overflow-wrap:anywhere}
-footer{background:#0d141a;color:var(--soft);font-size:14px;padding:22px max(5vw,16px)}
+.contact{background:linear-gradient(160deg,#1d2a10,#111a22 60%)}
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.contact h2{font-size:clamp(30px,3.8vw,48px)}
+.cinfo{display:grid;gap:16px;margin-top:28px}
+.cinfo small{color:var(--soft);font-size:14px;display:block}
+.cinfo a{font-weight:600;overflow-wrap:anywhere;text-decoration:none}
+.cinfo a:hover{text-decoration:underline}
+form{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+form .w{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--soft)}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:#0f171e;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--green);outline:none}
+form .btn{justify-self:start}
+#ok{grid-column:1/-1;color:var(--green);font-size:15px;margin:0;min-height:1em}
+footer{background:#080d11;color:var(--soft);font-size:14px;padding:26px max(5vw,16px)}
 footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-@media(max-width:960px){
- .hero .in,.split,.contact .in{grid-template-columns:minmax(0,1fr)}
- .why,.ways,.facts .in{grid-template-columns:repeat(2,minmax(0,1fr))}
- .photo{min-height:260px}
+@media(max-width:1000px){
+ .g4,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps div{padding-bottom:18px}
+ .facts .in{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facts .f{border:0;padding-left:0!important}
+ .contact .in,.pane{grid-template-columns:minmax(0,1fr)}
+ nav a:not(.btn){display:none}
 }
-@media(max-width:720px){
- .cases,.fronts{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){
+ .g3,.g2{grid-template-columns:minmax(0,1fr)}
  .bio{grid-template-columns:minmax(0,1fr)}
- .bio img{max-width:260px}
+ .bio figure{position:static;max-width:240px}
  ul.l{columns:1}
+ form{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){
- nav a:not(.cta){display:none}
- .why,.ways{grid-template-columns:minmax(0,1fr)}
+ .g4,.steps{grid-template-columns:minmax(0,1fr)}
  .row,.axis{grid-template-columns:minmax(0,1fr)}
  .axis>span{display:none}
  .row{gap:4px}
+ .logo img{height:30px}
 }
 </style>
 </head>
 <body>
 
-<header><div class="in">
+<header id="hdr"><div class="in">
  <a class="logo" href="#topo" aria-label="ALMA Energia, início"><img src="logo.png" alt="ALMA Energia" width="560" height="209"></a>
- <nav><a href="#atuacao">Atuação</a><a href="#casos">Casos</a><a href="#carlos">Quem lidera</a><a class="cta" href="#contato">Contato</a></nav>
+ <nav><a href="#atuacao">Atuação</a><a href="#para-quem">Para quem</a><a href="#contratar">Como contratar</a><a href="#casos">Casos</a><a href="#parcerias">Parcerias</a><a href="#carlos">Quem lidera</a><a class="btn p" href="#contato">Fale com a ALMA</a></nav>
 </div></header>
 
-<section class="band hero" id="topo"><div class="in">
- <div class="txt">
-  <span class="tag">Consultoria boutique</span>
+<section class="hero band" id="topo">
+ <svg class="sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1620"/><stop offset=".45" stop-color="#1f3047"/><stop offset=".78" stop-color="#7a4a3a"/><stop offset="1" stop-color="#f08a3a"/></linearGradient>
+   <radialGradient id="g" cx=".72" cy=".9" r=".5"><stop offset="0" stop-color="#ffb062" stop-opacity=".85"/><stop offset="1" stop-color="#ffb062" stop-opacity="0"/></radialGradient>
+   <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1620" stop-opacity=".92"/><stop offset=".55" stop-color="#0d1620" stop-opacity=".35"/><stop offset="1" stop-color="#0d1620" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#s)"/>
+  <rect width="1600" height="900" fill="url(#g)"/>
+  <circle cx="1150" cy="860" r="90" fill="#ffc27a" opacity=".9"/>
+  <g fill="none" stroke="#0a1118" stroke-linecap="round">
+   <path d="M-20 300 Q520 420 980 250 T1640 330" stroke-width="2"/>
+   <path d="M-20 330 Q520 450 980 280 T1640 360" stroke-width="2"/>
+   <path d="M-20 360 Q520 480 980 310 T1640 390" stroke-width="2"/>
+   <path d="M-20 520 Q300 600 640 560 T1640 610" stroke-width="1.4" opacity=".8"/>
+   <path d="M-20 540 Q300 620 640 580 T1640 630" stroke-width="1.4" opacity=".8"/>
+  </g>
+  <g fill="#0a1118">
+   <path d="M940 900 L968 250 L992 250 L1020 900 L1000 900 L984 440 L976 440 L960 900Z"/>
+   <path d="M920 250 H1040 V262 H920Z M930 280 H1030 V290 H930Z M935 310 H1025 V320 H935Z"/>
+   <path d="M950 420 H1010 L1006 432 H954Z M944 560 H1016 L1012 572 H948Z M936 720 H1024 L1020 732 H940Z"/>
+   <path d="M950 432 L1012 560 L1006 566 L946 440Z M1010 432 L948 560 L954 566 L1014 440Z M946 572 L1018 720 L1012 726 L940 580Z M1016 572 L944 720 L950 726 L1022 580Z"/>
+   <path d="M1424 900 L1440 520 L1454 520 L1470 900 L1458 900 L1449 640 L1445 640 L1436 900Z M1410 520 H1484 V528 H1410Z M1416 540 H1478 V547 H1416Z"/>
+   <path d="M610 900 L622 560 L634 560 L646 900 L637 900 L630 700 L626 700 L619 900Z M598 560 H658 V567 H598Z M603 578 H653 V584 H603Z"/>
+  </g>
+  <path d="M0 830 Q400 790 800 820 T1600 800 V900 H0Z" fill="#0a1118"/>
+  <rect width="1600" height="900" fill="url(#fade)"/>
+ </svg>
+ <div class="in">
   <h1>Onde a técnica encontra a estratégia.</h1>
-  <p class="lead">A ALMA Energia entrega o que grandes consultorias raramente oferecem: profundidade técnica real, visão estratégica integrada e atenção sênior em cada engajamento. Quem propõe é quem entrega.</p>
-  <div class="btns"><a class="btn p" href="#contato">Fale com a ALMA</a><a class="btn s" href="#casos">Ver casos</a></div>
+  <p class="lead">Consultoria boutique em regulação, mercados e estratégia no setor elétrico. Estudos, pareceres, modelagem e contribuições regulatórias para quem precisa decidir com segurança, com atenção sênior do início ao fim.</p>
+  <div class="btns"><a class="btn p" href="#contato">Conte sua decisão</a><a class="btn s" href="#contratar">Como contratar</a></div>
+  <ul class="chips">
+   <li>Coordenação do CIGRE-Brasil C5, Mercados e Regulação</li>
+   <li>Perito judicial no TJSP e no TJRJ</li>
+   <li>Infraestrutura energética da COP30</li>
+  </ul>
  </div>
- <div class="photo" role="img" aria-label="Linhas de transmissão ao entardecer"></div>
-</div></section>
+</section>
 
 <div class="facts"><div class="in">
- <div><div><b>30+</b><span>anos no setor elétrico, em ambientes públicos e privados, no Brasil e no exterior</span></div></div>
- <div><div><b>3,7 GW</b><span>de usinas solares que a atuação na ABSOLAR ajudou a conectar à rede</span></div></div>
- <div><div><b>8 anos</b><span>na CCEE, em monitoramento do mercado e risco sistêmico</span></div></div>
- <div><div><b>CIGRE C5</b><span>coordenação do comitê de Mercados e Regulação no Brasil</span></div></div>
+ <div class="f"><b>30+</b><span>anos no setor elétrico, em ambientes públicos e privados, no Brasil e no exterior</span></div>
+ <div class="f"><b>3,7 GW</b><span>de usinas solares que a atuação na ABSOLAR ajudou a conectar à rede</span></div>
+ <div class="f"><b>8 anos</b><span>na CCEE, em monitoramento do mercado e risco sistêmico</span></div>
+ <div class="f"><b>D.Sc.</b><span>em Engenharia Elétrica, com tese em tarifação da transmissão</span></div>
 </div></div>
+<div class="trail"><div class="in"><small>Experiência construída em</small><b>Cepel</b><b>Duke Energy</b><b>CCEE</b><b>ABSOLAR</b><b>CIGRE-Brasil</b><b>OEI</b><b>UFABC</b></div></div>
 
-<section class="band" id="atuacao"><div class="in split">
- <div>
-  <h2>Decida com mais segurança em um setor elétrico em transformação</h2>
-  <p class="lead">O setor elétrico brasileiro é regulado, dinâmico e cheio de armadilhas técnicas. A ALMA atua na interseção entre regulação, mercados, engenharia e articulação institucional para transformar complexidade em vantagem competitiva.</p>
-  <p class="small">Atendemos empresas, investidores, associações e instituições públicas, de forma independente e sem conflitos de interesse.</p>
- </div>
- <div>
-  <div class="fronts" id="fronts"></div>
-  <ul class="segs" id="segs" aria-label="Segmentos atendidos"></ul>
- </div>
+<section class="band" id="atuacao"><div class="in">
+ <h2>Uma consultoria, quatro frentes de valor</h2>
+ <p class="lead">O setor elétrico é regulado, dinâmico e cheio de armadilhas técnicas. A ALMA atua na interseção entre regulação, mercados, engenharia e articulação institucional, de forma independente e sem conflitos de interesse.</p>
+ <div class="grid g4 fr" id="fronts"></div>
+ <ul class="segs" id="segs" aria-label="Segmentos atendidos"></ul>
 </div></section>
 
-<section class="band alt"><div class="in">
+<section class="band alt" id="para-quem"><div class="in">
+ <h2>Para quem trabalhamos</h2>
+ <p class="lead">Cada cliente chega com uma pergunta diferente. Estas são algumas das que a ALMA ajuda a responder.</p>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="pane" id="pane" role="tabpanel"></div>
+</div></section>
+
+<section class="band why"><div class="in">
  <h2>Por que a ALMA vai além da teoria</h2>
- <div class="why" id="why"></div>
- <div class="ways" id="ways"></div>
+ <div class="grid g4" id="why"></div>
 </div></section>
 
-<section class="band" id="casos"><div class="in">
+<section class="band alt hire" id="contratar"><div class="in">
+ <h2>Como contratar</h2>
+ <p class="lead">Formatos enxutos, com escopo claro desde a primeira conversa. Quem propõe é quem entrega.</p>
+ <div class="grid g4" id="hire"></div>
+ <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band cases" id="casos"><div class="in">
  <h2>Engajamentos de referência</h2>
  <p class="lead">Casos que mostram profundidade técnica, alcance e resultado.</p>
- <div class="cases" id="cases"></div>
+ <div class="grid g3" id="cases"></div>
 </div></section>
 
-<section class="band alt" id="carlos"><div class="in bio">
- <img src="carlos.jpg" alt="Carlos Dornellas" width="480" height="886">
+<section class="band alt pt" id="parcerias"><div class="in">
+ <h2>Parcerias</h2>
+ <p class="lead">Para projetos que pedem mais braços ou outras especialidades, a ALMA trabalha ao lado de parceiros de confiança.</p>
+ <div class="grid g2">
+  <div class="card">
+   <small>Consultoria parceira</small>
+   <h3>AEA Consultoria</h3>
+   <p>Consultoria de Brasília especializada em regulação técnica e econômica de indústrias de redes, como energia elétrica e saneamento, com atuação na América Latina, África e Europa.</p>
+   <a class="more" href="https://www.aeaconsultoriaer.com.br/">aeaconsultoriaer.com.br</a>
+  </div>
+  <div class="card">
+   <small>Consultoria parceira</small>
+   <h3>Dínamo Energia</h3>
+   <p>Consultoria regulatória independente para o setor elétrico, com representação junto a MME, ANEEL, CCEE, ONS e distribuidoras, e treinamentos sob medida para geradores e consumidores.</p>
+   <a class="more" href="https://www.dinamoenergia.com.br/">dinamoenergia.com.br</a>
+  </div>
+  <div class="card">
+   <small>Consultoria parceira</small>
+   <h3>Illuminatio Energia e Sistemas</h3>
+   <p>Consultoria em energia elétrica com estudos, pareceres e P&amp;D em regulação, tarifas, eficiência energética e mercado livre.</p>
+   <a class="more" href="https://www.illuminatio.com.br/">illuminatio.com.br</a>
+  </div>
+  <div class="card">
+   <small>Iniciativa em parceria</small>
+   <h3>IllumiNexo</h3>
+   <p>Solução da Illuminatio para geração distribuída, que conecta quem gera energia a quem consome.</p>
+   <ul>
+    <li>Assinatura de energia solar para residências e pequenos negócios</li>
+    <li>Negociação direta entre empresas e geradores</li>
+    <li>Hora Certa: comparador gratuito entre a Tarifa Branca e a Convencional</li>
+   </ul>
+   <a class="more" href="https://illuminexo.com.br/">illuminexo.com.br</a>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="carlos"><div class="in bio">
+ <figure><img src="carlos.jpg" alt="Carlos Dornellas" width="480" height="886"><figcaption>Carlos Dornellas, D.Sc. · Fundador</figcaption></figure>
  <div>
   <h2>Carlos Dornellas</h2>
   <p class="lead">Fundador e consultor principal. Engenheiro eletricista, doutor e mestre em Engenharia Elétrica, com mais de 30 anos no núcleo do setor elétrico brasileiro e internacional, em regulação, mercados, planejamento, transição energética e articulação institucional.</p>
@@ -172,7 +295,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    <li>D.Sc. em Engenharia Elétrica, UNIFEI, e M.Sc., COPPE/UFRJ</li>
    <li>MBA Executivo, Fundação Dom Cabral, com módulo na Kellogg School of Management</li>
    <li>Coordenador do Comitê de Estudos C5 do CIGRE-Brasil</li>
-   <li>Pesquisador colaborador da UFABC (plataforma Energ.IA)</li>
+   <li>Pesquisador colaborador da UFABC, plataforma Energ.IA</li>
    <li>Perito judicial cadastrado no TJSP e no TJRJ</li>
    <li>Consultor de infraestrutura energética da COP30 pela OEI</li>
   </ul>
@@ -182,15 +305,28 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="band contact" id="contato"><div class="in">
  <div>
   <h2>O próximo passo começa com uma conversa.</h2>
-  <p class="lead">Se o seu desafio envolve regulação, mercados ou estratégia no setor de energia, conte em poucas linhas a decisão que precisa tomar.</p>
+  <p class="lead">Conte em poucas linhas a decisão que você precisa tomar. A resposta vem com uma proposta de escopo, prazo e formato.</p>
+  <div class="cinfo">
+   <div><small>E-mail</small><a href="mailto:contato@almaenergia.com.br">contato@almaenergia.com.br</a></div>
+   <div><small>Telefone e WhatsApp</small><a href="tel:+5511993441823">+55 (11) 99344-1823</a></div>
+   <div><small>LinkedIn</small><a href="https://www.linkedin.com/company/alma-energia">linkedin.com/company/alma-energia</a></div>
+   <div><small>Instagram</small><a href="https://www.instagram.com/almaenergia.br/">@almaenergia.br</a></div>
+   <div><small>Base</small>São Paulo, com atendimento no Brasil e no exterior em português, inglês e espanhol</div>
+  </div>
  </div>
- <div class="cbox">
-  <div><small>E-mail</small><a href="mailto:carlosrdornellas@gmail.com">carlosrdornellas@gmail.com</a></div>
-  <div><small>Telefone</small><a href="tel:+5511993441823">+55 (11) 99344-1823</a></div>
-  <div><small>LinkedIn</small><a href="https://www.linkedin.com/company/alma-energia">linkedin.com/company/alma-energia</a></div>
-  <div><small>Instagram</small><a href="https://www.instagram.com/almaenergia.br/">@almaenergia.br</a></div>
-  <div><small>Base</small>São Paulo, com atendimento no Brasil e no exterior em português, inglês e espanhol</div>
- </div>
+ <form id="f" novalidate>
+  <label>Nome<input id="nome" name="nome" autocomplete="name" required></label>
+  <label>Organização<input id="org" name="org" autocomplete="organization"></label>
+  <label class="w">Tipo de organização<select id="tipo" name="tipo">
+   <option>Investidor ou gerador</option><option>Transmissora</option><option>Distribuidora</option><option>Comercializadora ou GD</option><option>Indústria ou grande consumidor</option><option>Associação ou entidade setorial</option><option>Governo ou organismo multilateral</option><option>Escritório de advocacia</option><option>Outro</option>
+  </select></label>
+  <label class="w">Qual decisão você precisa tomar?<textarea id="dec" name="dec" required placeholder="Ex.: avaliar o risco regulatório de um projeto antes de investir"></textarea></label>
+  <label>Prazo<select id="prazo" name="prazo"><option>Este mês</option><option>Até 3 meses</option><option>Mais de 3 meses</option><option>Sem prazo definido</option></select></label>
+  <label>Seu e-mail<input id="email" name="email" type="email" autocomplete="email" required></label>
+  <label class="w">Dados ou documentos que já existem<textarea id="dados" name="dados" placeholder="Ex.: estudo de viabilidade, contratos, nota técnica da ANEEL"></textarea></label>
+  <button class="btn p" type="submit">Enviar pelo seu e-mail</button>
+  <p id="ok" role="status"></p>
+ </form>
 </div></section>
 
 <footer><div class="in"><span>ALMA Energia · Consultoria boutique em energia · São Paulo</span><span>© 2026</span></div></footer>
@@ -198,49 +334,72 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const $=id=>document.getElementById(id);
+const hdr=$('hdr');const onS=()=>hdr.classList.toggle('on',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+
 const fronts=[
- ['Regulação e estratégia setorial','Previsibilidade e força institucional para decidir com menos risco: inteligência regulatória, consultas públicas da ANEEL e atuação perante MME, ONS e CCEE.'],
- ['Mercados e modelos de negócio','Oportunidades e riscos em contratos, preços e competição, com modelagem técnico-econômico-financeira de projetos e leilões e desenho de novos arranjos.'],
- ['Transição energética e inovação','Metas de descarbonização convertidas em estratégias viáveis: renováveis, armazenamento, eletrificação e modernização do setor.'],
- ['Capacitação e inteligência aplicada','Treinamentos executivos, workshops e painéis de decisão para equipes e lideranças que precisam decidir com consistência.']
+ ['Regulação e estratégia setorial','Inteligência regulatória, contribuições a consultas públicas da ANEEL e atuação perante MME, ONS e CCEE, para decidir com previsibilidade.'],
+ ['Mercados e modelos de negócio','Contratos, preços e competição, com modelagem técnico-econômico-financeira de projetos e leilões e desenho de novos arranjos.'],
+ ['Transição energética e inovação','Renováveis, armazenamento, eletrificação e descarbonização da indústria convertidos em estratégias viáveis.'],
+ ['Capacitação e inteligência aplicada','Treinamentos executivos, workshops e painéis de decisão para equipes e lideranças.']
 ];
-$('fronts').innerHTML=fronts.map(f=>`<div class="card"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
-const segs=['Geração','Transmissão','Distribuição','Comercialização','Renováveis','Armazenamento','Gás natural e GNL','Hidrogênio verde','Mobilidade elétrica','Mercado livre'];
-$('segs').innerHTML=segs.map(s=>`<li>${s}</li>`).join('');
+$('fronts').innerHTML=fronts.map(f=>`<div class="card"><i></i><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+$('segs').innerHTML=['Geração','Transmissão','Distribuição','Comercialização','Renováveis','Armazenamento','Gás natural e GNL','Hidrogênio verde','Mobilidade elétrica','Mercado livre'].map(s=>`<li>${s}</li>`).join('');
+
+const who=[
+ ['Investidores e geradores','Antes de investir, entender o que as regras fazem com o retorno.',['Qual o risco regulatório deste projeto ou aquisição?','Como o curtailment e as restrições de transmissão afetam a receita?','Vale entrar neste leilão, e com qual estratégia de lance?']],
+ ['Transmissão e distribuição','Receita, tarifa e obrigações traduzidas em números defensáveis.',['Como uma mudança de metodologia tarifária afeta a receita permitida?','Qual o impacto da geração distribuída e da abertura do mercado na rede?','Como sustentar tecnicamente um pleito perante a ANEEL?']],
+ ['Comercializadoras e GD','Posicionamento num mercado que muda a cada nota técnica.',['O que a abertura da baixa tensão muda na nossa carteira?','Como precificar contratos com risco de submercado e de preço?','Que contribuição levar à consulta pública em andamento?']],
+ ['Indústria e grandes consumidores','Energia como custo, risco e rota de descarbonização.',['Mercado livre, autoprodução ou contrato de longo prazo?','Qual a rota de descarbonização viável para o nosso calor de processo?','Como reduzir a exposição a encargos e a mudanças tarifárias?']],
+ ['Associações, governo e multilaterais','Base técnica para políticas, posicionamentos e programas.',['Como medir o avanço da transição energética numa região?','Qual a posição técnica do setor nesta consulta pública?','Como capacitar equipes para o novo desenho de mercado?']]
+];
+const tabs=$('tabs'),pane=$('pane');
+const show=i=>{[...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});const w=who[i];pane.setAttribute('aria-labelledby','t'+i);pane.innerHTML=`<div><h3>${w[0]}</h3><p class="lead">${w[1]}</p></div><ul>${w[2].map(q=>`<li>${q}</li>`).join('')}</ul>`};
+tabs.innerHTML=who.map((w,i)=>`<button role="tab" id="t${i}" aria-selected="false">${w[0]}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...tabs.children].indexOf(b))});
+tabs.addEventListener('keydown',e=>{const i=[...tabs.children].indexOf(document.activeElement);if(i<0)return;let n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(n===null)return;n=(n+who.length)%who.length;show(n);tabs.children[n].focus()});
+show(0);
 
 const why=[
- ['Visão sênior','Mais de 30 anos no setor elétrico reduzem curvas de aprendizado, antecipam riscos e aceleram decisões.'],
+ ['Visão sênior','Mais de 30 anos no setor reduzem curvas de aprendizado, antecipam riscos e aceleram decisões.'],
  ['Leitura transversal','Técnica, economia, regulação, mercado e estratégia numa só análise, sem visão parcial nem retrabalho.'],
- ['Autoridade institucional','Interlocução reconhecida com os principais agentes e fóruns do setor, que fortalece posicionamentos e negociações.'],
+ ['Autoridade institucional','Interlocução reconhecida com os principais agentes e fóruns do setor, que fortalece posicionamentos.'],
  ['Entrega com densidade','Profundidade técnica com aplicação prática: cada recomendação já nasce pronta para virar ação.']
 ];
 $('why').innerHTML=why.map(w=>`<div class="card"><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
-const ways=[['Projetos e estudos','Diagnósticos e recomendações para decisões complexas'],['Aconselhamento executivo','Suporte contínuo a lideranças e conselhos'],['Pareceres e perícias','Opiniões técnicas e assistência em controvérsias'],['Representação técnica','Processos regulatórios, consultas públicas e negociações']];
-$('ways').innerHTML=ways.map(w=>`<div><b>${w[0]}</b><span>${w[1]}</span></div>`).join('');
+
+const hire=[
+ ['Escopo e preço fechados','Estudo ou parecer','Uma pergunta, um prazo, uma entrega: diagnóstico regulatório, modelagem de projeto ou leilão, nota técnica.'],
+ ['Mensal','Assessoria contínua','Acompanhamento da agenda regulatória, apoio a decisões e leitura de cada nova norma para a diretoria.'],
+ ['Por consulta','Contribuição a consulta pública','Análise da proposta da ANEEL e redação da contribuição técnica, sozinha ou com outros agentes.'],
+ ['Independente','Due diligence, perícia e validação','Revisão independente de premissas, modelos e riscos para investimento, financiamento, arbitragem ou processo judicial.']
+];
+$('hire').innerHTML=hire.map(h=>`<div class="card"><small>${h[0]}</small><h3>${h[1]}</h3><p>${h[2]}</p></div>`).join('');
+$('steps').innerHTML=[['Conversa inicial','Sobre a decisão, o prazo e os dados disponíveis'],['Proposta','Escopo, entregáveis, prazo e preço por escrito'],['Execução','Conduzida diretamente pelo consultor principal'],['Entrega','Recomendação pronta para a decisão, com apoio na apresentação']].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
 
 const cases=[
- ['COP30: energia para o maior evento do planeta','Avaliação técnica completa da infraestrutura energética temporária da COP30 em Belém: geração, telemetria, redundância e resiliência, num evento sem margem para falhas.'],
- ['ONS e CCEE: recontabilização de alto valor','Solução de impasse financeiro de grande magnitude na recontabilização de um gerador, na fronteira entre operação, regulação e liquidação financeira.'],
- ['Perícia judicial em contrato de comercialização','Perito judicial em disputa de alto valor entre comercializadora e consumidor, com laudo técnico determinante para o desfecho do processo.'],
- ['Repotenciação de parque eólico','Estruturação regulatória e estratégica da repotenciação para um gerador, entre licenciamento, contratos, modelagem de negócio e relação com os agentes do setor.'],
- ['Framework de indicadores da transição energética','Metodologia de monitoramento da transição energética adotada para apoiar a formulação de políticas públicas regionais.'],
- ['Formação executiva no Brasil e na África','Capacitação de executivos e especialistas do setor elétrico no Brasil e no continente africano.']
+ ['COP30: energia para o maior evento do planeta','Avaliação técnica da infraestrutura energética temporária da COP30 em Belém: geração, telemetria, redundância e resiliência.'],
+ ['ONS e CCEE: recontabilização de alto valor','Solução de impasse financeiro de grande magnitude na recontabilização de um gerador, entre operação, regulação e liquidação.'],
+ ['Perícia judicial em contrato de comercialização','Perito judicial em disputa de alto valor entre comercializadora e consumidor, com laudo determinante para o desfecho.'],
+ ['Repotenciação de parque eólico','Estruturação regulatória e estratégica da repotenciação para um gerador, entre licenciamento, contratos e modelagem de negócio.'],
+ ['Indicadores da transição energética','Metodologia de monitoramento da transição energética adotada para apoiar políticas públicas regionais.'],
+ ['Formação executiva no Brasil e na África','Capacitação de executivos e especialistas do setor elétrico no Brasil e no continente africano.'],
+ ['Descarbonização da indústria','Para um instituto de transição energética, participação no consórcio que constrói um modelo técnico-econômico das rotas de descarbonização da indústria brasileira.'],
+ ['Complexos solares e distribuidora','Para uma gestora de investimentos em energia solar, assessoria técnico-regulatória na interlocução com a distribuidora, com relatório executivo e dossiê técnico dos empreendimentos.']
 ];
 $('cases').innerHTML=cases.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
 
 const y0=1995,W=2027-y0;
-const tl=[
- ['Cepel','P&D aplicado em redes',1995.9,2000.4],
- ['Duke Energy','Assuntos regulatórios',2000.4,2009.6],
- ['Diferencial Energia','Diretoria técnica e regulatória',2009.8,2013.7],
- ['CCEE','Gerência executiva de mercado',2013.7,2021.7],
- ['ABSOLAR','Diretoria técnica e regulatória',2021.8,2025.1],
- ['ALMA Energia','Fundador',2025.2,2027,1]
-];
-$('tl').innerHTML=tl.map(t=>{
- const l=(t[2]-y0)/W*100,w=(t[3]-t[2])/W*100,a=Math.floor(t[2]),b=t[4]?'hoje':Math.floor(t[3]);
- return `<div class="row"><div class="n">${t[0]}<small>${t[1]}</small></div><div class="trk"><div class="bar${t[4]?' now':''}" style="left:${l}%;width:${w}%">${w>9?a+'–'+b:''}</div></div></div>`;
-}).join('')+`<div class="axis"><span></span><div><span>1995</span><span>2005</span><span>2015</span><span>2026</span></div></div>`;
+const tl=[['Cepel','P&D aplicado em redes',1995.9,2000.4],['Duke Energy','Assuntos regulatórios',2000.4,2009.6],['Diferencial Energia','Diretoria técnica e regulatória',2009.8,2013.7],['CCEE','Gerência executiva de mercado',2013.7,2021.7],['ABSOLAR','Diretoria técnica e regulatória',2021.8,2025.1],['ALMA Energia','Fundador',2025.2,2027,1]];
+$('tl').innerHTML=tl.map(t=>{const l=(t[2]-y0)/W*100,w=(t[3]-t[2])/W*100,a=Math.floor(t[2]),b=t[4]?'hoje':Math.floor(t[3]);return `<div class="row"><div class="n">${t[0]}<small>${t[1]}</small></div><div class="trk"><div class="bar${t[4]?' now':''}" style="left:${l}%;width:${w}%">${w>9?a+'–'+b:''}</div></div></div>`}).join('')+`<div class="axis"><span></span><div><span>1995</span><span>2005</span><span>2015</span><span>2026</span></div></div>`;
+
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=id=>$(id).value.trim();
+ if(!v('nome')||!v('dec')||!v('email')||!$('email').checkValidity()){$('ok').textContent='Preencha nome, e-mail e a decisão a tomar.';return}
+ const body=`Nome: ${v('nome')}\nOrganização: ${v('org')}\nTipo: ${v('tipo')}\nE-mail: ${v('email')}\nPrazo: ${v('prazo')}\n\nDecisão a tomar:\n${v('dec')}\n\nDados disponíveis:\n${v('dados')}`;
+ location.href='mailto:contato@almaenergia.com.br?subject='+encodeURIComponent('Contato pelo site: '+(v('org')||v('nome')))+'&body='+encodeURIComponent(body);
+ $('ok').textContent='Abrimos o seu programa de e-mail com a mensagem pronta. Se ele não abrir, escreva para contato@almaenergia.com.br.';
+});
 }
 </script>
 </body>
