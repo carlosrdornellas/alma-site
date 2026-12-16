@@ -1,0 +1,24 @@
+name: Atualizar painel do setor elétrico
+on:
+  schedule:
+    - cron: '0 9 3,18 * *'   # dias 3 e 18 de cada mês, 6h de Brasília
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  painel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas pyarrow
+      - run: python tools/painel.py data/painel.json
+      - name: Publicar se mudou
+        run: |
+          git config user.name "alma-painel-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/painel.json
+          git diff --cached --quiet || (git commit -m "Painel: dados atualizados $(date -u +%F)" && git push)

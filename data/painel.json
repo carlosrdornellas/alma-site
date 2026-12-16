@@ -1,0 +1,246 @@
+{
+ "gerado": "2026-12-16T16:35Z",
+ "kpis": [
+  {
+   "id": "bandeira",
+   "fonte": "ANEEL",
+   "ref": "2026-12-01",
+   "valor": {
+    "pt": "Verde",
+    "en": "Green",
+    "es": "Verde"
+   },
+   "rotulo": {
+    "pt": "Bandeira tarifária do mês",
+    "en": "Tariff flag this month",
+    "es": "Bandera tarifaria del mes"
+   },
+   "delta": {
+    "pt": "5 de 12 meses com bandeira acionada",
+    "en": "5 of the last 12 months with a surcharge flag",
+    "es": "5 de 12 meses con bandera activada"
+   },
+   "leitura": {
+    "pt": "Sinal mensal do custo de gerar energia, repassado direto à conta do mercado cativo.",
+    "en": "Monthly signal of generation cost, passed straight to regulated consumers’ bills.",
+    "es": "Señal mensual del costo de generar, trasladada directo a la factura del mercado cautivo."
+   },
+   "periodo": {
+    "pt": "dez. 2026",
+    "en": "Dec 2026",
+    "es": "dic. 2026"
+   }
+  },
+  {
+   "id": "cmo",
+   "fonte": "ONS",
+   "ref": "2026-12-16",
+   "valor": {
+    "pt": "R$ 53/MWh",
+    "en": "R$ 53/MWh",
+    "es": "R$ 53/MWh"
+   },
+   "rotulo": {
+    "pt": "Custo marginal de operação, Sudeste",
+    "en": "Marginal operating cost, Southeast",
+    "es": "Costo marginal de operación, Sudeste"
+   },
+   "delta": {
+    "pt": "média dos últimos 30 dias",
+    "en": "last 30-day average",
+    "es": "promedio de los últimos 30 días"
+   },
+   "leitura": {
+    "pt": "Base do preço de curto prazo (PLD): sinaliza o custo de ficar exposto ao mercado spot.",
+    "en": "Basis of the spot price (PLD): signals the cost of spot-market exposure.",
+    "es": "Base del precio de corto plazo (PLD): señala el costo de quedar expuesto al spot."
+   },
+   "periodo": {
+    "pt": "até 16/12/2026",
+    "en": "through Dec 16, 2026",
+    "es": "hasta 16/12/2026"
+   }
+  },
+  {
+   "id": "ear",
+   "fonte": "ONS",
+   "ref": "2026-12-15",
+   "valor": {
+    "pt": "61,8%",
+    "en": "61.8%",
+    "es": "61,8%"
+   },
+   "rotulo": {
+    "pt": "Nível dos reservatórios do SIN",
+    "en": "SIN hydro reservoir storage",
+    "es": "Nivel de los embalses del SIN"
+   },
+   "delta": {
+    "pt": "+17,1 p.p. sobre um ano antes",
+    "en": "+17.1 pp vs. a year earlier",
+    "es": "+17,1 p.p. sobre un año antes"
+   },
+   "leitura": {
+    "pt": "Água guardada é o principal motor do preço de curto prazo e das bandeiras.",
+    "en": "Stored water is the main driver of spot prices and tariff flags.",
+    "es": "El agua almacenada es el principal motor del precio de corto plazo y de las banderas."
+   },
+   "periodo": {
+    "pt": "15/12/2026",
+    "en": "Dec 15, 2026",
+    "es": "15/12/2026"
+   }
+  },
+  {
+   "id": "carga",
+   "fonte": "ONS",
+   "ref": "2026-09-30",
+   "valor": {
+    "pt": "83,8 GWmed",
+    "en": "83.8 GW avg",
+    "es": "83,8 GWmed"
+   },
+   "rotulo": {
+    "pt": "Carga do SIN, média de 12 meses",
+    "en": "Grid load (SIN), 12-month average",
+    "es": "Carga del SIN, promedio de 12 meses"
+   },
+   "delta": {
+    "pt": "+3,0% sobre os 12 meses anteriores",
+    "en": "+3.0% vs. prior 12 months",
+    "es": "+3,0% sobre los 12 meses anteriores"
+   },
+   "leitura": {
+    "pt": "Ritmo da demanda: orienta contratação de longo prazo e risco de sobra ou falta de energia.",
+    "en": "Demand pace: drives long-term contracting and the risk of surplus or shortage.",
+    "es": "Ritmo de la demanda: orienta la contratación de largo plazo y el riesgo de sobra o falta de energía."
+   },
+   "periodo": {
+    "pt": "até set. 2026",
+    "en": "through Sep 2026",
+    "es": "hasta sep. 2026"
+   }
+  },
+  {
+   "id": "corte",
+   "fonte": "ONS",
+   "ref": "2026-11-01",
+   "valor": {
+    "pt": "21,6%",
+    "en": "21.6%",
+    "es": "21,6%"
+   },
+   "rotulo": {
+    "pt": "Geração eólica e solar cortada pelo ONS",
+    "en": "Wind and solar output curtailed by ONS",
+    "es": "Generación eólica y solar recortada por el ONS"
+   },
+   "delta": {
+    "pt": "38,9 TWh em 12 meses",
+    "en": "38.9 TWh in 12 months",
+    "es": "38,9 TWh en 12 meses"
+   },
+   "leitura": {
+    "pt": "Receita que geradores deixam de faturar: pesa em PPAs, financiamento e escolha de local.",
+    "en": "Revenue generators lose: it weighs on PPAs, financing and site selection.",
+    "es": "Ingreso que los generadores dejan de facturar: pesa en PPAs, financiamiento y elección de sitio."
+   },
+   "periodo": {
+    "pt": "até nov. 2026",
+    "en": "through Nov 2026",
+    "es": "hasta nov. 2026"
+   }
+  },
+  {
+   "id": "expansao",
+   "fonte": "ANEEL",
+   "ref": "2026-12-01",
+   "valor": {
+    "pt": "221,4 GW",
+    "en": "221.4 GW",
+    "es": "221,4 GW"
+   },
+   "rotulo": {
+    "pt": "Capacidade centralizada em operação",
+    "en": "Utility-scale capacity in operation",
+    "es": "Capacidad centralizada en operación"
+   },
+   "delta": {
+    "pt": "+6,7 GW em 12 meses, 80% eólica e solar",
+    "en": "+6.7 GW in 12 months, 80% wind and solar",
+    "es": "+6,7 GW en 12 meses, 80% eólica y solar"
+   },
+   "leitura": {
+    "pt": "Oferta crescendo mais que a carga pressiona preços e amplia cortes de geração.",
+    "en": "Supply outpacing load pushes prices down and widens curtailment.",
+    "es": "Oferta que crece más que la carga presiona precios y amplía los recortes."
+   },
+   "periodo": {
+    "pt": "01/12/2026",
+    "en": "Dec 01, 2026",
+    "es": "01/12/2026"
+   }
+  },
+  {
+   "id": "mmgd",
+   "fonte": "ANEEL",
+   "ref": "2026-12-16",
+   "valor": {
+    "pt": "56,5 GW",
+    "en": "56.5 GW",
+    "es": "56,5 GW"
+   },
+   "rotulo": {
+    "pt": "Micro e minigeração distribuída instalada",
+    "en": "Installed distributed generation (DG)",
+    "es": "Micro y minigeneración distribuida instalada"
+   },
+   "delta": {
+    "pt": "7,4 GW conectados em 12 meses",
+    "en": "7.4 GW connected in 12 months",
+    "es": "7,4 GW conectados en 12 meses"
+   },
+   "leitura": {
+    "pt": "Muda a curva de carga das distribuidoras e a divisão de custos entre consumidores.",
+    "en": "It reshapes utility load curves and how costs are shared among consumers.",
+    "es": "Cambia la curva de carga de las distribuidoras y el reparto de costos entre consumidores."
+   },
+   "periodo": {
+    "pt": "16/12/2026",
+    "en": "Dec 16, 2026",
+    "es": "16/12/2026"
+   }
+  },
+  {
+   "id": "cde",
+   "fonte": "ANEEL",
+   "ref": "2026",
+   "valor": {
+    "pt": "R$ 52,7 bi",
+    "en": "R$ 52.7 bn",
+    "es": "R$ 52,7 mil M"
+   },
+   "rotulo": {
+    "pt": "Orçamento da CDE em 2026",
+    "en": "CDE subsidy budget, 2026",
+    "es": "Presupuesto de la CDE en 2026"
+   },
+   "delta": {
+    "pt": "+7,0% sobre 2025",
+    "en": "+7.0% vs. 2025",
+    "es": "+7,0% sobre 2025"
+   },
+   "leitura": {
+    "pt": "Encargo de subsídios pago por todos na conta de luz.",
+    "en": "Subsidy charge paid by every consumer on the power bill.",
+    "es": "Cargo de subsidios que todos pagan en la factura de luz."
+   },
+   "periodo": {
+    "pt": "2026",
+    "en": "2026",
+    "es": "2026"
+   }
+  }
+ ],
+ "erros": []
+}

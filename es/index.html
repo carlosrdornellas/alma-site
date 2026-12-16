@@ -37,6 +37,13 @@ img{max-width:100%;display:block}
 .alt{background:var(--bg2)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
 .card p{color:var(--soft);font-size:16px;margin:0}
+.kpis .card{padding:22px;display:flex;flex-direction:column;gap:6px}
+.kpis small{color:var(--soft);font-size:13px;line-height:1.35}
+.kpis b{font-size:clamp(26px,2.3vw,34px);color:var(--orange);line-height:1.1;font-family:inherit}
+.kpis .d{color:var(--ink);font-size:14px;font-weight:600}
+.kpis p{font-size:14.5px;line-height:1.45;flex:1}
+#kpinote{color:var(--soft);font-size:13px;margin-top:14px}
+.kpis .src{font-size:12px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
 .grid{display:grid;gap:16px;margin-top:36px}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -261,6 +268,13 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <div class="steps" id="steps"></div>
 </div></section>
 
+<section class="band alt painel" id="painel"><div class="in">
+ <h2>El sector eléctrico en números</h2>
+ <p class="lead">Los indicadores que pesan en el bolsillo de quien genera, consume o invierte en energía, con la lectura de ALMA. Actualizados cada mes con datos abiertos del ONS y de la ANEEL.</p>
+ <div class="grid g4 kpis" id="kpis"></div>
+ <p class="note" id="kpinote"></p>
+</div></section>
+
 <section class="band cases" id="casos"><div class="in">
  <h2>Proyectos de referencia</h2>
  <p class="lead">Casos que muestran profundidad técnica, alcance y resultados.</p>
@@ -367,6 +381,12 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const $=id=>document.getElementById(id);
+
+(()=>{const L=(document.documentElement.lang||'pt').slice(0,2),T={pt:['Fonte','Atualizado em'],en:['Source','Updated on'],es:['Fuente','Actualizado el']}[L]||['Fonte','Atualizado em'];
+fetch((L==='pt'?'':'../')+'data/painel.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+$('kpis').innerHTML=d.kpis.map(k=>`<div class="card"><small>${k.rotulo[L]}</small><b>${k.valor[L]}</b><span class="d">${k.delta[L]}</span><p>${k.leitura[L]}</p><span class="src">${T[0]}: ${k.fonte} · ${k.periodo[L]}</span></div>`).join('');
+const g=new Date(d.gerado.replace('Z',':00Z'));$('kpinote').textContent=T[1]+' '+g.toLocaleDateString({pt:'pt-BR',en:'en-US',es:'es-ES'}[L]||'pt-BR')+'.';
+}).catch(()=>{$('painel').style.display='none'})})();
 const hdr=$('hdr');const onS=()=>hdr.classList.toggle('on',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
 
 const fronts=[
