@@ -54,7 +54,8 @@ def carga():
     m = m[m > 1000]
     ult = m.index.max(); a = m.iloc[-12:].mean(); b = m.iloc[-24:-12].mean()
     g = pct(a, b)
-    return dict(id='carga', fonte='ONS', ref=str(ult.date()), valor=three(lambda l: fmt(a/1000, 1, l) + (' GWmed' if l != 'en' else ' GW avg')),
+    serie = [[str(d.date()), round(float(x) / 1000, 2)] for d, x in m.iloc[-12:].items()]
+    return dict(id='carga', dir=1 if g>0 else -1, serie=serie, un='GWmed', nd=1, tipo='linha', fonte='ONS', ref=str(ult.date()), valor=three(lambda l: fmt(a/1000, 1, l) + (' GWmed' if l != 'en' else ' GW avg')),
         rotulo=three(lambda l: {'pt': 'Carga do SIN, média de 12 meses', 'en': 'Grid load (SIN), 12-month average', 'es': 'Carga del SIN, promedio de 12 meses'}[l]),
         delta=three(lambda l: {'pt': f'{sig(g,l)}% sobre os 12 meses anteriores', 'en': f'{sig(g,l)}% vs. prior 12 months', 'es': f'{sig(g,l)}% sobre los 12 meses anteriores'}[l]),
         leitura=three(lambda l: {'pt': 'Ritmo da demanda: orienta contratação de longo prazo e risco de sobra ou falta de energia.',
@@ -69,7 +70,7 @@ def corte():
     while len(meses) < 12:
         d = (d - dt.timedelta(days=1)).replace(day=1)
         meses.append(d)
-    ger = cut = 0.0; ult = None
+    ger = cut = 0.0; ult = None; pm = {}
     for fonte in ('EOLICA', 'FOTOVOLTAICA'):
         for m in meses:
             u = f'{ONS}/restricao_coff_{fonte.lower()}_tm/RESTRICAO_COFF_{fonte}_{m.year}_{m.month:02d}.parquet'
@@ -80,9 +81,11 @@ def corte():
             r = x[x.cod_razaorestricao.notna()]
             k = (r.val_geracaoreferencia - r.val_geracao).clip(lower=0).sum() / 2
             ger += g; cut += k
+            a, b = pm.get(m, (0.0, 0.0)); pm[m] = (a + g, b + k)
     p = cut / (ger + cut) * 100
     twh = cut / 1e6
-    return dict(id='corte', fonte='ONS', ref=str(ult), valor=three(lambda l: fmt(p, 1, l) + '%'),
+    serie = [[str(m), round(b / (a + b) * 100, 2)] for m, (a, b) in sorted(pm.items())]
+    return dict(id='corte', serie=serie, un='%', nd=1, tipo='barra', fonte='ONS', ref=str(ult), valor=three(lambda l: fmt(p, 1, l) + '%'),
         rotulo=three(lambda l: {'pt': 'Geração eólica e solar cortada pelo ONS', 'en': 'Wind and solar output curtailed by ONS', 'es': 'Generación eólica y solar recortada por el ONS'}[l]),
         delta=three(lambda l: {'pt': f'{fmt(twh,1,l)} TWh em 12 meses', 'en': f'{fmt(twh,1,l)} TWh in 12 months', 'es': f'{fmt(twh,1,l)} TWh en 12 meses'}[l]),
         leitura=three(lambda l: {'pt': 'Receita que geradores deixam de faturar: pesa em PPAs, financiamento e escolha de local.',
@@ -100,7 +103,10 @@ def ear():
     ult = s.index.max(); v = s[ult]
     p = sin(ult.year - 1); ant = p[p.index <= ult - pd.DateOffset(years=1)].iloc[-1]
     dpp = v - ant
-    return dict(id='ear', fonte='ONS', ref=str(ult.date()), valor=three(lambda l: fmt(v, 1, l) + '%'),
+    t = pd.concat([p, s]).sort_index()
+    me = t.groupby(t.index.to_period('M')).last().iloc[-13:]
+    serie = [[str(k.to_timestamp().date()), round(float(x), 2)] for k, x in me.items()]
+    return dict(id='ear', dir=1 if dpp>0 else -1, serie=serie, un='%', nd=1, tipo='linha', fonte='ONS', ref=str(ult.date()), valor=three(lambda l: fmt(v, 1, l) + '%'),
         rotulo=three(lambda l: {'pt': 'Nível dos reservatórios do SIN', 'en': 'SIN hydro reservoir storage', 'es': 'Nivel de los embalses del SIN'}[l]),
         delta=three(lambda l: {'pt': f'{sig(dpp,l)} p.p. sobre um ano antes', 'en': f'{sig(dpp,l)} pp vs. a year earlier', 'es': f'{sig(dpp,l)} p.p. sobre un año antes'}[l]),
         leitura=three(lambda l: {'pt': 'Água guardada é o principal motor do preço de curto prazo e das bandeiras.',
@@ -130,7 +136,9 @@ def mmgd():
     d = pd.to_datetime(g.DthAtualizaCadastralEmpreend, errors='coerce')
     ref = pd.to_datetime(g.DatGeracaoConjuntoDados.iloc[0])
     novo = g[d > ref - pd.DateOffset(years=1)].MdaPotenciaInstaladaKW.sum() / 1e6
-    return dict(id='mmgd', fonte='ANEEL', ref=str(ref.date()), valor=three(lambda l: fmt(tot, 1, l) + ' GW'),
+    idx = pd.period_range(end=ref.to_period('M'), periods=12, freq='M')
+    serie = [[str(k.to_timestamp().date()), round(float(g[d <= k.to_timestamp(how='end')].MdaPotenciaInstaladaKW.sum() / 1e6), 2)] for k in idx]
+    return dict(id='mmgd', dir=1, serie=serie, un='GW', nd=1, tipo='linha', fonte='ANEEL', ref=str(ref.date()), valor=three(lambda l: fmt(tot, 1, l) + ' GW'),
         rotulo=three(lambda l: {'pt': 'Micro e minigeração distribuída instalada', 'en': 'Installed distributed generation (DG)', 'es': 'Micro y minigeneración distribuida instalada'}[l]),
         delta=three(lambda l: {'pt': f'{fmt(novo,1,l)} GW conectados em 12 meses', 'en': f'{fmt(novo,1,l)} GW connected in 12 months', 'es': f'{fmt(novo,1,l)} GW conectados en 12 meses'}[l]),
         leitura=three(lambda l: {'pt': 'Muda a curva de carga das distribuidoras e a divisão de custos entre consumidores.',
@@ -147,8 +155,11 @@ def expansao():
     tot = s.MdaPotenciaFiscalizadaKw.sum() / 1e6
     n = s[s.d > ref - pd.DateOffset(years=1)]
     add = n.MdaPotenciaFiscalizadaKw.sum() / 1e6
+    mon = n.groupby(n.d.dt.to_period('M')).MdaPotenciaFiscalizadaKw.sum() / 1e6
+    idx = pd.period_range(end=(ref - pd.DateOffset(months=1)).to_period('M'), periods=12, freq='M')
+    serie = [[str(k.to_timestamp().date()), round(float(mon.get(k, 0)), 3)] for k in idx]
     ren = n[n.SigTipoGeracao.isin(['EOL', 'UFV'])].MdaPotenciaFiscalizadaKw.sum() / 1e6 / add * 100 if add else 0
-    return dict(id='expansao', fonte='ANEEL', ref=str(ref.date()), valor=three(lambda l: fmt(tot, 1, l) + ' GW'),
+    return dict(id='expansao', dir=1, serie=serie, un='GW', nd=2, tipo='barra', fonte='ANEEL', ref=str(ref.date()), valor=three(lambda l: fmt(tot, 1, l) + ' GW'),
         rotulo=three(lambda l: {'pt': 'Capacidade centralizada em operação', 'en': 'Utility-scale capacity in operation', 'es': 'Capacidad centralizada en operación'}[l]),
         delta=three(lambda l: {'pt': f'+{fmt(add,1,l)} GW em 12 meses, {fmt(ren,0,l)}% eólica e solar', 'en': f'+{fmt(add,1,l)} GW in 12 months, {fmt(ren,0,l)}% wind and solar', 'es': f'+{fmt(add,1,l)} GW en 12 meses, {fmt(ren,0,l)}% eólica y solar'}[l]),
         leitura=three(lambda l: {'pt': 'Oferta crescendo mais que a carga pressiona preços e amplia cortes de geração.',
@@ -161,7 +172,8 @@ def cde():
     c = csv(get(aneel_url('90430056-d594-4f42-8b89-6c15839e5377')), decimal=',')
     x = c[c.DscTipoFonte == 'Despesa'].groupby('AnoReferencia').VlrCusteio.sum() / 1e9
     ano = int(x.index.max()); v = x[ano]; g = pct(v, x[ano - 1])
-    return dict(id='cde', fonte='ANEEL', ref=str(ano), valor=three(lambda l: ('R$ ' if l != 'en' else 'R$ ') + fmt(v, 1, l) + (' bi' if l == 'pt' else (' bn' if l == 'en' else ' mil M'))),
+    serie = [[str(int(k)), round(float(y), 2)] for k, y in x.iloc[-8:].items()]
+    return dict(id='cde', dir=1 if g>0 else -1, serie=serie, un='R$ bi', nd=1, tipo='barra', fonte='ANEEL', ref=str(ano), valor=three(lambda l: ('R$ ' if l != 'en' else 'R$ ') + fmt(v, 1, l) + (' bi' if l == 'pt' else (' bn' if l == 'en' else ' mil M'))),
         rotulo=three(lambda l: {'pt': f'Orçamento da CDE em {ano}', 'en': f'CDE subsidy budget, {ano}', 'es': f'Presupuesto de la CDE en {ano}'}[l]),
         delta=three(lambda l: {'pt': f'{sig(g,l)}% sobre {ano-1}', 'en': f'{sig(g,l)}% vs. {ano-1}', 'es': f'{sig(g,l)}% sobre {ano-1}'}[l]),
         leitura=three(lambda l: {'pt': 'Encargo de subsídios pago por todos na conta de luz.',
@@ -205,7 +217,8 @@ def pld():
     m = m.sort_values('mes').drop_duplicates('mes', keep='last')
     u = m.iloc[-1]; ult = u.mes; v = float(u.PLD_MEDIA_MES)
     a12 = m.iloc[-12:].PLD_MEDIA_MES.astype(float)
-    return dict(id='pld', fonte='CCEE', ref=str(ult.date()), valor=three(lambda l: 'R$ ' + fmt(v, 0, l) + '/MWh'),
+    serie = [[str(d.date()), round(float(x), 2)] for d, x in zip(m.mes.iloc[-12:], a12)]
+    return dict(id='pld', serie=serie, un='R$/MWh', nd=0, tipo='linha', fonte='CCEE', ref=str(ult.date()), valor=three(lambda l: 'R$ ' + fmt(v, 0, l) + '/MWh'),
         rotulo=three(lambda l: {'pt': 'PLD médio do Sudeste no mês', 'en': 'Average spot price (PLD), Southeast', 'es': 'PLD promedio del Sudeste en el mes'}[l]),
         delta=three(lambda l: {'pt': f'de R$ {fmt(a12.min(),0,l)} a R$ {fmt(a12.max(),0,l)} em 12 meses', 'en': f'R$ {fmt(a12.min(),0,l)} to R$ {fmt(a12.max(),0,l)} over 12 months', 'es': f'de R$ {fmt(a12.min(),0,l)} a R$ {fmt(a12.max(),0,l)} en 12 meses'}[l]),
         leitura=three(lambda l: {'pt': 'Preço da energia não contratada: mede o risco de quem fica exposto ou vende sobras.',
@@ -224,8 +237,10 @@ def livre():
     sh = lambda i, j: acl.iloc[i:j].sum() / (acl.iloc[i:j].sum() + acr.iloc[i:j].sum()) * 100
     v = sh(-12, None); b = sh(-24, -12) if len(m) >= 24 else None
     ult = m.mes.iloc[-1]
+    mm = (acl / (acl + acr) * 100)
+    serie = [[str(d.date()), round(float(x), 2)] for d, x in zip(m.mes.iloc[-12:], mm.iloc[-12:])]
     dl = (lambda l: {'pt': f'{sig(v-b,l)} p.p. sobre os 12 meses anteriores', 'en': f'{sig(v-b,l)} pp vs. prior 12 months', 'es': f'{sig(v-b,l)} p.p. sobre los 12 meses anteriores'}[l]) if b is not None else (lambda l: '')
-    return dict(id='livre', fonte='CCEE', ref=str(ult.date()), valor=three(lambda l: fmt(v, 1, l) + '%'),
+    return dict(id='livre', dir=(1 if v-b>0 else -1) if b is not None else 0, serie=serie, un='%', nd=1, tipo='linha', fonte='CCEE', ref=str(ult.date()), valor=three(lambda l: fmt(v, 1, l) + '%'),
         rotulo=three(lambda l: {'pt': 'Consumo atendido no mercado livre', 'en': 'Consumption served by the free market', 'es': 'Consumo atendido en el mercado libre'}[l]),
         delta=three(dl),
         leitura=three(lambda l: {'pt': 'Com a abertura do mercado, mais consumidores escolhem fornecedor e negociam preço e prazo.',
