@@ -297,10 +297,10 @@ T = [
 ('Com a Illuminatio: compradores qualificados para quem gera energia distribuída','With Illuminatio: qualified buyers for distributed generators','Con Illuminatio: compradores calificados para quien genera energía distribuida'),
 ('<h2>O setor elétrico em números</h2>','<h2>Brazil’s power sector in numbers</h2>','<h2>El sector eléctrico en números</h2>'),
 ('<small>Parceria editorial</small>','<small>Editorial partnership</small>','<small>Alianza editorial</small>'),
-('<p>Carlos Dornellas assina na FotoVolt a coluna Fios &amp; Fatos, sobre as decisões de engenharia, regulação e mercado que pesam para quem gera e consome energia.</p>','<p>Carlos Dornellas writes the column Fios &amp; Fatos (Wires &amp; Facts) in FotoVolt, on the engineering, regulatory and market decisions that matter to those who generate and consume energy.</p>','<p>Carlos Dornellas firma en FotoVolt la columna Fios &amp; Fatos (Cables y Hechos), sobre las decisiones de ingeniería, regulación y mercado que pesan para quien genera y consume energía.</p>'),
-('>Ler a coluna</a>','>Read the column (in Portuguese)</a>','>Leer la columna (en portugués)</a>'),
 ('<p class="lead">Os números que o mercado mais acompanha, com a leitura da ALMA. Atualizados com dados abertos da CCEE, do ONS e da ANEEL.</p>','<p class="lead">The numbers the market watches most, with ALMA’s reading. Updated from CCEE, ONS and ANEEL open data.</p>','<p class="lead">Los números que el mercado más sigue, con la lectura de ALMA. Actualizados con datos abiertos de la CCEE, del ONS y de la ANEEL.</p>'),
 ('href="painel/">Ver o painel completo</a>','href="painel/">See the full dashboard</a>','href="painel/">Ver el panel completo</a>'),
+('<p>Carlos Dornellas assina a coluna Fios &amp; Fatos na FotoVolt, revista da Aranda Editora dedicada à energia solar fotovoltaica. A coluna traduz regulação e mercado em decisões para quem investe, integra e opera.</p>','<p>Carlos Dornellas writes the column Fios &amp; Fatos (Wires &amp; Facts) in FotoVolt, Aranda Editora’s magazine on solar photovoltaics. The column turns regulation and markets into decisions for those who invest, integrate and operate.</p>','<p>Carlos Dornellas firma la columna Fios &amp; Fatos (Cables y Hechos) en FotoVolt, revista de Aranda Editora dedicada a la energía solar fotovoltaica. La columna traduce regulación y mercado en decisiones para quien invierte, integra y opera.</p>'),
+('>Ler uma coluna</a>','>Read a column (in Portuguese)</a>','>Leer una columna (en portugués)</a>'),
 ]
 
 def build(idx, lang):
