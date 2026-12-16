@@ -130,6 +130,8 @@ nav .lang a[aria-current]{background:rgba(255,255,255,.14)}
 .trk{position:relative;height:30px;background:#1c2833;border-radius:8px}
 .bar{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--olive);font-size:13px;font-weight:600;display:flex;align-items:center;padding:0 8px;white-space:nowrap}
 .bar.now{background:var(--orange);color:#1a1205}
+.bar.pre{opacity:.4;border-radius:8px 0 0 8px}
+.row .n small.pre{font-size:12px;opacity:.8;margin-top:2px}
 .axis{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:14px;font-size:13px;color:var(--soft)}
 .axis div{display:flex;justify-content:space-between}
 ul.l{list-style:none;padding:0;margin:24px 0 0;columns:2;column-gap:32px}
@@ -173,6 +175,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  .row,.axis{grid-template-columns:minmax(0,1fr)}
  .axis>span{display:none}
  .row{gap:4px}
+ .bar{font-size:0;padding:0}
  .logo img{height:30px}
 }
 .media .mlist{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}.media .mlist li{display:flex;flex-direction:column;gap:2px}.media .mlist small{color:var(--green);font-weight:600;font-size:13px;letter-spacing:.02em}.media .mlist a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}.media .mlist a:hover{color:var(--orange);border-color:var(--orange)}.media h3{font-size:20px;margin-bottom:6px}.media .h3b{margin-top:22px}.media details{margin-top:16px}.media summary{cursor:pointer;color:var(--orange);font-weight:600}.media .mlist li.hl{background:rgba(245,130,31,.08);border:1px solid rgba(245,130,31,.35);border-radius:12px;padding:12px 14px}.media .mlist li.hl small{color:var(--orange)}.media .note{color:var(--soft);font-size:15px;margin:14px 0 0}.insta .lead a{color:var(--orange)}.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px;max-width:980px}.reel{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}.reel .th{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:349/483;background:var(--panel)}.reel img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.reel:hover img{transform:scale(1.03)}.reel i{position:absolute;inset:auto auto 14px 14px;width:44px;height:44px;border-radius:50%;background:rgba(11,26,74,.75);color:#fff;display:grid;place-items:center;font-style:normal;font-size:16px;padding-left:3px}.reel small{color:var(--green);font-weight:600;font-size:13px}.reel .rt{font-size:16px;line-height:1.4}.reel:hover .rt{color:var(--orange)}@media(max-width:700px){.reels{grid-template-columns:repeat(3,72vw);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.reel{scroll-snap-align:start}}</style>
@@ -226,8 +229,8 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <div class="facts"><div class="in">
  <div class="f"><b>30+</b><span>years in the power sector, in public and private settings, in Brazil and abroad</span></div>
- <div class="f"><b>3.7 GW</b><span>of solar plants that work at ABSOLAR helped connect to the grid</span></div>
- <div class="f"><b>8 years</b><span>at CCEE, Brazil's electricity trading chamber, in market monitoring and systemic risk</span></div>
+ <div class="f"><b>3.7 GW</b><span>of solar plants he helped connect to the grid as Technical and Regulatory Director of ABSOLAR</span></div>
+ <div class="f"><b>8 years</b><span>at CCEE, Brazil's electricity trading chamber, 7 of them as Executive Manager for market monitoring, penalties and information</span></div>
  <div class="f"><b>D.Sc.</b><span>in Electrical Engineering, with a thesis on transmission pricing</span></div>
 </div></div>
 <div class="trail"><div class="in"><small>Experience built at</small><b>Cepel</b><b>Duke Energy</b><b>CCEE</b><b>ABSOLAR</b><b>CIGRE-Brasil</b><b>OEI</b><b>UFABC</b></div></div>
@@ -420,8 +423,8 @@ const cases=[
 $('cases').innerHTML=cases.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
 
 const y0=1995,W=2027-y0;
-const tl=[['Cepel','Applied grid R&D',1995.9,2000.4],['Duke Energy','Regulatory affairs',2000.4,2009.6],['Diferencial Energia','Technical and regulatory director',2009.8,2013.7],['CCEE','Executive market manager',2013.7,2021.7],['ABSOLAR','Technical and regulatory director',2021.8,2025.1],['ALMA Energia','Founder',2025.2,2027,1]];
-$('tl').innerHTML=tl.map(t=>{const l=(t[2]-y0)/W*100,w=(t[3]-t[2])/W*100,a=Math.floor(t[2]),b=t[4]?'today':Math.floor(t[3]);return `<div class="row"><div class="n">${t[0]}<small>${t[1]}</small></div><div class="trk"><div class="bar${t[4]?' now':''}" style="left:${l}%;width:${w}%">${w>9?a+'–'+b:''}</div></div></div>`}).join('')+`<div class="axis"><span></span><div><span>1995</span><span>2005</span><span>2015</span><span>2026</span></div></div>`;
+const tl=[['Cepel','Applied R&D Project Manager',1995.92,2000.42],['Duke Energy','Regulatory Affairs Manager',2000.42,2009.67],['Diferencial Energia','Technical and Regulatory Director',2009.83,2013.67],['CCEE','Executive Manager, Market Monitoring, Penalties and Information',2014.83,2021.75,0,2013.67,'Previously Customer Service Manager (2013–2014)'],['ABSOLAR','Technical and Regulatory Director',2021.83,2025.17],['CIGRE-Brasil','Coordinator, Study Committee C5, markets and regulation',2022.58,2027,2],['ALMA Energia','Founder and Principal Consultant',2025.17,2027,1],['OEI · COP30','Energy Infrastructure Consultant',2025.58,2026.17]];
+$('tl').innerHTML=tl.map(t=>{const l=(t[2]-y0)/W*100,w=(t[3]-t[2])/W*100,a=Math.floor(t[2]),b=t[4]?'today':Math.floor(t[3]);const pre=t[5]?`<div class="bar pre" title="${t[6]}" style="left:${(t[5]-y0)/W*100}%;width:${(t[2]-t[5])/W*100}%"></div>`:'';return `<div class="row"><div class="n">${t[0]}<small>${t[1]} · ${a}–${b}</small>${t[6]?`<small class="pre">${t[6]}</small>`:''}</div><div class="trk">${pre}<div class="bar${t[4]===1?' now':''}" style="left:${l}%;width:${w}%">${w>14?a+'–'+b:''}</div></div></div>`}).join('')+`<div class="axis"><span></span><div><span>1995</span><span>2005</span><span>2015</span><span>2026</span></div></div>`;
 
 $('f').addEventListener('submit',e=>{
  e.preventDefault();
