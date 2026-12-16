@@ -6,6 +6,7 @@ import pandas as pd
 
 ONS = 'https://ons-aws-prod-opendata.s3.amazonaws.com/dataset'
 ANEEL = 'https://dadosabertos.aneel.gov.br'
+CCEE = 'https://dadosabertos.ccee.org.br/api/3/action/'
 UA = {'User-Agent': 'alma-site-painel/1.0 (+https://almaenergia.com.br)'}
 MES = {'pt': 'jan fev mar abr mai jun jul ago set out nov dez'.split(),
        'en': 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(),
@@ -183,12 +184,57 @@ def bandeira():
                                  'es': 'Señal mensual del costo de generar, trasladada directo a la factura del mercado cautivo.'}[l]),
         periodo=three(lambda l: mlabel(ult, l)))
 
-for f in (bandeira, cmo, ear, carga, corte, expansao, mmgd, cde):
+
+def ccee_rows(pkg, ano):
+    res = json.loads(get(CCEE + 'package_show?id=' + pkg))['result']['resources']
+    r = [x for x in res if x['name'].endswith(str(ano)) and x.get('datastore_active')]
+    if not r: return []
+    d = json.loads(get(f"{CCEE}datastore_search?resource_id={r[-1]['id']}&limit=32000"))['result']
+    return d['records']
+
+# PLD médio mensal, Sudeste (CCEE)
+def pld():
+    rows = ccee_rows('pld_media_mensal', hoje.year - 1) + ccee_rows('pld_media_mensal', hoje.year)
+    m = pd.DataFrame(rows)
+    m = m[m.SUBMERCADO.str.upper().str.strip() == 'SUDESTE']
+    m['mes'] = pd.to_datetime(m.MES_REFERENCIA.astype(str), format='%Y%m')
+    m = m.sort_values('mes').drop_duplicates('mes', keep='last')
+    u = m.iloc[-1]; ult = u.mes; v = float(u.PLD_MEDIA_MES)
+    a12 = m.iloc[-12:].PLD_MEDIA_MES.astype(float)
+    return dict(id='pld', fonte='CCEE', ref=str(ult.date()), valor=three(lambda l: 'R$ ' + fmt(v, 0, l) + '/MWh'),
+        rotulo=three(lambda l: {'pt': 'PLD médio do Sudeste no mês', 'en': 'Average spot price (PLD), Southeast', 'es': 'PLD promedio del Sudeste en el mes'}[l]),
+        delta=three(lambda l: {'pt': f'de R$ {fmt(a12.min(),0,l)} a R$ {fmt(a12.max(),0,l)} em 12 meses', 'en': f'R$ {fmt(a12.min(),0,l)} to R$ {fmt(a12.max(),0,l)} over 12 months', 'es': f'de R$ {fmt(a12.min(),0,l)} a R$ {fmt(a12.max(),0,l)} en 12 meses'}[l]),
+        leitura=three(lambda l: {'pt': 'Preço da energia não contratada: mede o risco de quem fica exposto ou vende sobras.',
+                                 'en': 'Price of uncontracted energy: measures the risk of being exposed or selling surplus.',
+                                 'es': 'Precio de la energía no contratada: mide el riesgo de quedar expuesto o vender sobras.'}[l]),
+        periodo=three(lambda l: mlabel(ult, l)))
+
+# Participação do mercado livre no consumo (CCEE)
+def livre():
+    rows = []
+    for a in (hoje.year - 2, hoje.year - 1, hoje.year): rows += ccee_rows('consumo_mensal_ambiente_comercializacao', a)
+    m = pd.DataFrame(rows)
+    m['mes'] = pd.to_datetime(m.MES_REFERENCIA.astype(str), format='%Y%m')
+    m = m.sort_values('mes').drop_duplicates('mes', keep='last')
+    acl, acr = m.CONSUMO_TOTAL_ACL.astype(float), m.CONSUMO_TOTAL_ACR.astype(float)
+    sh = lambda i, j: acl.iloc[i:j].sum() / (acl.iloc[i:j].sum() + acr.iloc[i:j].sum()) * 100
+    v = sh(-12, None); b = sh(-24, -12) if len(m) >= 24 else None
+    ult = m.mes.iloc[-1]
+    dl = (lambda l: {'pt': f'{sig(v-b,l)} p.p. sobre os 12 meses anteriores', 'en': f'{sig(v-b,l)} pp vs. prior 12 months', 'es': f'{sig(v-b,l)} p.p. sobre los 12 meses anteriores'}[l]) if b is not None else (lambda l: '')
+    return dict(id='livre', fonte='CCEE', ref=str(ult.date()), valor=three(lambda l: fmt(v, 1, l) + '%'),
+        rotulo=three(lambda l: {'pt': 'Consumo atendido no mercado livre', 'en': 'Consumption served by the free market', 'es': 'Consumo atendido en el mercado libre'}[l]),
+        delta=three(dl),
+        leitura=three(lambda l: {'pt': 'Com a abertura do mercado, mais consumidores escolhem fornecedor e negociam preço e prazo.',
+                                 'en': 'As the market opens, more consumers choose their supplier and negotiate price and term.',
+                                 'es': 'Con la apertura del mercado, más consumidores eligen proveedor y negocian precio y plazo.'}[l]),
+        periodo=three(lambda l: {'pt': '12 meses até ', 'en': '12 months through ', 'es': '12 meses hasta '}[l] + mlabel(ult, l)))
+
+for f in (pld, livre, ear, carga, corte, expansao, mmgd, cde):
     kpi(f)
 
 out = dict(gerado=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), kpis=kpis, erros=erros)
 dest = sys.argv[1] if len(sys.argv) > 1 else 'data/painel.json'
-if len(kpis) < 6:
+if len(kpis) < 7:
     sys.exit(f'Poucos indicadores ({len(kpis)}); painel mantido. Erros: {erros}')
 json.dump(out, open(dest, 'w'), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False, indent=1)[:6000])

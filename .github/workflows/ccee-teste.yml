@@ -5,23 +5,11 @@ on:
 jobs:
   teste:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
-      - run: |
-          cat > p.py <<'PY'
-          import json, urllib.request
-          UA={'User-Agent':'alma-site-painel/1.0 (+https://almaenergia.com.br)'}
-          B='https://dadosabertos.ccee.org.br/api/3/action/'
-          def g(a): return json.loads(urllib.request.urlopen(urllib.request.Request(B+a,headers=UA),timeout=60).read())['result']
-          L=g('package_list'); print('TODOS',L)
-          for p in [x for x in L if 'pld' in x or x in ('consumo_mensal_ambiente_comercializacao','agente_qtd_contabilizacao','consumo_classe_agente')]:
-              try:
-                  r=g('package_show?id='+p)['resources']
-                  print('PKG',p,[(x['name'],x.get('datastore_active'),x['id'],x['url'][-60:]) for x in r][-4:])
-                  last=[x for x in r if x.get('datastore_active')][-1:]
-                  for x in last:
-                      d=g(f"datastore_search?resource_id={x['id']}&limit=3&sort=_id%20desc")
-                      print('  FIELDS',[f['id'] for f in d['fields']]); print('  ROWS',d['records'], 'TOTAL', d.get('total'))
-              except Exception as e: print('ERR',p,e)
-          PY
-          python3 p.py
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas pyarrow
+      - run: mkdir -p data && python tools/painel.py data/painel.json > /dev/null && echo "JSONSTART" && python -c "import json;print(json.dumps(json.load(open('data/painel.json')),ensure_ascii=False))"
