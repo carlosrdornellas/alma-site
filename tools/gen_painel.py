@@ -56,6 +56,7 @@ const $=id=>document.getElementById(id);
 {js}
 }}
 </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "45a006031901420eaf8e2b27a7061f65"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 '''
