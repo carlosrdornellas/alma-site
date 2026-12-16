@@ -1,7 +1,7 @@
 name: Atualizar painel do setor elétrico
 on:
   schedule:
-    - cron: '0 9 3,18 * *'   # dias 3 e 18 de cada mês, 6h de Brasília
+    - cron: '0 9 * * 1'   # toda segunda, 6h de Brasília (mais chances se a ANEEL falhar)
   workflow_dispatch:
 permissions:
   contents: write
