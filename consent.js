@@ -1,6 +1,6 @@
 /* Aviso de cookies (LGPD) + LinkedIn Insight Tag, carregado só com consentimento. */
 (function () {
-  var PARTNER_ID = "__LI_PARTNER_ID__";
+  var PARTNER_ID = "10611972";
   var KEY = "alma_cookies";
   var lang = (document.documentElement.lang || "pt").slice(0, 2);
   var T = {
