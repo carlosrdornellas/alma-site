@@ -1,0 +1,19 @@
+name: Teste de acesso CCEE
+on:
+  push:
+    branches: [ccee-teste]
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          UA='alma-site-painel/1.0 (+https://almaenergia.com.br)'
+          curl -s -m 60 -A "$UA" -o list.json -w "package_list HTTP %{http_code}\n" https://dadosabertos.ccee.org.br/api/3/action/package_list || true
+          head -c 300 list.json; echo
+          python3 - <<'PY' || true
+          import json
+          d=json.load(open('list.json'))['result']
+          print(len(d),'pacotes')
+          print([x for x in d if any(k in x for k in ('pld','preco','consumo','migra','agente','carga','contrato'))])
+          PY
