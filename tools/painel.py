@@ -323,9 +323,9 @@ def agentes():
         valor=three(lambda l: fmt(v, 0, l)),
         rotulo=three(lambda l: {'pt': 'Consumidores livres e especiais na CCEE', 'en': 'Free-market consumers at CCEE', 'es': 'Consumidores libres y especiales en la CCEE'}[l]),
         delta=three(lambda l: {'pt': f'{sig(v-b,l)[0]}{fmt(abs(v-b),0,l)} em 12 meses', 'en': f'{sig(v-b,l)[0]}{fmt(abs(v-b),0,l)} in 12 months', 'es': f'{sig(v-b,l)[0]}{fmt(abs(v-b),0,l)} en 12 meses'}[l]),
-        leitura=three(lambda l: {'pt': 'Ritmo da migração: cada novo agente é um contrato a disputar no varejo de energia.',
-                                 'en': 'Migration pace: each new agent is a contract up for grabs in energy retail.',
-                                 'es': 'Ritmo de migración: cada nuevo agente es un contrato a disputar en el minorista.'}[l]),
+        leitura=three(lambda l: {'pt': 'Quem negocia direto na CCEE; abaixo de 500 kW a migração passa a ser pelo comercializador varejista.',
+                                 'en': 'Those trading directly at CCEE; below 500 kW, migration now runs through retail suppliers.',
+                                 'es': 'Quien negocia directo en la CCEE; por debajo de 500 kW la migración pasa por el comercializador minorista.'}[l]),
         periodo=three(lambda l: mlabel(ult, l)))
 
 for f in (pld, livre, agentes, carga, ear, expansao, mmgd, corte, rede, leilao, tarifa, bandeira, cde):

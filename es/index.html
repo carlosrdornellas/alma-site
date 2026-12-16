@@ -42,19 +42,20 @@ img{max-width:100%;display:block}
 .dash-h{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
 .dash-h b{color:var(--ink);font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
 .live{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(139,184,42,.18)}
-.kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.kg2{border-top:1px solid var(--line)}
+.kg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.grp{border-top:1px solid var(--line);min-width:0}
+.grp h4{margin:0;padding:14px 22px 0;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);font-weight:700}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo .grp+.grp{border-left:1px solid var(--line)}
 .kt{padding:22px 22px 18px;display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--line);min-width:0}
 .kg .kt:first-child{border-left:0}
 .kt .lb{font-size:13px;color:var(--soft);line-height:1.35;min-height:2.7em}
-.kt .v{font-weight:700;color:var(--ink);line-height:1.05;font-size:clamp(24px,2vw,30px);letter-spacing:-.01em}
-.kg1 .kt .v{font-size:clamp(30px,2.8vw,42px);color:var(--orange)}
+.kt .v{font-weight:700;color:var(--ink);line-height:1.05;font-size:clamp(26px,2.3vw,34px);letter-spacing:-.01em}
 .kt .dl{font-size:13px;font-weight:600;color:var(--ink);display:flex;gap:6px;align-items:baseline}
 .kt .ar{font-size:11px;color:var(--soft)}
 .sp{margin:8px 0 2px;outline:none;cursor:crosshair}
 .sp:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:4px}
 .pl{position:relative;height:44px}
-.kg1 .pl{height:56px}
 .sp svg{width:100%;height:100%;display:block;overflow:visible}
 .pl .dot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 2px #0f171e;pointer-events:none}
 .pl .dot.h{background:var(--ink)}
@@ -63,8 +64,8 @@ img{max-width:100%;display:block}
 .sp .ax{display:flex;justify-content:space-between;font-size:11px;color:#6f7d8a;margin-top:2px}
 .kt p{font-size:14px;line-height:1.45;color:var(--soft);margin:6px 0 0;flex:1}
 .kt .src{font-size:11.5px;color:#7d8b98;margin-top:8px}
-@media(max-width:980px){.kg{grid-template-columns:repeat(2,minmax(0,1fr))}.kg .kt:nth-child(3){border-left:0}.kg .kt:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:560px){.kg{grid-template-columns:minmax(0,1fr)}.kg .kt{border-left:0}.kg .kt:nth-child(n+2){border-top:1px solid var(--line)}.kt .lb{min-height:0}.dash-h{padding:12px 16px}.kt{padding:18px 16px}}
+@media(max-width:980px){.duo{grid-template-columns:minmax(0,1fr)}.duo .grp+.grp{border-left:0}.kg{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}.kg .kt:nth-child(3){border-left:0;border-top:1px solid var(--line);grid-column:1/-1}}
+@media(max-width:560px){.kg{grid-template-columns:minmax(0,1fr)}.kg .kt{border-left:0}.kg .kt:nth-child(n+2){border-top:1px solid var(--line)}.kt .lb{min-height:0}.dash-h{padding:12px 16px}.kt{padding:16px}.grp h4{padding:14px 16px 0}}
 .grid{display:grid;gap:16px;margin-top:36px}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -294,8 +295,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <p class="lead">Los indicadores que pesan en el bolsillo de quien genera, consume o invierte en energía, con la lectura de ALMA. Actualizados cada mes con datos abiertos de la CCEE, del ONS y de la ANEEL.</p>
  <div class="dash">
   <div class="dash-h"><b><i class="live" aria-hidden="true"></i>Panel ALMA · Sector eléctrico brasileño</b><span id="kpinote"></span></div>
-  <div class="kg kg1" id="kpis1"></div>
-  <div class="kg kg2" id="kpis2"></div>
+  <div id="kgrid"></div>
  </div>
 </div></section>
 
@@ -426,8 +426,10 @@ el.addEventListener('focus',()=>show(n-1));el.addEventListener('keydown',e=>{let
 el.addEventListener('pointerleave',()=>{h.style.display='none'})}
 const tile=k=>`<div class="kt"><span class="lb">${k.rotulo[L]}</span><span class="v">${k.valor[L]}</span><span class="dl">${k.dir?`<span class="ar" aria-hidden="true">${k.dir>0?'▲':'▼'}</span>`:''}${k.delta[L]}</span>${spark(k)}<p>${k.leitura[L]}</p><span class="src">${T[0]}: ${k.fonte} · ${k.periodo[L]}</span></div>`;
 fetch((L==='pt'?'':'../')+'data/painel.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const K=d.kpis;
-$('kpis1').innerHTML=K.slice(0,4).map(tile).join('');$('kpis2').innerHTML=K.slice(4).map(tile).join('');
-document.querySelectorAll('#painel .sp').forEach((el,i)=>wire(el,K[i]));
+const G={pt:{com:'Comercialização e mercado livre',op:'Operação do sistema',tr:'Transmissão',ger:'Geração',dis:'Distribuição e tarifas'},en:{com:'Trading and free market',op:'System operation',tr:'Transmission',ger:'Generation',dis:'Distribution and tariffs'},es:{com:'Comercialización y mercado libre',op:'Operación del sistema',tr:'Transmisión',ger:'Generación',dis:'Distribución y tarifas'}}[L];
+const by=g=>K.filter(k=>k.grupo===g),ord=[],grp=g=>{const ks=by(g);ord.push(...ks);return ks.length?`<div class="grp"><h4>${G[g]}</h4><div class="kg" style="--n:${ks.length}">${ks.map(tile).join('')}</div></div>`:''};
+$('kgrid').innerHTML=grp('com')+`<div class="duo">${grp('op')}${grp('tr')}</div>`+grp('ger')+grp('dis');
+document.querySelectorAll('#painel .sp').forEach((el,i)=>wire(el,ord.filter(k=>k.serie&&k.serie.length>1)[i]));
 const g=new Date(d.gerado.replace('Z',':00Z'));$('kpinote').textContent=T[1]+' '+g.toLocaleDateString(LOC)+' · CCEE · ONS · ANEEL';
 }).catch(()=>{$('painel').style.display='none'})})();
 const hdr=$('hdr');const onS=()=>hdr.classList.toggle('on',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
