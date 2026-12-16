@@ -1,1 +1,1347 @@
-{"gerado": "2026-12-16T17:08Z", "kpis": [{"id": "pld", "serie": [["2025-12-01", 265.89], ["2026-01-01", 247.36], ["2026-02-01", 382.41], ["2026-03-01", 301.85], ["2026-04-01", 211.38], ["2026-05-01", 220.05], ["2026-06-01", 187.83], ["2026-07-01", 135.38], ["2026-08-01", 128.12], ["2026-09-01", 125.78], ["2026-10-01", 84.79], ["2026-11-01", 85.37]], "un": "R$/MWh", "nd": 0, "tipo": "linha", "fonte": "CCEE", "ref": "2026-11-01", "valor": {"pt": "R$ 85/MWh", "en": "R$ 85/MWh", "es": "R$ 85/MWh"}, "rotulo": {"pt": "PLD médio no mês, Sudeste e demais submercados", "en": "Average spot price (PLD), Southeast and other submarkets", "es": "PLD promedio en el mes, Sudeste y demás submercados"}, "delta": {"pt": "S R$ 85 · NE R$ 85 · N R$ 85; 12 meses: R$ 85 a 382", "en": "S R$ 85 · NE R$ 85 · N R$ 85; 12 months: R$ 85 to 382", "es": "S R$ 85 · NE R$ 85 · N R$ 85; 12 meses: R$ 85 a 382"}, "leitura": {"pt": "Preço da energia não contratada: mede o risco de quem fica exposto ou vende sobras.", "en": "Price of uncontracted energy: measures the risk of being exposed or selling surplus.", "es": "Precio de la energía no contratada: mide el riesgo de quedar expuesto o vender sobras."}, "periodo": {"pt": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026"}, "grupo": "com"}, {"id": "livre", "dir": -1, "serie": [["2025-11-01", 42.95], ["2025-12-01", 39.81], ["2026-01-01", 41.25], ["2026-02-01", 39.75], ["2026-03-01", 39.95], ["2026-04-01", 40.53], ["2026-05-01", 41.47], ["2026-06-01", 42.45], ["2026-07-01", 42.6], ["2026-08-01", 41.5], ["2026-09-01", 40.46], ["2026-10-01", 40.18]], "un": "%", "nd": 1, "tipo": "linha", "fonte": "CCEE", "ref": "2026-10-01", "valor": {"pt": "41,1%", "en": "41.1%", "es": "41,1%"}, "rotulo": {"pt": "Consumo atendido no mercado livre", "en": "Consumption served by the free market", "es": "Consumo atendido en el mercado libre"}, "delta": {"pt": "−1,0 p.p. sobre os 12 meses anteriores", "en": "−1.0 pp vs. prior 12 months", "es": "−1,0 p.p. sobre los 12 meses anteriores"}, "leitura": {"pt": "Com a abertura do mercado, mais consumidores escolhem fornecedor e negociam preço e prazo.", "en": "As the market opens, more consumers choose their supplier and negotiate price and term.", "es": "Con la apertura del mercado, más consumidores eligen proveedor y negocian precio y plazo."}, "periodo": {"pt": "12 meses até out. 2026", "en": "12 months through Oct 2026", "es": "12 meses hasta oct. 2026"}, "grupo": "com"}, {"id": "varejo", "dir": 1, "serie": [["2025-11-01", 38542], ["2025-12-01", 38758], ["2026-01-01", 39015], ["2026-02-01", 39072], ["2026-03-01", 39094], ["2026-04-01", 39050], ["2026-05-01", 39004], ["2026-06-01", 38970], ["2026-07-01", 38924], ["2026-08-01", 38869], ["2026-09-01", 38820], ["2026-10-01", 38750]], "un": "", "nd": 0, "tipo": "linha", "fonte": "CCEE", "ref": "2026-10-01", "valor": {"pt": "38.750", "en": "38,750", "es": "38.750"}, "rotulo": {"pt": "Cargas representadas por comercializadores varejistas", "en": "Loads represented by retail suppliers", "es": "Cargas representadas por comercializadores minoristas"}, "delta": {"pt": "+1,2% em 12 meses", "en": "+1.2% in 12 months", "es": "+1,2% en 12 meses"}, "leitura": {"pt": "Porta de entrada dos menores consumidores no mercado livre: mede o ritmo da migração.", "en": "Gateway for smaller consumers into the free market: tracks the pace of migration.", "es": "Puerta de entrada de los consumidores menores al mercado libre: mide el ritmo de migración."}, "periodo": {"pt": "out. 2026", "en": "Oct 2026", "es": "oct. 2026"}, "grupo": "com"}, {"id": "liquidacao", "serie": [["2025-11-01", 12.51], ["2025-12-01", 10.32], ["2026-01-01", 10.87], ["2026-02-01", 7.24], ["2026-03-01", 0.0], ["2026-04-01", 0.0], ["2026-05-01", 14.36], ["2026-06-01", 18.72], ["2026-07-01", 20.35], ["2026-08-01", 20.96], ["2026-09-01", 18.96], ["2026-10-01", 18.77]], "un": "%", "nd": 1, "tipo": "barra", "fonte": "CCEE", "ref": "2026-10-01", "valor": {"pt": "R$ 2,39 bi", "en": "R$ 2.39 bn", "es": "R$ 2,39 mil M"}, "rotulo": {"pt": "Liquidação do mercado de curto prazo no mês", "en": "Spot market settlement in the month", "es": "Liquidación del mercado de corto plazo en el mes"}, "delta": {"pt": "inadimplência de 18,8%", "en": "18.8% unpaid", "es": "impago de 18,8%"}, "leitura": {"pt": "Valor que não é pago trava o recebimento de quem tem crédito na CCEE e pesa no caixa.", "en": "Unpaid amounts hold back payment to creditors at CCEE and strain cash flow.", "es": "Lo que no se paga retrasa el cobro de quien tiene crédito en la CCEE y pesa en la caja."}, "periodo": {"pt": "out. 2026", "en": "Oct 2026", "es": "oct. 2026"}, "grupo": "com"}, {"id": "ess", "dir": 0, "serie": [["2025-11-01", 70.9], ["2025-12-01", 92.1], ["2026-01-01", 84.3], ["2026-02-01", 131.9], ["2026-03-01", 302.4], ["2026-04-01", 133.7], ["2026-05-01", 113.5], ["2026-06-01", 74.8], ["2026-07-01", 61.3], ["2026-08-01", 141.5], ["2026-09-01", 293.8], ["2026-10-01", 659.5]], "un": "R$ mi", "nd": 0, "tipo": "barra", "fonte": "CCEE", "ref": "2026-10-01", "valor": {"pt": "R$ 2,16 bi", "en": "R$ 2.16 bn", "es": "R$ 2,16 mil M"}, "rotulo": {"pt": "Encargos de serviços do sistema (ESS), 12 meses", "en": "System service charges (ESS), 12 months", "es": "Cargos por servicios del sistema (ESS), 12 meses"}, "delta": {"pt": "despacho fora da ordem de mérito", "en": "out-of-merit dispatch", "es": "despacho fuera del orden de mérito"}, "leitura": {"pt": "Custo de despachar térmicas e serviços fora do preço, rateado entre todos os consumidores.", "en": "Cost of out-of-merit thermal dispatch and services, shared by all consumers.", "es": "Costo de despachar térmicas y servicios fuera del precio, repartido entre todos."}, "periodo": {"pt": "12 meses até out. 2026", "en": "12 months through Oct 2026", "es": "12 meses hasta oct. 2026"}, "grupo": "com"}, {"id": "reserva", "serie": [["2025-12-01", 917.1], ["2026-01-01", 938.7], ["2026-02-01", 877.0], ["2026-03-01", 787.1], ["2026-04-01", 863.2], ["2026-05-01", 1226.6], ["2026-06-01", 779.9], ["2026-07-01", 841.6], ["2026-08-01", 820.3], ["2026-09-01", 879.5], ["2026-10-01", 974.1], ["2026-11-01", 1080.7]], "un": "R$ mi", "nd": 0, "tipo": "barra", "fonte": "CCEE", "ref": "2026-11-01", "valor": {"pt": "R$ 10,99 bi", "en": "R$ 10.99 bn", "es": "R$ 10,99 mil M"}, "rotulo": {"pt": "Encargo de energia de reserva, 12 meses", "en": "Reserve energy charge, 12 months", "es": "Cargo de energía de reserva, 12 meses"}, "delta": {"pt": "R$ 1,08 bi em nov. 2026", "en": "R$ 1.08 bn in Nov 2026", "es": "R$ 1,08 mil M en nov. 2026"}, "leitura": {"pt": "Segurança de suprimento paga por todos no consumo; entra no custo de quem compra energia.", "en": "Supply security paid for by all consumption; part of every buyer’s cost.", "es": "Seguridad de suministro pagada por todo el consumo; entra en el costo de quien compra."}, "periodo": {"pt": "12 meses até nov. 2026", "en": "12 months through Nov 2026", "es": "12 meses hasta nov. 2026"}, "grupo": "com"}, {"id": "carga", "dir": 1, "serie": [["2025-10-31", 82.16], ["2025-11-30", 82.08], ["2025-12-31", 84.17], ["2026-01-31", 84.82], ["2026-02-28", 88.48], ["2026-03-31", 88.34], ["2026-04-30", 85.77], ["2026-05-31", 82.32], ["2026-06-30", 80.13], ["2026-07-31", 80.22], ["2026-08-31", 83.56], ["2026-09-30", 84.02]], "un": "GWmed", "nd": 1, "tipo": "linha", "fonte": "ONS", "ref": "2026-09-30", "valor": {"pt": "83,8 GWmed", "en": "83.8 GW avg", "es": "83,8 GWmed"}, "rotulo": {"pt": "Carga do SIN, média de 12 meses", "en": "Grid load (SIN), 12-month average", "es": "Carga del SIN, promedio de 12 meses"}, "delta": {"pt": "+3,0% sobre os 12 meses anteriores", "en": "+3.0% vs. prior 12 months", "es": "+3,0% sobre los 12 meses anteriores"}, "leitura": {"pt": "Ritmo da demanda: orienta contratação de longo prazo e risco de sobra ou falta de energia.", "en": "Demand pace: drives long-term contracting and the risk of surplus or shortage.", "es": "Ritmo de la demanda: orienta la contratación de largo plazo y el riesgo de sobra o falta de energía."}, "periodo": {"pt": "até set. 2026", "en": "through Sep 2026", "es": "hasta sep. 2026"}, "grupo": "op"}, {"id": "ear", "dir": 1, "serie": [["2025-12-01", 45.5], ["2026-01-01", 50.01], ["2026-02-01", 59.52], ["2026-03-01", 69.0], ["2026-04-01", 70.89], ["2026-05-01", 72.25], ["2026-06-01", 71.14], ["2026-07-01", 69.67], ["2026-08-01", 64.31], ["2026-09-01", 61.41], ["2026-10-01", 58.27], ["2026-11-01", 58.98], ["2026-12-01", 61.81]], "un": "%", "nd": 1, "tipo": "linha", "fonte": "ONS", "ref": "2026-12-15", "valor": {"pt": "61,8%", "en": "61.8%", "es": "61,8%"}, "rotulo": {"pt": "Nível dos reservatórios do SIN", "en": "SIN hydro reservoir storage", "es": "Nivel de los embalses del SIN"}, "delta": {"pt": "+17,1 p.p. sobre um ano antes", "en": "+17.1 pp vs. a year earlier", "es": "+17,1 p.p. sobre un año antes"}, "leitura": {"pt": "Água guardada é o principal motor do preço de curto prazo e das bandeiras.", "en": "Stored water is the main driver of spot prices and tariff flags.", "es": "El agua almacenada es el principal motor del precio de corto plazo y de las banderas."}, "periodo": {"pt": "15/12/2026", "en": "Dec 15, 2026", "es": "15/12/2026"}, "grupo": "op"}, {"id": "rede", "dir": 1, "serie": [["2026-01-01", 365.9], ["2026-02-01", 550.9], ["2026-03-01", 355.3], ["2026-04-01", 0.0], ["2026-05-01", 1603.7], ["2026-06-01", 1063.6], ["2026-07-01", 1073.0], ["2026-08-01", 250.9], ["2026-09-01", 961.0], ["2026-10-01", 209.9], ["2026-11-01", 911.6], ["2026-12-01", 133.9]], "un": "km", "nd": 0, "tipo": "barra", "fonte": "ONS", "ref": "2026-12-12", "valor": {"pt": "197,1 mil km", "en": "197.1k km", "es": "197,1 mil km"}, "rotulo": {"pt": "Linhas de transmissão em operação", "en": "Transmission lines in operation", "es": "Líneas de transmisión en operación"}, "delta": {"pt": "+8.062 km em 12 meses", "en": "+8,062 km in 12 months", "es": "+8.062 km en 12 meses"}, "leitura": {"pt": "Rede que chega antes do gargalo reduz cortes e libera conexão de novos projetos.", "en": "Grid that arrives ahead of bottlenecks cuts curtailment and frees up connections.", "es": "Red que llega antes del cuello de botella reduce recortes y libera conexión."}, "periodo": {"pt": "até 12/12/2026", "en": "through Dec 12, 2026", "es": "hasta 12/12/2026"}, "grupo": "tr"}, {"id": "leilao", "serie": [["2017", 21.91], ["2018", 19.19], ["2019", 4.22], ["2020", 7.35], ["2021", 4.19], ["2022", 18.8], ["2023", 37.5], ["2024", 21.5]], "un": "R$ bi", "nd": 1, "tipo": "barra", "fonte": "ANEEL", "ref": "2024-09-27", "valor": {"pt": "R$ 3,3 bi", "en": "R$ 3.3 bn", "es": "R$ 3,3 mil M"}, "rotulo": {"pt": "Investimento no último leilão de transmissão", "en": "Investment in the latest transmission auction", "es": "Inversión en la última subasta de transmisión"}, "delta": {"pt": "783 km, deságio de 49% na receita", "en": "783 km, 49% revenue discount", "es": "783 km, descuento de 49% en el ingreso"}, "leitura": {"pt": "Deságio alto barateia a tarifa, mas exige atenção a prazo e execução das obras.", "en": "Deep discounts lower tariffs but call for close watch on delivery.", "es": "Un descuento alto abarata la tarifa, pero exige atención a plazos y obras."}, "periodo": {"pt": "set. 2024", "en": "Sep 2024", "es": "sep. 2024"}, "grupo": "tr"}, {"id": "expansao", "dir": 1, "serie": [["2025-12-01", 0.677], ["2026-01-01", 0.536], ["2026-02-01", 0.738], ["2026-03-01", 1.099], ["2026-04-01", 0.055], ["2026-05-01", 0.013], ["2026-06-01", 0.249], ["2026-07-01", 0.199], ["2026-08-01", 1.964], ["2026-09-01", 0.331], ["2026-10-01", 0.704], ["2026-11-01", 0.105]], "un": "GW", "nd": 2, "tipo": "barra", "fonte": "ANEEL", "ref": "2026-12-01", "valor": {"pt": "221,4 GW", "en": "221.4 GW", "es": "221,4 GW"}, "rotulo": {"pt": "Capacidade centralizada em operação", "en": "Utility-scale capacity in operation", "es": "Capacidad centralizada en operación"}, "delta": {"pt": "+6,7 GW em 12 meses, 80% eólica e solar", "en": "+6.7 GW in 12 months, 80% wind and solar", "es": "+6,7 GW en 12 meses, 80% eólica y solar"}, "leitura": {"pt": "Oferta crescendo mais que a carga pressiona preços e amplia cortes de geração.", "en": "Supply outpacing load pushes prices down and widens curtailment.", "es": "Oferta que crece más que la carga presiona precios y amplía los recortes."}, "periodo": {"pt": "01/12/2026", "en": "Dec 01, 2026", "es": "01/12/2026"}, "grupo": "ger"}, {"id": "mmgd", "dir": 1, "serie": [["2026-01-01", 50.26], ["2026-02-01", 51.0], ["2026-03-01", 51.89], ["2026-04-01", 52.82], ["2026-05-01", 53.65], ["2026-06-01", 54.34], ["2026-07-01", 54.98], ["2026-08-01", 55.52], ["2026-09-01", 55.91], ["2026-10-01", 56.42], ["2026-11-01", 56.55], ["2026-12-01", 56.55]], "un": "GW", "nd": 1, "tipo": "linha", "fonte": "ANEEL", "ref": "2026-12-16", "valor": {"pt": "56,5 GW", "en": "56.5 GW", "es": "56,5 GW"}, "rotulo": {"pt": "Micro e minigeração distribuída instalada", "en": "Installed distributed generation (DG)", "es": "Micro y minigeneración distribuida instalada"}, "delta": {"pt": "7,4 GW conectados em 12 meses", "en": "7.4 GW connected in 12 months", "es": "7,4 GW conectados en 12 meses"}, "leitura": {"pt": "Muda a curva de carga das distribuidoras e a divisão de custos entre consumidores.", "en": "It reshapes utility load curves and how costs are shared among consumers.", "es": "Cambia la curva de carga de las distribuidoras y el reparto de costos entre consumidores."}, "periodo": {"pt": "16/12/2026", "en": "Dec 16, 2026", "es": "16/12/2026"}, "grupo": "ger"}, {"id": "corte", "serie": [["2025-12-01", 16.33], ["2026-01-01", 21.79], ["2026-02-01", 9.4], ["2026-03-01", 15.73], ["2026-04-01", 19.23], ["2026-05-01", 20.93], ["2026-06-01", 18.46], ["2026-07-01", 24.88], ["2026-08-01", 28.21], ["2026-09-01", 27.3], ["2026-10-01", 23.97], ["2026-11-01", 20.77]], "un": "%", "nd": 1, "tipo": "barra", "fonte": "ONS", "ref": "2026-11-01", "valor": {"pt": "21,6%", "en": "21.6%", "es": "21,6%"}, "rotulo": {"pt": "Geração eólica e solar cortada pelo ONS", "en": "Wind and solar output curtailed by ONS", "es": "Generación eólica y solar recortada por el ONS"}, "delta": {"pt": "38,9 TWh em 12 meses", "en": "38.9 TWh in 12 months", "es": "38,9 TWh en 12 meses"}, "leitura": {"pt": "Receita que geradores deixam de faturar: pesa em PPAs, financiamento e escolha de local.", "en": "Revenue generators lose: it weighs on PPAs, financing and site selection.", "es": "Ingreso que los generadores dejan de facturar: pesa en PPAs, financiamiento y elección de sitio."}, "periodo": {"pt": "até nov. 2026", "en": "through Nov 2026", "es": "hasta nov. 2026"}, "grupo": "ger"}, {"id": "tarifa", "dir": 1, "serie": [["2026-01-01", 792.4], ["2026-02-01", 792.4], ["2026-03-01", 794.3], ["2026-04-01", 801.7], ["2026-05-01", 802.9], ["2026-06-01", 807.2], ["2026-07-01", 831.3], ["2026-08-01", 836.6], ["2026-09-01", 838.5], ["2026-10-01", 839.5], ["2026-11-01", 843.3], ["2026-12-01", 844.9]], "un": "R$/MWh", "nd": 0, "tipo": "linha", "fonte": "ANEEL", "ref": "2026-12-16", "valor": {"pt": "R$ 845/MWh", "en": "R$ 845/MWh", "es": "R$ 845/MWh"}, "rotulo": {"pt": "Tarifa residencial média, sem impostos", "en": "Average residential tariff, pre-tax", "es": "Tarifa residencial media, sin impuestos"}, "delta": {"pt": "+7,5% em 12 meses, média de 101 distribuidoras", "en": "+7.5% in 12 months, average of 101 utilities", "es": "+7,5% en 12 meses, promedio de 101 distribuidoras"}, "leitura": {"pt": "Referência do custo cativo: base para comparar com o mercado livre e a geração própria.", "en": "Benchmark of regulated cost, to compare with the free market and self-generation.", "es": "Referencia del costo cautivo, para comparar con el mercado libre y la generación propia."}, "periodo": {"pt": "16/12/2026", "en": "Dec 16, 2026", "es": "16/12/2026"}, "grupo": "dis"}, {"id": "bandeira", "serie": [["2026-01-01", 0.0], ["2026-02-01", 0.0], ["2026-03-01", 0.0], ["2026-04-01", 0.0], ["2026-05-01", 18.85], ["2026-06-01", 18.85], ["2026-07-01", 18.85], ["2026-08-01", 18.85], ["2026-09-01", 18.85], ["2026-10-01", 0.0], ["2026-11-01", 0.0], ["2026-12-01", 0.0]], "un": "R$/MWh", "nd": 2, "tipo": "barra", "fonte": "ANEEL", "ref": "2026-12-01", "valor": {"pt": "Verde", "en": "Green", "es": "Verde"}, "rotulo": {"pt": "Bandeira tarifária do mês", "en": "Tariff flag this month", "es": "Bandera tarifaria del mes"}, "delta": {"pt": "5 de 12 meses com bandeira acionada", "en": "5 of the last 12 months with a surcharge flag", "es": "5 de 12 meses con bandera activada"}, "leitura": {"pt": "Sinal mensal do custo de gerar energia, repassado direto à conta do mercado cativo.", "en": "Monthly signal of generation cost, passed straight to regulated consumers’ bills.", "es": "Señal mensual del costo de generar, trasladada directo a la factura del mercado cautivo."}, "periodo": {"pt": "dez. 2026", "en": "Dec 2026", "es": "dic. 2026"}, "grupo": "dis"}, {"id": "cde", "dir": 1, "serie": [["2019", 20.21], ["2020", 21.91], ["2021", 23.92], ["2022", 32.1], ["2023", 34.99], ["2024", 37.17], ["2025", 49.23], ["2026", 52.66]], "un": "R$ bi", "nd": 1, "tipo": "barra", "fonte": "ANEEL", "ref": "2026", "valor": {"pt": "R$ 52,7 bi", "en": "R$ 52.7 bn", "es": "R$ 52,7 mil M"}, "rotulo": {"pt": "Orçamento da CDE em 2026", "en": "CDE subsidy budget, 2026", "es": "Presupuesto de la CDE en 2026"}, "delta": {"pt": "+7,0% sobre 2025", "en": "+7.0% vs. 2025", "es": "+7,0% sobre 2025"}, "leitura": {"pt": "Encargo de subsídios pago por todos na conta de luz.", "en": "Subsidy charge paid by every consumer on the power bill.", "es": "Cargo de subsidios que todos pagan en la factura de luz."}, "periodo": {"pt": "2026", "en": "2026", "es": "2026"}, "grupo": "dis"}], "erros": [], "mantidos": []}
+{
+ "gerado": "2026-12-16T17:26Z",
+ "kpis": [
+  {
+   "id": "pld",
+   "serie": [
+    [
+     "2025-12-01",
+     265.89
+    ],
+    [
+     "2026-01-01",
+     247.36
+    ],
+    [
+     "2026-02-01",
+     382.41
+    ],
+    [
+     "2026-03-01",
+     301.85
+    ],
+    [
+     "2026-04-01",
+     211.38
+    ],
+    [
+     "2026-05-01",
+     220.05
+    ],
+    [
+     "2026-06-01",
+     187.83
+    ],
+    [
+     "2026-07-01",
+     135.38
+    ],
+    [
+     "2026-08-01",
+     128.12
+    ],
+    [
+     "2026-09-01",
+     125.78
+    ],
+    [
+     "2026-10-01",
+     84.79
+    ],
+    [
+     "2026-11-01",
+     85.37
+    ]
+   ],
+   "un": "R$/MWh",
+   "nd": 0,
+   "tipo": "linha",
+   "fonte": "CCEE",
+   "ref": "2026-11-01",
+   "valor": {
+    "pt": "R$ 85/MWh",
+    "en": "R$ 85/MWh",
+    "es": "R$ 85/MWh"
+   },
+   "rotulo": {
+    "pt": "PLD médio no mês, Sudeste e demais submercados",
+    "en": "Average spot price (PLD), Southeast and other submarkets",
+    "es": "PLD promedio en el mes, Sudeste y demás submercados"
+   },
+   "delta": {
+    "pt": "S R$ 85 · NE R$ 85 · N R$ 85; 12 meses: R$ 85 a 382",
+    "en": "S R$ 85 · NE R$ 85 · N R$ 85; 12 months: R$ 85 to 382",
+    "es": "S R$ 85 · NE R$ 85 · N R$ 85; 12 meses: R$ 85 a 382"
+   },
+   "leitura": {
+    "pt": "Preço da energia não contratada: mede o risco de quem fica exposto ou vende sobras.",
+    "en": "Price of uncontracted energy: measures the risk of being exposed or selling surplus.",
+    "es": "Precio de la energía no contratada: mide el riesgo de quedar expuesto o vender sobras."
+   },
+   "periodo": {
+    "pt": "nov. 2026",
+    "en": "Nov 2026",
+    "es": "nov. 2026"
+   },
+   "grupo": "com"
+  },
+  {
+   "id": "livre",
+   "dir": -1,
+   "serie": [
+    [
+     "2025-11-01",
+     42.95
+    ],
+    [
+     "2025-12-01",
+     39.81
+    ],
+    [
+     "2026-01-01",
+     41.25
+    ],
+    [
+     "2026-02-01",
+     39.75
+    ],
+    [
+     "2026-03-01",
+     39.95
+    ],
+    [
+     "2026-04-01",
+     40.53
+    ],
+    [
+     "2026-05-01",
+     41.47
+    ],
+    [
+     "2026-06-01",
+     42.45
+    ],
+    [
+     "2026-07-01",
+     42.6
+    ],
+    [
+     "2026-08-01",
+     41.5
+    ],
+    [
+     "2026-09-01",
+     40.46
+    ],
+    [
+     "2026-10-01",
+     40.18
+    ]
+   ],
+   "un": "%",
+   "nd": 1,
+   "tipo": "linha",
+   "fonte": "CCEE",
+   "ref": "2026-10-01",
+   "valor": {
+    "pt": "41,1%",
+    "en": "41.1%",
+    "es": "41,1%"
+   },
+   "rotulo": {
+    "pt": "Consumo atendido no mercado livre",
+    "en": "Consumption served by the free market",
+    "es": "Consumo atendido en el mercado libre"
+   },
+   "delta": {
+    "pt": "−1,0 p.p. sobre os 12 meses anteriores",
+    "en": "−1.0 pp vs. prior 12 months",
+    "es": "−1,0 p.p. sobre los 12 meses anteriores"
+   },
+   "leitura": {
+    "pt": "Com a abertura do mercado, mais consumidores escolhem fornecedor e negociam preço e prazo.",
+    "en": "As the market opens, more consumers choose their supplier and negotiate price and term.",
+    "es": "Con la apertura del mercado, más consumidores eligen proveedor y negocian precio y plazo."
+   },
+   "periodo": {
+    "pt": "12 meses até out. 2026",
+    "en": "12 months through Oct 2026",
+    "es": "12 meses hasta oct. 2026"
+   },
+   "grupo": "com"
+  },
+  {
+   "id": "varejo",
+   "dir": 1,
+   "serie": [
+    [
+     "2025-11-01",
+     38542
+    ],
+    [
+     "2025-12-01",
+     38758
+    ],
+    [
+     "2026-01-01",
+     39015
+    ],
+    [
+     "2026-02-01",
+     39072
+    ],
+    [
+     "2026-03-01",
+     39094
+    ],
+    [
+     "2026-04-01",
+     39050
+    ],
+    [
+     "2026-05-01",
+     39004
+    ],
+    [
+     "2026-06-01",
+     38970
+    ],
+    [
+     "2026-07-01",
+     38924
+    ],
+    [
+     "2026-08-01",
+     38869
+    ],
+    [
+     "2026-09-01",
+     38820
+    ],
+    [
+     "2026-10-01",
+     38750
+    ]
+   ],
+   "un": "",
+   "nd": 0,
+   "tipo": "linha",
+   "fonte": "CCEE",
+   "ref": "2026-10-01",
+   "valor": {
+    "pt": "38.750",
+    "en": "38,750",
+    "es": "38.750"
+   },
+   "rotulo": {
+    "pt": "Cargas representadas por comercializadores varejistas",
+    "en": "Loads represented by retail suppliers",
+    "es": "Cargas representadas por comercializadores minoristas"
+   },
+   "delta": {
+    "pt": "+1,2% em 12 meses",
+    "en": "+1.2% in 12 months",
+    "es": "+1,2% en 12 meses"
+   },
+   "leitura": {
+    "pt": "Porta de entrada dos menores consumidores no mercado livre: mede o ritmo da migração.",
+    "en": "Gateway for smaller consumers into the free market: tracks the pace of migration.",
+    "es": "Puerta de entrada de los consumidores menores al mercado libre: mide el ritmo de migración."
+   },
+   "periodo": {
+    "pt": "out. 2026",
+    "en": "Oct 2026",
+    "es": "oct. 2026"
+   },
+   "grupo": "com"
+  },
+  {
+   "id": "liquidacao",
+   "serie": [
+    [
+     "2025-11-01",
+     12.51
+    ],
+    [
+     "2025-12-01",
+     10.32
+    ],
+    [
+     "2026-01-01",
+     10.87
+    ],
+    [
+     "2026-02-01",
+     7.24
+    ],
+    [
+     "2026-03-01",
+     0.0
+    ],
+    [
+     "2026-04-01",
+     0.0
+    ],
+    [
+     "2026-05-01",
+     14.36
+    ],
+    [
+     "2026-06-01",
+     18.72
+    ],
+    [
+     "2026-07-01",
+     20.35
+    ],
+    [
+     "2026-08-01",
+     20.96
+    ],
+    [
+     "2026-09-01",
+     18.96
+    ],
+    [
+     "2026-10-01",
+     18.77
+    ]
+   ],
+   "un": "%",
+   "nd": 1,
+   "tipo": "barra",
+   "fonte": "CCEE",
+   "ref": "2026-10-01",
+   "valor": {
+    "pt": "R$ 2,39 bi",
+    "en": "R$ 2.39 bn",
+    "es": "R$ 2,39 mil M"
+   },
+   "rotulo": {
+    "pt": "Liquidação do mercado de curto prazo no mês",
+    "en": "Spot market settlement in the month",
+    "es": "Liquidación del mercado de corto plazo en el mes"
+   },
+   "delta": {
+    "pt": "inadimplência de 18,8%",
+    "en": "18.8% unpaid",
+    "es": "impago de 18,8%"
+   },
+   "leitura": {
+    "pt": "Valor que não é pago trava o recebimento de quem tem crédito na CCEE e pesa no caixa.",
+    "en": "Unpaid amounts hold back payment to creditors at CCEE and strain cash flow.",
+    "es": "Lo que no se paga retrasa el cobro de quien tiene crédito en la CCEE y pesa en la caja."
+   },
+   "periodo": {
+    "pt": "out. 2026",
+    "en": "Oct 2026",
+    "es": "oct. 2026"
+   },
+   "grupo": "com"
+  },
+  {
+   "id": "ess",
+   "dir": 0,
+   "serie": [
+    [
+     "2025-11-01",
+     70.9
+    ],
+    [
+     "2025-12-01",
+     92.1
+    ],
+    [
+     "2026-01-01",
+     84.3
+    ],
+    [
+     "2026-02-01",
+     131.9
+    ],
+    [
+     "2026-03-01",
+     302.4
+    ],
+    [
+     "2026-04-01",
+     133.7
+    ],
+    [
+     "2026-05-01",
+     113.5
+    ],
+    [
+     "2026-06-01",
+     74.8
+    ],
+    [
+     "2026-07-01",
+     61.3
+    ],
+    [
+     "2026-08-01",
+     141.5
+    ],
+    [
+     "2026-09-01",
+     293.8
+    ],
+    [
+     "2026-10-01",
+     659.5
+    ]
+   ],
+   "un": "R$ mi",
+   "nd": 0,
+   "tipo": "barra",
+   "fonte": "CCEE",
+   "ref": "2026-10-01",
+   "valor": {
+    "pt": "R$ 2,16 bi",
+    "en": "R$ 2.16 bn",
+    "es": "R$ 2,16 mil M"
+   },
+   "rotulo": {
+    "pt": "Encargos de serviços do sistema (ESS), 12 meses",
+    "en": "System service charges (ESS), 12 months",
+    "es": "Cargos por servicios del sistema (ESS), 12 meses"
+   },
+   "delta": {
+    "pt": "despacho fora da ordem de mérito",
+    "en": "out-of-merit dispatch",
+    "es": "despacho fuera del orden de mérito"
+   },
+   "leitura": {
+    "pt": "Custo de despachar térmicas e serviços fora do preço, rateado entre todos os consumidores.",
+    "en": "Cost of out-of-merit thermal dispatch and services, shared by all consumers.",
+    "es": "Costo de despachar térmicas y servicios fuera del precio, repartido entre todos."
+   },
+   "periodo": {
+    "pt": "12 meses até out. 2026",
+    "en": "12 months through Oct 2026",
+    "es": "12 meses hasta oct. 2026"
+   },
+   "grupo": "com"
+  },
+  {
+   "id": "reserva",
+   "serie": [
+    [
+     "2025-12-01",
+     917.1
+    ],
+    [
+     "2026-01-01",
+     938.7
+    ],
+    [
+     "2026-02-01",
+     877.0
+    ],
+    [
+     "2026-03-01",
+     787.1
+    ],
+    [
+     "2026-04-01",
+     863.2
+    ],
+    [
+     "2026-05-01",
+     1226.6
+    ],
+    [
+     "2026-06-01",
+     779.9
+    ],
+    [
+     "2026-07-01",
+     841.6
+    ],
+    [
+     "2026-08-01",
+     820.3
+    ],
+    [
+     "2026-09-01",
+     879.5
+    ],
+    [
+     "2026-10-01",
+     974.1
+    ],
+    [
+     "2026-11-01",
+     1080.7
+    ]
+   ],
+   "un": "R$ mi",
+   "nd": 0,
+   "tipo": "barra",
+   "fonte": "CCEE",
+   "ref": "2026-11-01",
+   "valor": {
+    "pt": "R$ 10,99 bi",
+    "en": "R$ 10.99 bn",
+    "es": "R$ 10,99 mil M"
+   },
+   "rotulo": {
+    "pt": "Encargo de energia de reserva, 12 meses",
+    "en": "Reserve energy charge, 12 months",
+    "es": "Cargo de energía de reserva, 12 meses"
+   },
+   "delta": {
+    "pt": "R$ 1,08 bi em nov. 2026",
+    "en": "R$ 1.08 bn in Nov 2026",
+    "es": "R$ 1,08 mil M en nov. 2026"
+   },
+   "leitura": {
+    "pt": "Segurança de suprimento paga por todos no consumo; entra no custo de quem compra energia.",
+    "en": "Supply security paid for by all consumption; part of every buyer’s cost.",
+    "es": "Seguridad de suministro pagada por todo el consumo; entra en el costo de quien compra."
+   },
+   "periodo": {
+    "pt": "12 meses até nov. 2026",
+    "en": "12 months through Nov 2026",
+    "es": "12 meses hasta nov. 2026"
+   },
+   "grupo": "com"
+  },
+  {
+   "id": "carga",
+   "dir": 1,
+   "serie": [
+    [
+     "2025-10-31",
+     82.16
+    ],
+    [
+     "2025-11-30",
+     82.08
+    ],
+    [
+     "2025-12-31",
+     84.17
+    ],
+    [
+     "2026-01-31",
+     84.82
+    ],
+    [
+     "2026-02-28",
+     88.48
+    ],
+    [
+     "2026-03-31",
+     88.34
+    ],
+    [
+     "2026-04-30",
+     85.77
+    ],
+    [
+     "2026-05-31",
+     82.32
+    ],
+    [
+     "2026-06-30",
+     80.13
+    ],
+    [
+     "2026-07-31",
+     80.22
+    ],
+    [
+     "2026-08-31",
+     83.56
+    ],
+    [
+     "2026-09-30",
+     84.02
+    ]
+   ],
+   "un": "GWmed",
+   "nd": 1,
+   "tipo": "linha",
+   "fonte": "ONS",
+   "ref": "2026-09-30",
+   "valor": {
+    "pt": "83,8 GWmed",
+    "en": "83.8 GW avg",
+    "es": "83,8 GWmed"
+   },
+   "rotulo": {
+    "pt": "Carga do SIN, média de 12 meses",
+    "en": "Grid load (SIN), 12-month average",
+    "es": "Carga del SIN, promedio de 12 meses"
+   },
+   "delta": {
+    "pt": "+3,0% sobre os 12 meses anteriores",
+    "en": "+3.0% vs. prior 12 months",
+    "es": "+3,0% sobre los 12 meses anteriores"
+   },
+   "leitura": {
+    "pt": "Ritmo da demanda: orienta contratação de longo prazo e risco de sobra ou falta de energia.",
+    "en": "Demand pace: drives long-term contracting and the risk of surplus or shortage.",
+    "es": "Ritmo de la demanda: orienta la contratación de largo plazo y el riesgo de sobra o falta de energía."
+   },
+   "periodo": {
+    "pt": "até set. 2026",
+    "en": "through Sep 2026",
+    "es": "hasta sep. 2026"
+   },
+   "grupo": "op"
+  },
+  {
+   "id": "ear",
+   "dir": 1,
+   "serie": [
+    [
+     "2025-12-01",
+     45.5
+    ],
+    [
+     "2026-01-01",
+     50.01
+    ],
+    [
+     "2026-02-01",
+     59.52
+    ],
+    [
+     "2026-03-01",
+     69.0
+    ],
+    [
+     "2026-04-01",
+     70.89
+    ],
+    [
+     "2026-05-01",
+     72.25
+    ],
+    [
+     "2026-06-01",
+     71.14
+    ],
+    [
+     "2026-07-01",
+     69.67
+    ],
+    [
+     "2026-08-01",
+     64.31
+    ],
+    [
+     "2026-09-01",
+     61.41
+    ],
+    [
+     "2026-10-01",
+     58.27
+    ],
+    [
+     "2026-11-01",
+     58.98
+    ],
+    [
+     "2026-12-01",
+     61.81
+    ]
+   ],
+   "un": "%",
+   "nd": 1,
+   "tipo": "linha",
+   "fonte": "ONS",
+   "ref": "2026-12-15",
+   "valor": {
+    "pt": "61,8%",
+    "en": "61.8%",
+    "es": "61,8%"
+   },
+   "rotulo": {
+    "pt": "Nível dos reservatórios do SIN",
+    "en": "SIN hydro reservoir storage",
+    "es": "Nivel de los embalses del SIN"
+   },
+   "delta": {
+    "pt": "+17,1 p.p. sobre um ano antes",
+    "en": "+17.1 pp vs. a year earlier",
+    "es": "+17,1 p.p. sobre un año antes"
+   },
+   "leitura": {
+    "pt": "Água guardada é o principal motor do preço de curto prazo e das bandeiras.",
+    "en": "Stored water is the main driver of spot prices and tariff flags.",
+    "es": "El agua almacenada es el principal motor del precio de corto plazo y de las banderas."
+   },
+   "periodo": {
+    "pt": "15/12/2026",
+    "en": "Dec 15, 2026",
+    "es": "15/12/2026"
+   },
+   "grupo": "op"
+  },
+  {
+   "id": "rede",
+   "dir": 1,
+   "serie": [
+    [
+     "2026-01-01",
+     365.9
+    ],
+    [
+     "2026-02-01",
+     550.9
+    ],
+    [
+     "2026-03-01",
+     355.3
+    ],
+    [
+     "2026-04-01",
+     0.0
+    ],
+    [
+     "2026-05-01",
+     1603.7
+    ],
+    [
+     "2026-06-01",
+     1063.6
+    ],
+    [
+     "2026-07-01",
+     1073.0
+    ],
+    [
+     "2026-08-01",
+     250.9
+    ],
+    [
+     "2026-09-01",
+     961.0
+    ],
+    [
+     "2026-10-01",
+     209.9
+    ],
+    [
+     "2026-11-01",
+     911.6
+    ],
+    [
+     "2026-12-01",
+     133.9
+    ]
+   ],
+   "un": "km",
+   "nd": 0,
+   "tipo": "barra",
+   "fonte": "ONS",
+   "ref": "2026-12-12",
+   "valor": {
+    "pt": "197,1 mil km",
+    "en": "197.1k km",
+    "es": "197,1 mil km"
+   },
+   "rotulo": {
+    "pt": "Linhas de transmissão em operação",
+    "en": "Transmission lines in operation",
+    "es": "Líneas de transmisión en operación"
+   },
+   "delta": {
+    "pt": "+8.062 km em 12 meses",
+    "en": "+8,062 km in 12 months",
+    "es": "+8.062 km en 12 meses"
+   },
+   "leitura": {
+    "pt": "Rede que chega antes do gargalo reduz cortes e libera conexão de novos projetos.",
+    "en": "Grid that arrives ahead of bottlenecks cuts curtailment and frees up connections.",
+    "es": "Red que llega antes del cuello de botella reduce recortes y libera conexión."
+   },
+   "periodo": {
+    "pt": "até 12/12/2026",
+    "en": "through Dec 12, 2026",
+    "es": "hasta 12/12/2026"
+   },
+   "grupo": "tr"
+  },
+  {
+   "id": "leilao",
+   "serie": [
+    [
+     "2017",
+     21.91
+    ],
+    [
+     "2018",
+     19.19
+    ],
+    [
+     "2019",
+     4.22
+    ],
+    [
+     "2020",
+     7.35
+    ],
+    [
+     "2021",
+     4.19
+    ],
+    [
+     "2022",
+     18.8
+    ],
+    [
+     "2023",
+     37.5
+    ],
+    [
+     "2024",
+     21.5
+    ]
+   ],
+   "un": "R$ bi",
+   "nd": 1,
+   "tipo": "barra",
+   "fonte": "ANEEL",
+   "ref": "2024-09-27",
+   "valor": {
+    "pt": "R$ 3,3 bi",
+    "en": "R$ 3.3 bn",
+    "es": "R$ 3,3 mil M"
+   },
+   "rotulo": {
+    "pt": "Investimento no último leilão de transmissão",
+    "en": "Investment in the latest transmission auction",
+    "es": "Inversión en la última subasta de transmisión"
+   },
+   "delta": {
+    "pt": "783 km, deságio de 49% na receita",
+    "en": "783 km, 49% revenue discount",
+    "es": "783 km, descuento de 49% en el ingreso"
+   },
+   "leitura": {
+    "pt": "Deságio alto barateia a tarifa, mas exige atenção a prazo e execução das obras.",
+    "en": "Deep discounts lower tariffs but call for close watch on delivery.",
+    "es": "Un descuento alto abarata la tarifa, pero exige atención a plazos y obras."
+   },
+   "periodo": {
+    "pt": "set. 2024",
+    "en": "Sep 2024",
+    "es": "sep. 2024"
+   },
+   "grupo": "tr"
+  },
+  {
+   "id": "expansao",
+   "dir": 1,
+   "serie": [
+    [
+     "2025-12-01",
+     0.677
+    ],
+    [
+     "2026-01-01",
+     0.536
+    ],
+    [
+     "2026-02-01",
+     0.738
+    ],
+    [
+     "2026-03-01",
+     1.099
+    ],
+    [
+     "2026-04-01",
+     0.055
+    ],
+    [
+     "2026-05-01",
+     0.013
+    ],
+    [
+     "2026-06-01",
+     0.249
+    ],
+    [
+     "2026-07-01",
+     0.199
+    ],
+    [
+     "2026-08-01",
+     1.964
+    ],
+    [
+     "2026-09-01",
+     0.331
+    ],
+    [
+     "2026-10-01",
+     0.704
+    ],
+    [
+     "2026-11-01",
+     0.105
+    ]
+   ],
+   "un": "GW",
+   "nd": 2,
+   "tipo": "barra",
+   "fonte": "ANEEL",
+   "ref": "2026-12-01",
+   "valor": {
+    "pt": "221,4 GW",
+    "en": "221.4 GW",
+    "es": "221,4 GW"
+   },
+   "rotulo": {
+    "pt": "Capacidade centralizada em operação",
+    "en": "Utility-scale capacity in operation",
+    "es": "Capacidad centralizada en operación"
+   },
+   "delta": {
+    "pt": "+6,7 GW em 12 meses, 80% eólica e solar",
+    "en": "+6.7 GW in 12 months, 80% wind and solar",
+    "es": "+6,7 GW en 12 meses, 80% eólica y solar"
+   },
+   "leitura": {
+    "pt": "Oferta crescendo mais que a carga pressiona preços e amplia cortes de geração.",
+    "en": "Supply outpacing load pushes prices down and widens curtailment.",
+    "es": "Oferta que crece más que la carga presiona precios y amplía los recortes."
+   },
+   "periodo": {
+    "pt": "01/12/2026",
+    "en": "Dec 01, 2026",
+    "es": "01/12/2026"
+   },
+   "grupo": "ger"
+  },
+  {
+   "id": "mmgd",
+   "dir": 1,
+   "serie": [
+    [
+     "2026-01-01",
+     50.26
+    ],
+    [
+     "2026-02-01",
+     51.0
+    ],
+    [
+     "2026-03-01",
+     51.89
+    ],
+    [
+     "2026-04-01",
+     52.82
+    ],
+    [
+     "2026-05-01",
+     53.65
+    ],
+    [
+     "2026-06-01",
+     54.34
+    ],
+    [
+     "2026-07-01",
+     54.98
+    ],
+    [
+     "2026-08-01",
+     55.52
+    ],
+    [
+     "2026-09-01",
+     55.91
+    ],
+    [
+     "2026-10-01",
+     56.42
+    ],
+    [
+     "2026-11-01",
+     56.55
+    ],
+    [
+     "2026-12-01",
+     56.55
+    ]
+   ],
+   "un": "GW",
+   "nd": 1,
+   "tipo": "linha",
+   "fonte": "ANEEL",
+   "ref": "2026-12-16",
+   "valor": {
+    "pt": "56,5 GW",
+    "en": "56.5 GW",
+    "es": "56,5 GW"
+   },
+   "rotulo": {
+    "pt": "Micro e minigeração distribuída instalada",
+    "en": "Installed distributed generation (DG)",
+    "es": "Micro y minigeneración distribuida instalada"
+   },
+   "delta": {
+    "pt": "7,4 GW conectados em 12 meses",
+    "en": "7.4 GW connected in 12 months",
+    "es": "7,4 GW conectados en 12 meses"
+   },
+   "leitura": {
+    "pt": "Muda a curva de carga das distribuidoras e a divisão de custos entre consumidores.",
+    "en": "It reshapes utility load curves and how costs are shared among consumers.",
+    "es": "Cambia la curva de carga de las distribuidoras y el reparto de costos entre consumidores."
+   },
+   "periodo": {
+    "pt": "16/12/2026",
+    "en": "Dec 16, 2026",
+    "es": "16/12/2026"
+   },
+   "grupo": "ger"
+  },
+  {
+   "id": "corte",
+   "serie": [
+    [
+     "2025-12-01",
+     16.33
+    ],
+    [
+     "2026-01-01",
+     21.79
+    ],
+    [
+     "2026-02-01",
+     9.4
+    ],
+    [
+     "2026-03-01",
+     15.73
+    ],
+    [
+     "2026-04-01",
+     19.23
+    ],
+    [
+     "2026-05-01",
+     20.93
+    ],
+    [
+     "2026-06-01",
+     18.46
+    ],
+    [
+     "2026-07-01",
+     24.88
+    ],
+    [
+     "2026-08-01",
+     28.21
+    ],
+    [
+     "2026-09-01",
+     27.3
+    ],
+    [
+     "2026-10-01",
+     23.97
+    ],
+    [
+     "2026-11-01",
+     20.77
+    ]
+   ],
+   "un": "%",
+   "nd": 1,
+   "tipo": "barra",
+   "fonte": "ONS",
+   "ref": "2026-11-01",
+   "valor": {
+    "pt": "21,6%",
+    "en": "21.6%",
+    "es": "21,6%"
+   },
+   "rotulo": {
+    "pt": "Geração eólica e solar cortada pelo ONS",
+    "en": "Wind and solar output curtailed by ONS",
+    "es": "Generación eólica y solar recortada por el ONS"
+   },
+   "delta": {
+    "pt": "38,9 TWh em 12 meses",
+    "en": "38.9 TWh in 12 months",
+    "es": "38,9 TWh en 12 meses"
+   },
+   "leitura": {
+    "pt": "Receita que geradores deixam de faturar: pesa em PPAs, financiamento e escolha de local.",
+    "en": "Revenue generators lose: it weighs on PPAs, financing and site selection.",
+    "es": "Ingreso que los generadores dejan de facturar: pesa en PPAs, financiamiento y elección de sitio."
+   },
+   "periodo": {
+    "pt": "até nov. 2026",
+    "en": "through Nov 2026",
+    "es": "hasta nov. 2026"
+   },
+   "grupo": "ger"
+  },
+  {
+   "id": "tarifa",
+   "dir": 1,
+   "serie": [
+    [
+     "2026-01-01",
+     792.4
+    ],
+    [
+     "2026-02-01",
+     792.4
+    ],
+    [
+     "2026-03-01",
+     794.3
+    ],
+    [
+     "2026-04-01",
+     801.7
+    ],
+    [
+     "2026-05-01",
+     802.9
+    ],
+    [
+     "2026-06-01",
+     807.2
+    ],
+    [
+     "2026-07-01",
+     831.3
+    ],
+    [
+     "2026-08-01",
+     836.6
+    ],
+    [
+     "2026-09-01",
+     838.5
+    ],
+    [
+     "2026-10-01",
+     839.5
+    ],
+    [
+     "2026-11-01",
+     843.3
+    ],
+    [
+     "2026-12-01",
+     844.9
+    ]
+   ],
+   "un": "R$/MWh",
+   "nd": 0,
+   "tipo": "linha",
+   "fonte": "ANEEL",
+   "ref": "2026-12-16",
+   "valor": {
+    "pt": "R$ 845/MWh",
+    "en": "R$ 845/MWh",
+    "es": "R$ 845/MWh"
+   },
+   "rotulo": {
+    "pt": "Tarifa residencial média, sem impostos",
+    "en": "Average residential tariff, pre-tax",
+    "es": "Tarifa residencial media, sin impuestos"
+   },
+   "delta": {
+    "pt": "+7,5% em 12 meses, média de 101 distribuidoras",
+    "en": "+7.5% in 12 months, average of 101 utilities",
+    "es": "+7,5% en 12 meses, promedio de 101 distribuidoras"
+   },
+   "leitura": {
+    "pt": "Referência do custo cativo: base para comparar com o mercado livre e a geração própria.",
+    "en": "Benchmark of regulated cost, to compare with the free market and self-generation.",
+    "es": "Referencia del costo cautivo, para comparar con el mercado libre y la generación propia."
+   },
+   "periodo": {
+    "pt": "16/12/2026",
+    "en": "Dec 16, 2026",
+    "es": "16/12/2026"
+   },
+   "grupo": "dis"
+  },
+  {
+   "id": "bandeira",
+   "serie": [
+    [
+     "2026-01-01",
+     0.0
+    ],
+    [
+     "2026-02-01",
+     0.0
+    ],
+    [
+     "2026-03-01",
+     0.0
+    ],
+    [
+     "2026-04-01",
+     0.0
+    ],
+    [
+     "2026-05-01",
+     18.85
+    ],
+    [
+     "2026-06-01",
+     18.85
+    ],
+    [
+     "2026-07-01",
+     18.85
+    ],
+    [
+     "2026-08-01",
+     18.85
+    ],
+    [
+     "2026-09-01",
+     18.85
+    ],
+    [
+     "2026-10-01",
+     0.0
+    ],
+    [
+     "2026-11-01",
+     0.0
+    ],
+    [
+     "2026-12-01",
+     0.0
+    ]
+   ],
+   "un": "R$/MWh",
+   "nd": 2,
+   "tipo": "barra",
+   "fonte": "ANEEL",
+   "ref": "2026-12-01",
+   "valor": {
+    "pt": "Verde",
+    "en": "Green",
+    "es": "Verde"
+   },
+   "rotulo": {
+    "pt": "Bandeira tarifária do mês",
+    "en": "Tariff flag this month",
+    "es": "Bandera tarifaria del mes"
+   },
+   "delta": {
+    "pt": "5 de 12 meses com bandeira acionada",
+    "en": "5 of the last 12 months with a surcharge flag",
+    "es": "5 de 12 meses con bandera activada"
+   },
+   "leitura": {
+    "pt": "Sinal mensal do custo de gerar energia, repassado direto à conta do mercado cativo.",
+    "en": "Monthly signal of generation cost, passed straight to regulated consumers’ bills.",
+    "es": "Señal mensual del costo de generar, trasladada directo a la factura del mercado cautivo."
+   },
+   "periodo": {
+    "pt": "dez. 2026",
+    "en": "Dec 2026",
+    "es": "dic. 2026"
+   },
+   "grupo": "dis"
+  },
+  {
+   "id": "cde",
+   "dir": 1,
+   "serie": [
+    [
+     "2019",
+     20.21
+    ],
+    [
+     "2020",
+     21.91
+    ],
+    [
+     "2021",
+     23.92
+    ],
+    [
+     "2022",
+     32.1
+    ],
+    [
+     "2023",
+     34.99
+    ],
+    [
+     "2024",
+     37.17
+    ],
+    [
+     "2025",
+     49.23
+    ],
+    [
+     "2026",
+     52.66
+    ]
+   ],
+   "un": "R$ bi",
+   "nd": 1,
+   "tipo": "barra",
+   "fonte": "ANEEL",
+   "ref": "2026",
+   "valor": {
+    "pt": "R$ 52,7 bi",
+    "en": "R$ 52.7 bn",
+    "es": "R$ 52,7 mil M"
+   },
+   "rotulo": {
+    "pt": "Orçamento da CDE em 2026",
+    "en": "CDE subsidy budget, 2026",
+    "es": "Presupuesto de la CDE en 2026"
+   },
+   "delta": {
+    "pt": "+7,0% sobre 2025",
+    "en": "+7.0% vs. 2025",
+    "es": "+7,0% sobre 2025"
+   },
+   "leitura": {
+    "pt": "Encargo de subsídios pago por todos na conta de luz.",
+    "en": "Subsidy charge paid by every consumer on the power bill.",
+    "es": "Cargo de subsidios que todos pagan en la factura de luz."
+   },
+   "periodo": {
+    "pt": "2026",
+    "en": "2026",
+    "es": "2026"
+   },
+   "grupo": "dis"
+  }
+ ],
+ "erros": [
+  "expansao: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "mmgd: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "leilao: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "tarifa: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "bandeira: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
+  "cde: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))"
+ ],
+ "mantidos": [
+  "leilao",
+  "expansao",
+  "mmgd",
+  "tarifa",
+  "bandeira",
+  "cde"
+ ]
+}
