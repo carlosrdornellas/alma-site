@@ -1,0 +1,26 @@
+name: Teste de acesso CCEE
+on:
+  push:
+    branches: [ccee-teste]
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          cat > p.py <<'PY'
+          import json, urllib.request
+          UA={'User-Agent':'alma-site-painel/1.0 (+https://almaenergia.com.br)'}
+          B='https://dadosabertos.ccee.org.br/api/3/action/'
+          def g(a): return json.loads(urllib.request.urlopen(urllib.request.Request(B+a,headers=UA),timeout=60).read())['result']
+          L=g('package_list'); print('TODOS',' '.join(L))
+          keys=('liquid','inadimpl','encargo','ess','migra','modelag','cadastr','mcp','contabiliz','varej','reserva','eer','agente')
+          for p in [x for x in L if any(k in x for k in keys)]:
+              try:
+                  r=[x for x in g('package_show?id='+p)['resources'] if x.get('datastore_active')]
+                  if not r: print('PKG',p,'sem datastore'); continue
+                  d=g(f"datastore_search?resource_id={r[-1]['id']}&limit=2")
+                  print('PKG',p,'|',r[-1]['name'],'|',[f['id'] for f in d['fields']],'|',d['records'][:2],'| total',d.get('total'))
+              except Exception as e: print('ERR',p,e)
+          PY
+          python3 p.py
