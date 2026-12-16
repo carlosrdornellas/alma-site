@@ -160,6 +160,7 @@ nav .lang a[aria-current]{background:rgba(255,255,255,.14)}
 .pt ul{margin:4px 0 0;padding-left:18px;color:var(--soft);font-size:16px}
 .pt a.more{margin-top:auto;padding-top:10px;font-weight:600;color:var(--orange);text-decoration:none}
 .pt a.more:hover{text-decoration:underline}
+.pt .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 22px}.pt .links a.more{margin-top:0}.pt .sub{margin-top:12px}
 
 .bio{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
 .bio img{border-radius:20px;width:100%;height:auto;background:#3a414b;box-shadow:0 20px 50px rgba(0,0,0,.35)}
@@ -336,20 +337,15 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    <small>Partner consultancy</small>
    <h3>Illuminatio Energia e Sistemas</h3>
    <p>Electricity consultancy with studies, expert opinions and R&amp;D in regulation, tariffs, energy efficiency and the free market.</p>
-   <a class="more" href="https://www.illuminatio.com.br/">illuminatio.com.br</a>
-  </div>
-  <div class="card">
-   <small>Joint initiative</small>
-   <h3>IllumiNexo</h3>
-   <p>Illuminatio's distributed generation solution, connecting those who generate energy with those who consume it.</p>
+   <p class="sub"><b>IllumiNexo</b>, Illuminatio's distributed generation solution, connecting those who generate energy with those who consume it:</p>
    <ul>
     <li>Solar energy subscription for homes and small businesses</li>
     <li>Direct negotiation between companies and generators</li>
     <li>Hora Certa: free comparison between Brazil's time-of-use and conventional tariffs</li>
    </ul>
-   <a class="more" href="https://illuminexo.com.br/">illuminexo.com.br</a>
+   <div class="links"><a class="more" href="https://www.illuminatio.com.br/">illuminatio.com.br</a><a class="more" href="https://illuminexo.com.br/">illuminexo.com.br</a></div>
   </div>
-  <div class="card" style="grid-column:1/-1">
+  <div class="card">
    <small>Editorial partnership</small>
    <h3>FotoVolt magazine</h3>
    <p>Carlos Dornellas writes the column Fios &amp; Fatos (Wires &amp; Facts) in FotoVolt, Aranda Editora’s magazine on solar photovoltaics. The column turns regulation and markets into decisions for those who invest, integrate and operate.</p>

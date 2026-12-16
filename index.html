@@ -161,6 +161,7 @@ nav .lang a[aria-current]{background:rgba(255,255,255,.14)}
 .pt ul{margin:4px 0 0;padding-left:18px;color:var(--soft);font-size:16px}
 .pt a.more{margin-top:auto;padding-top:10px;font-weight:600;color:var(--orange);text-decoration:none}
 .pt a.more:hover{text-decoration:underline}
+.pt .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 22px}.pt .links a.more{margin-top:0}.pt .sub{margin-top:12px}
 
 .bio{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
 .bio img{border-radius:20px;width:100%;height:auto;background:#3a414b;box-shadow:0 20px 50px rgba(0,0,0,.35)}
@@ -337,20 +338,15 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    <small>Consultoria parceira</small>
    <h3>Illuminatio Energia e Sistemas</h3>
    <p>Consultoria em energia elétrica com estudos, pareceres e P&amp;D em regulação, tarifas, eficiência energética e mercado livre.</p>
-   <a class="more" href="https://www.illuminatio.com.br/">illuminatio.com.br</a>
-  </div>
-  <div class="card">
-   <small>Iniciativa em parceria</small>
-   <h3>IllumiNexo</h3>
-   <p>Solução da Illuminatio para geração distribuída, que conecta quem gera energia a quem consome.</p>
+   <p class="sub"><b>IllumiNexo</b>, a solução da Illuminatio para geração distribuída, que conecta quem gera energia a quem consome:</p>
    <ul>
     <li>Assinatura de energia solar para residências e pequenos negócios</li>
     <li>Negociação direta entre empresas e geradores</li>
     <li>Hora Certa: comparador gratuito entre a Tarifa Branca e a Convencional</li>
    </ul>
-   <a class="more" href="https://illuminexo.com.br/">illuminexo.com.br</a>
+   <div class="links"><a class="more" href="https://www.illuminatio.com.br/">illuminatio.com.br</a><a class="more" href="https://illuminexo.com.br/">illuminexo.com.br</a></div>
   </div>
-  <div class="card" style="grid-column:1/-1">
+  <div class="card">
    <small>Parceria editorial</small>
    <h3>Revista FotoVolt</h3>
    <p>Carlos Dornellas assina a coluna Fios &amp; Fatos na FotoVolt, revista da Aranda Editora dedicada à energia solar fotovoltaica. A coluna traduz regulação e mercado em decisões para quem investe, integra e opera.</p>

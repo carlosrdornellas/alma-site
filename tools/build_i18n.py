@@ -111,10 +111,6 @@ T = [
 ('<p>Consultoria em energia elétrica com estudos, pareceres e P&amp;D em regulação, tarifas, eficiência energética e mercado livre.</p>',
  '<p>Electricity consultancy with studies, expert opinions and R&amp;D in regulation, tariffs, energy efficiency and the free market.</p>',
  '<p>Consultora en energía eléctrica con estudios, dictámenes e I+D en regulación, tarifas, eficiencia energética y mercado libre.</p>'),
-('<small>Iniciativa em parceria</small>', '<small>Joint initiative</small>', '<small>Iniciativa conjunta</small>'),
-('<p>Solução da Illuminatio para geração distribuída, que conecta quem gera energia a quem consome.</p>',
- '<p>Illuminatio\'s distributed generation solution, connecting those who generate energy with those who consume it.</p>',
- '<p>Solución de Illuminatio para generación distribuida, que conecta a quien genera energía con quien la consume.</p>'),
 ('<li>Assinatura de energia solar para residências e pequenos negócios</li>', '<li>Solar energy subscription for homes and small businesses</li>', '<li>Suscripción de energía solar para hogares y pequeños negocios</li>'),
 ('<li>Negociação direta entre empresas e geradores</li>', '<li>Direct negotiation between companies and generators</li>', '<li>Negociación directa entre empresas y generadores</li>'),
 ('<li>Hora Certa: comparador gratuito entre a Tarifa Branca e a Convencional</li>', '<li>Hora Certa: free comparison between Brazil\'s time-of-use and conventional tariffs</li>', '<li>Hora Certa: comparador gratuito entre la tarifa horaria y la convencional de Brasil</li>'),
@@ -301,6 +297,7 @@ T = [
 ('href="painel/">Ver o painel completo</a>','href="painel/">See the full dashboard</a>','href="painel/">Ver el panel completo</a>'),
 ('<p>Carlos Dornellas assina a coluna Fios &amp; Fatos na FotoVolt, revista da Aranda Editora dedicada à energia solar fotovoltaica. A coluna traduz regulação e mercado em decisões para quem investe, integra e opera.</p>','<p>Carlos Dornellas writes the column Fios &amp; Fatos (Wires &amp; Facts) in FotoVolt, Aranda Editora’s magazine on solar photovoltaics. The column turns regulation and markets into decisions for those who invest, integrate and operate.</p>','<p>Carlos Dornellas firma la columna Fios &amp; Fatos (Cables y Hechos) en FotoVolt, revista de Aranda Editora dedicada a la energía solar fotovoltaica. La columna traduce regulación y mercado en decisiones para quien invierte, integra y opera.</p>'),
 ('>Ler uma coluna</a>','>Read a column (in Portuguese)</a>','>Leer una columna (en portugués)</a>'),
+('<p class="sub"><b>IllumiNexo</b>, a solução da Illuminatio para geração distribuída, que conecta quem gera energia a quem consome:</p>','<p class="sub"><b>IllumiNexo</b>, Illuminatio\'s distributed generation solution, connecting those who generate energy with those who consume it:</p>','<p class="sub"><b>IllumiNexo</b>, la solución de Illuminatio para generación distribuida, que conecta a quien genera energía con quien la consume:</p>'),
 ]
 
 def build(idx, lang):
