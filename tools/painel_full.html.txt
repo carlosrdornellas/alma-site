@@ -1,0 +1,8 @@
+<section class="band painel" id="painel"><div class="in">
+ <h2>O setor elétrico em números</h2>
+ <p class="lead">Os indicadores que pesam no bolso de quem gera, consome ou investe em energia, com a leitura da ALMA. Atualizados todo mês com dados abertos da CCEE, do ONS e da ANEEL.</p>
+ <div class="dash">
+  <div class="dash-h"><b><i class="live" aria-hidden="true"></i>Painel ALMA · Setor elétrico brasileiro</b><span id="kpinote"></span></div>
+  <div id="kgrid"></div>
+ </div>
+</div></section>

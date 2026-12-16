@@ -1,0 +1,27 @@
+
+(()=>{const L=(document.documentElement.lang||'pt').slice(0,2),LOC={pt:'pt-BR',en:'en-US',es:'es-ES'}[L]||'pt-BR',
+T={pt:['Fonte','Atualizado em','Passe o cursor ou toque no gráfico para ver cada mês'],en:['Source','Updated on','Hover or tap the chart to see each month'],es:['Fuente','Actualizado el','Pase el cursor o toque el gráfico para ver cada mes']}[L];
+const nf=(v,nd)=>new Intl.NumberFormat(LOC,{minimumFractionDigits:nd,maximumFractionDigits:nd}).format(v);
+const U=(v,u,nd)=>{const n=nf(v,nd);return u==='R$/MWh'?`R$ ${n}/MWh`:u==='R$ bi'?`R$ ${n} ${L==='en'?'bn':L==='es'?'mil M':'bi'}`:u==='%'?`${n}%`:u==='GWmed'?`${n} ${L==='en'?'GW avg':'GWmed'}`:`${n} ${u}`};
+const D=x=>x.length===4?x:new Date(x+'T12:00:00').toLocaleDateString(LOC,{month:'short',year:'2-digit'}).replace(' de ',' ');
+function spark(k){const s=k.serie||[];if(s.length<2)return'';const v=s.map(p=>p[1]),mn=Math.min(...v,k.tipo==='barra'?0:Infinity),mx=Math.max(...v),r=(mx-mn)||1,n=s.length,W=240,H=50;
+const y=x=>H-4-(x-mn)/r*(H-8);let g='';
+if(k.tipo==='barra'){const bw=W/n;g=v.map((x,i)=>`<rect x="${(i*bw+1).toFixed(1)}" y="${y(x).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${(H-4-y(x)).toFixed(1)}" fill="${i===n-1?'#f5821f':'#3f4f5d'}"/>`).join('')}
+else{const X=i=>i/(n-1)*W;g=`<polyline fill="none" stroke="#6b7a88" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" points="${v.map((x,i)=>X(i).toFixed(1)+','+y(x).toFixed(1)).join(' ')}"/>`}
+const px=i=>k.tipo==='barra'?((i+.5)/n*100):(i/(n-1)*100),py=i=>y(v[i])/H*100;
+const lab=`${D(s[0][0])}–${D(s[n-1][0])}: ${v.map((x,i)=>D(s[i][0])+' '+U(x,k.un,k.nd)).join('; ')}`;
+return `<div class="sp" tabindex="0" role="img" aria-label="${lab}" data-i="${n-1}"><div class="pl"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${g}</svg>${k.tipo==='barra'?'':`<span class="dot" style="left:${px(n-1)}%;top:${py(n-1)}%"></span>`}<span class="dot h" style="display:none"></span><span class="tip"></span></div><div class="ax"><span>${D(s[0][0])}</span><span>${D(s[n-1][0])}</span></div></div>`}
+function wire(el,k){const s=k.serie,n=s.length,h=el.querySelector('.dot.h'),t=el.querySelector('.tip'),v=s.map(p=>p[1]),mn=Math.min(...v,k.tipo==='barra'?0:Infinity),r=(Math.max(...v)-mn)||1;
+const show=i=>{const x=k.tipo==='barra'?(i+.5)/n*100:i/(n-1)*100,yy=(50-4-(v[i]-mn)/r*42)/50*100;h.style.display='block';h.style.left=x+'%';h.style.top=yy+'%';t.style.left=Math.min(Math.max(x,18),82)+'%';t.textContent=D(s[i][0])+' · '+U(v[i],k.un,k.nd)};
+const at=e=>{const b=el.getBoundingClientRect();return Math.max(0,Math.min(n-1,Math.round(((e.clientX-b.left)/b.width)*(k.tipo==='barra'?n:n-1)-(k.tipo==='barra'?.5:0))))};
+el.addEventListener('pointermove',e=>show(at(e)));el.addEventListener('pointerdown',e=>show(at(e)));
+el.addEventListener('focus',()=>show(n-1));el.addEventListener('keydown',e=>{let i=+el.dataset.i;if(e.key==='ArrowLeft')i=Math.max(0,i-1);else if(e.key==='ArrowRight')i=Math.min(n-1,i+1);else return;el.dataset.i=i;show(i);e.preventDefault()});
+el.addEventListener('pointerleave',()=>{h.style.display='none'})}
+const tile=k=>`<div class="kt"><span class="lb">${k.rotulo[L]}</span><span class="v">${k.valor[L]}</span><span class="dl">${k.dir?`<span class="ar" aria-hidden="true">${k.dir>0?'▲':'▼'}</span>`:''}${k.delta[L]}</span>${spark(k)}<p>${k.leitura[L]}</p><span class="src">${T[0]}: ${k.fonte} · ${k.periodo[L]}</span></div>`;
+fetch((L==='pt'?'':'../')+'data/painel.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const K=d.kpis;
+const G={pt:{com:'Comercialização e mercado livre',op:'Operação do sistema',tr:'Transmissão',ger:'Geração',dis:'Distribuição e tarifas'},en:{com:'Trading and free market',op:'System operation',tr:'Transmission',ger:'Generation',dis:'Distribution and tariffs'},es:{com:'Comercialización y mercado libre',op:'Operación del sistema',tr:'Transmisión',ger:'Generación',dis:'Distribución y tarifas'}}[L];
+const by=g=>K.filter(k=>k.grupo===g),ord=[],grp=g=>{const ks=by(g);ord.push(...ks);return ks.length?`<div class="grp"><h4>${G[g]}</h4><div class="kg" style="--n:${Math.min(ks.length,3)}">${ks.map(tile).join('')}</div></div>`:''};
+$('kgrid').innerHTML=grp('com')+`<div class="duo">${grp('op')}${grp('tr')}</div>`+grp('ger')+grp('dis');
+document.querySelectorAll('#painel .sp').forEach((el,i)=>wire(el,ord.filter(k=>k.serie&&k.serie.length>1)[i]));
+const g=new Date(d.gerado.replace('Z',':00Z'));$('kpinote').textContent=T[1]+' '+g.toLocaleDateString(LOC)+' · CCEE · ONS · ANEEL';
+}).catch(()=>{$('painel').style.display='none'})})();

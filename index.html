@@ -38,6 +38,18 @@ img{max-width:100%;display:block}
 .alt{background:var(--bg2)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
 .card p{color:var(--soft);font-size:16px;margin:0}
+.kc{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:20px;background:#0f171e;overflow:hidden}
+.kci{padding:20px 22px;display:flex;flex-direction:column;gap:5px;border-left:1px solid var(--line);border-top:1px solid var(--line);min-width:0}
+.kci:nth-child(3n+1){border-left:0}.kci:nth-child(-n+3){border-top:0}
+.kci .lb{font-size:13px;color:var(--soft);line-height:1.35}
+.kci .v{font-weight:700;color:var(--orange);line-height:1.05;font-size:clamp(28px,2.6vw,38px);letter-spacing:-.01em}
+.kci .dl{font-size:13px;font-weight:600;color:var(--ink);display:flex;gap:6px;align-items:baseline}
+.kci .ar{font-size:11px;color:var(--soft)}
+.kci p{font-size:14px;line-height:1.45;color:var(--soft);margin:4px 0 0;flex:1}
+.kci .src{font-size:11.5px;color:#7d8b98;margin-top:6px}
+.kmore{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:20px;color:var(--soft);font-size:13px}
+@media(max-width:980px){.kc{grid-template-columns:repeat(2,minmax(0,1fr))}.kci:nth-child(n){border-left:1px solid var(--line);border-top:1px solid var(--line)}.kci:nth-child(2n+1){border-left:0}.kci:nth-child(-n+2){border-top:0}}
+@media(max-width:560px){.kc{grid-template-columns:minmax(0,1fr)}.kci:nth-child(n){border-left:0;border-top:1px solid var(--line)}.kci:first-child{border-top:0}.kci{padding:16px}}
 .painel{background:linear-gradient(180deg,var(--bg2),#0a1016)}
 .dash{margin-top:34px;border:1px solid var(--line);border-radius:22px;background:#0f171e;overflow:hidden}
 .dash-h{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
@@ -50,6 +62,7 @@ img{max-width:100%;display:block}
 .duo .grp+.grp{border-left:1px solid var(--line)}
 .kt{padding:22px 22px 18px;display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--line);min-width:0}
 .kg .kt:first-child{border-left:0}
+.kg[style*="--n:3"] .kt:nth-child(3n+1){border-left:0}.kg[style*="--n:3"] .kt:nth-child(n+4){border-top:1px solid var(--line)}
 .kt .lb{font-size:13px;color:var(--soft);line-height:1.35;min-height:2.7em}
 .kt .v{font-weight:700;color:var(--ink);line-height:1.05;font-size:clamp(26px,2.3vw,34px);letter-spacing:-.01em}
 .kt .dl{font-size:13px;font-weight:600;color:var(--ink);display:flex;gap:6px;align-items:baseline}
@@ -65,8 +78,8 @@ img{max-width:100%;display:block}
 .sp .ax{display:flex;justify-content:space-between;font-size:11px;color:#6f7d8a;margin-top:2px}
 .kt p{font-size:14px;line-height:1.45;color:var(--soft);margin:6px 0 0;flex:1}
 .kt .src{font-size:11.5px;color:#7d8b98;margin-top:8px}
-@media(max-width:980px){.duo{grid-template-columns:minmax(0,1fr)}.duo .grp+.grp{border-left:0}.kg{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}.kg .kt:nth-child(3){border-left:0;border-top:1px solid var(--line);grid-column:1/-1}}
-@media(max-width:560px){.kg{grid-template-columns:minmax(0,1fr)}.kg .kt{border-left:0}.kg .kt:nth-child(n+2){border-top:1px solid var(--line)}.kt .lb{min-height:0}.dash-h{padding:12px 16px}.kt{padding:16px}.grp h4{padding:14px 16px 0}}
+@media(max-width:980px){.duo{grid-template-columns:minmax(0,1fr)}.duo .grp+.grp{border-left:0}.kg{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}.kg[style] .kt:nth-child(n){border-left:1px solid var(--line)}.kg[style] .kt:nth-child(odd){border-left:0}.kg[style] .kt:nth-child(n+3){border-top:1px solid var(--line)}.kg .kt:nth-child(3):last-child{grid-column:1/-1}}
+@media(max-width:560px){.kg{grid-template-columns:minmax(0,1fr)}.kg[style] .kt:nth-child(n){border-left:0}.kg .kt:nth-child(n+2){border-top:1px solid var(--line)}.kt .lb{min-height:0}.dash-h{padding:12px 16px}.kt{padding:16px}.grp h4{padding:14px 16px 0}}
 .grid{display:grid;gap:16px;margin-top:36px}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -293,11 +306,9 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band painel" id="painel"><div class="in">
  <h2>O setor elétrico em números</h2>
- <p class="lead">Os indicadores que pesam no bolso de quem gera, consome ou investe em energia, com a leitura da ALMA. Atualizados todo mês com dados abertos da CCEE, do ONS e da ANEEL.</p>
- <div class="dash">
-  <div class="dash-h"><b><i class="live" aria-hidden="true"></i>Painel ALMA · Setor elétrico brasileiro</b><span id="kpinote"></span></div>
-  <div id="kgrid"></div>
- </div>
+ <p class="lead">Os números que o mercado mais acompanha, com a leitura da ALMA. Atualizados com dados abertos da CCEE, do ONS e da ANEEL.</p>
+ <div class="kc" id="kcomp"></div>
+ <p class="kmore"><a class="btn s" href="painel/">Ver o painel completo</a><span id="kpinote"></span></p>
 </div></section>
 
 <section class="band cases" id="casos"><div class="in">
@@ -338,6 +349,12 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <li>Hora Certa: comparador gratuito entre a Tarifa Branca e a Convencional</li>
    </ul>
    <a class="more" href="https://illuminexo.com.br/">illuminexo.com.br</a>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+   <small>Parceria editorial</small>
+   <h3>Revista FotoVolt</h3>
+   <p>Carlos Dornellas assina na FotoVolt a coluna Fios &amp; Fatos, sobre as decisões de engenharia, regulação e mercado que pesam para quem gera e consome energia.</p>
+   <a class="more" href="https://issuu.com/aranda_editora/docs/revista_fotovolt_maio/36">Ler a coluna</a>
   </div>
  </div>
 </div></section>
@@ -407,30 +424,10 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 {
 const $=id=>document.getElementById(id);
 
-(()=>{const L=(document.documentElement.lang||'pt').slice(0,2),LOC={pt:'pt-BR',en:'en-US',es:'es-ES'}[L]||'pt-BR',
-T={pt:['Fonte','Atualizado em','Passe o cursor ou toque no gráfico para ver cada mês'],en:['Source','Updated on','Hover or tap the chart to see each month'],es:['Fuente','Actualizado el','Pase el cursor o toque el gráfico para ver cada mes']}[L];
-const nf=(v,nd)=>new Intl.NumberFormat(LOC,{minimumFractionDigits:nd,maximumFractionDigits:nd}).format(v);
-const U=(v,u,nd)=>{const n=nf(v,nd);return u==='R$/MWh'?`R$ ${n}/MWh`:u==='R$ bi'?`R$ ${n} ${L==='en'?'bn':L==='es'?'mil M':'bi'}`:u==='%'?`${n}%`:u==='GWmed'?`${n} ${L==='en'?'GW avg':'GWmed'}`:`${n} ${u}`};
-const D=x=>x.length===4?x:new Date(x+'T12:00:00').toLocaleDateString(LOC,{month:'short',year:'2-digit'}).replace(' de ',' ');
-function spark(k){const s=k.serie||[];if(s.length<2)return'';const v=s.map(p=>p[1]),mn=Math.min(...v,k.tipo==='barra'?0:Infinity),mx=Math.max(...v),r=(mx-mn)||1,n=s.length,W=240,H=50;
-const y=x=>H-4-(x-mn)/r*(H-8);let g='';
-if(k.tipo==='barra'){const bw=W/n;g=v.map((x,i)=>`<rect x="${(i*bw+1).toFixed(1)}" y="${y(x).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${(H-4-y(x)).toFixed(1)}" fill="${i===n-1?'#f5821f':'#3f4f5d'}"/>`).join('')}
-else{const X=i=>i/(n-1)*W;g=`<polyline fill="none" stroke="#6b7a88" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" points="${v.map((x,i)=>X(i).toFixed(1)+','+y(x).toFixed(1)).join(' ')}"/>`}
-const px=i=>k.tipo==='barra'?((i+.5)/n*100):(i/(n-1)*100),py=i=>y(v[i])/H*100;
-const lab=`${D(s[0][0])}–${D(s[n-1][0])}: ${v.map((x,i)=>D(s[i][0])+' '+U(x,k.un,k.nd)).join('; ')}`;
-return `<div class="sp" tabindex="0" role="img" aria-label="${lab}" data-i="${n-1}"><div class="pl"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${g}</svg>${k.tipo==='barra'?'':`<span class="dot" style="left:${px(n-1)}%;top:${py(n-1)}%"></span>`}<span class="dot h" style="display:none"></span><span class="tip"></span></div><div class="ax"><span>${D(s[0][0])}</span><span>${D(s[n-1][0])}</span></div></div>`}
-function wire(el,k){const s=k.serie,n=s.length,h=el.querySelector('.dot.h'),t=el.querySelector('.tip'),v=s.map(p=>p[1]),mn=Math.min(...v,k.tipo==='barra'?0:Infinity),r=(Math.max(...v)-mn)||1;
-const show=i=>{const x=k.tipo==='barra'?(i+.5)/n*100:i/(n-1)*100,yy=(50-4-(v[i]-mn)/r*42)/50*100;h.style.display='block';h.style.left=x+'%';h.style.top=yy+'%';t.style.left=Math.min(Math.max(x,18),82)+'%';t.textContent=D(s[i][0])+' · '+U(v[i],k.un,k.nd)};
-const at=e=>{const b=el.getBoundingClientRect();return Math.max(0,Math.min(n-1,Math.round(((e.clientX-b.left)/b.width)*(k.tipo==='barra'?n:n-1)-(k.tipo==='barra'?.5:0))))};
-el.addEventListener('pointermove',e=>show(at(e)));el.addEventListener('pointerdown',e=>show(at(e)));
-el.addEventListener('focus',()=>show(n-1));el.addEventListener('keydown',e=>{let i=+el.dataset.i;if(e.key==='ArrowLeft')i=Math.max(0,i-1);else if(e.key==='ArrowRight')i=Math.min(n-1,i+1);else return;el.dataset.i=i;show(i);e.preventDefault()});
-el.addEventListener('pointerleave',()=>{h.style.display='none'})}
-const tile=k=>`<div class="kt"><span class="lb">${k.rotulo[L]}</span><span class="v">${k.valor[L]}</span><span class="dl">${k.dir?`<span class="ar" aria-hidden="true">${k.dir>0?'▲':'▼'}</span>`:''}${k.delta[L]}</span>${spark(k)}<p>${k.leitura[L]}</p><span class="src">${T[0]}: ${k.fonte} · ${k.periodo[L]}</span></div>`;
-fetch((L==='pt'?'':'../')+'data/painel.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const K=d.kpis;
-const G={pt:{com:'Comercialização e mercado livre',op:'Operação do sistema',tr:'Transmissão',ger:'Geração',dis:'Distribuição e tarifas'},en:{com:'Trading and free market',op:'System operation',tr:'Transmission',ger:'Generation',dis:'Distribution and tariffs'},es:{com:'Comercialización y mercado libre',op:'Operación del sistema',tr:'Transmisión',ger:'Generación',dis:'Distribución y tarifas'}}[L];
-const by=g=>K.filter(k=>k.grupo===g),ord=[],grp=g=>{const ks=by(g);ord.push(...ks);return ks.length?`<div class="grp"><h4>${G[g]}</h4><div class="kg" style="--n:${ks.length}">${ks.map(tile).join('')}</div></div>`:''};
-$('kgrid').innerHTML=grp('com')+`<div class="duo">${grp('op')}${grp('tr')}</div>`+grp('ger')+grp('dis');
-document.querySelectorAll('#painel .sp').forEach((el,i)=>wire(el,ord.filter(k=>k.serie&&k.serie.length>1)[i]));
+(()=>{const L=(document.documentElement.lang||'pt').slice(0,2),LOC={pt:'pt-BR',en:'en-US',es:'es-ES'}[L]||'pt-BR',T={pt:['Fonte','Atualizado em'],en:['Source','Updated on'],es:['Fuente','Actualizado el']}[L];
+const IDS=['pld','bandeira','ear','carga','livre','corte'];
+fetch((L==='pt'?'':'../')+'data/painel.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const K=IDS.map(i=>d.kpis.find(k=>k.id===i)).filter(Boolean);
+$('kcomp').innerHTML=K.map(k=>`<div class="kci"><span class="lb">${k.rotulo[L]}</span><span class="v">${k.valor[L]}</span><span class="dl">${k.dir?`<span class="ar" aria-hidden="true">${k.dir>0?'▲':'▼'}</span>`:''}${k.delta[L]}</span><p>${k.leitura[L]}</p><span class="src">${T[0]}: ${k.fonte} · ${k.periodo[L]}</span></div>`).join('');
 const g=new Date(d.gerado.replace('Z',':00Z'));$('kpinote').textContent=T[1]+' '+g.toLocaleDateString(LOC)+' · CCEE · ONS · ANEEL';
 }).catch(()=>{$('painel').style.display='none'})})();
 const hdr=$('hdr');const onS=()=>hdr.classList.toggle('on',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();

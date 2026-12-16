@@ -218,10 +218,13 @@ def pld():
     m = m.sort_values('mes').drop_duplicates('mes', keep='last')
     u = m.iloc[-1]; ult = u.mes; v = float(u.PLD_MEDIA_MES)
     a12 = m.iloc[-12:].PLD_MEDIA_MES.astype(float)
+    t = pd.DataFrame(rows); t['mes'] = pd.to_datetime(t.MES_REFERENCIA.astype(str), format='%Y%m')
+    t = t[t.mes == ult]; sub = {r.SUBMERCADO.upper().strip(): float(r.PLD_MEDIA_MES) for r in t.itertuples()}
+    SG = {'SUL': 'S', 'NORDESTE': 'NE', 'NORTE': 'N'}
     serie = [[str(d.date()), round(float(x), 2)] for d, x in zip(m.mes.iloc[-12:], a12)]
     return dict(id='pld', serie=serie, un='R$/MWh', nd=0, tipo='linha', fonte='CCEE', ref=str(ult.date()), valor=three(lambda l: 'R$ ' + fmt(v, 0, l) + '/MWh'),
-        rotulo=three(lambda l: {'pt': 'PLD médio do Sudeste no mês', 'en': 'Average spot price (PLD), Southeast', 'es': 'PLD promedio del Sudeste en el mes'}[l]),
-        delta=three(lambda l: {'pt': f'de R$ {fmt(a12.min(),0,l)} a R$ {fmt(a12.max(),0,l)} em 12 meses', 'en': f'R$ {fmt(a12.min(),0,l)} to R$ {fmt(a12.max(),0,l)} over 12 months', 'es': f'de R$ {fmt(a12.min(),0,l)} a R$ {fmt(a12.max(),0,l)} en 12 meses'}[l]),
+        rotulo=three(lambda l: {'pt': 'PLD médio no mês, Sudeste e demais submercados', 'en': 'Average spot price (PLD), Southeast and other submarkets', 'es': 'PLD promedio en el mes, Sudeste y demás submercados'}[l]),
+        delta=three(lambda l: ' · '.join(f"{SG[k]} R$ {fmt(sub[k],0,l)}" for k in ('SUL', 'NORDESTE', 'NORTE') if k in sub) + {'pt': f'; 12 meses: R$ {fmt(a12.min(),0,l)} a {fmt(a12.max(),0,l)}', 'en': f'; 12 months: R$ {fmt(a12.min(),0,l)} to {fmt(a12.max(),0,l)}', 'es': f'; 12 meses: R$ {fmt(a12.min(),0,l)} a {fmt(a12.max(),0,l)}'}[l]),
         leitura=three(lambda l: {'pt': 'Preço da energia não contratada: mede o risco de quem fica exposto ou vende sobras.',
                                  'en': 'Price of uncontracted energy: measures the risk of being exposed or selling surplus.',
                                  'es': 'Precio de la energía no contratada: mide el riesgo de quedar expuesto o vender sobras.'}[l]),
@@ -328,12 +331,90 @@ def agentes():
                                  'es': 'Quien negocia directo en la CCEE; por debajo de 500 kW la migración pasa por el comercializador minorista.'}[l]),
         periodo=three(lambda l: mlabel(ult, l)))
 
-for f in (pld, livre, agentes, carga, ear, expansao, mmgd, corte, rede, leilao, tarifa, bandeira, cde):
+def ccee_mensal(pkg, anos=2):
+    rows = []
+    for a in range(hoje.year - anos + 1, hoje.year + 1):
+        try: rows += ccee_rows(pkg, a)
+        except Exception: pass
+    m = pd.DataFrame(rows)
+    m['mes'] = pd.to_datetime(m.MES_REFERENCIA.astype(str).str[:6], format='%Y%m')
+    return m
+
+def mi(v, l):  # valor em R$ com escala
+    if abs(v) >= 1e9: return 'R$ ' + fmt(v / 1e9, 2, l) + (' bi' if l == 'pt' else (' bn' if l == 'en' else ' mil M'))
+    return 'R$ ' + fmt(v / 1e6, 0, l) + (' mi' if l == 'pt' else (' M' if l == 'en' else ' M'))
+
+# Liquidação do mercado de curto prazo e inadimplência (CCEE)
+def liquidacao():
+    m = ccee_mensal('sumario_mensal_liquidacao').sort_values('mes').drop_duplicates('mes', keep='last')
+    pre, inad = m.VALOR_TOTAL_LIQ_PRE.astype(float), m.VALOR_INAD.astype(float)
+    tx = inad / pre * 100
+    u = m.iloc[-1]; ult = u.mes; v = float(u.VALOR_TOTAL_LIQ_PRE); t = float(tx.iloc[-1])
+    serie = [[str(d.date()), round(float(x), 2)] for d, x in zip(m.mes.iloc[-12:], tx.iloc[-12:])]
+    return dict(id='liquidacao', serie=serie, un='%', nd=1, tipo='barra', fonte='CCEE', ref=str(ult.date()),
+        valor=three(lambda l: mi(v, l)),
+        rotulo=three(lambda l: {'pt': 'Liquidação do mercado de curto prazo no mês', 'en': 'Spot market settlement in the month', 'es': 'Liquidación del mercado de corto plazo en el mes'}[l]),
+        delta=three(lambda l: {'pt': f'inadimplência de {fmt(t,1,l)}%', 'en': f'{fmt(t,1,l)}% unpaid', 'es': f'impago de {fmt(t,1,l)}%'}[l]),
+        leitura=three(lambda l: {'pt': 'Valor que não é pago trava o recebimento de quem tem crédito na CCEE e pesa no caixa.',
+                                 'en': 'Unpaid amounts hold back payment to creditors at CCEE and strain cash flow.',
+                                 'es': 'Lo que no se paga retrasa el cobro de quien tiene crédito en la CCEE y pesa en la caja.'}[l]),
+        periodo=three(lambda l: mlabel(ult, l)))
+
+# Encargos de serviços do sistema (ESS) (CCEE)
+def ess():
+    m = ccee_mensal('encargo_ess_ancilar')
+    cols = [c for c in m.columns if c.startswith('ENCARGO_')]
+    m['tot'] = m[cols].apply(pd.to_numeric, errors='coerce').fillna(0).sum(axis=1)
+    q = m.groupby('mes').tot.sum().sort_index()
+    ult = q.index[-1]; v12 = q.iloc[-12:].sum(); a12 = q.iloc[-24:-12].sum() if len(q) >= 24 else None
+    serie = [[str(d.date()), round(float(x) / 1e6, 1)] for d, x in q.iloc[-12:].items()]
+    g = pct(v12, a12) if a12 else None
+    return dict(id='ess', dir=(1 if g and g > 0 else -1) if g is not None else 0, serie=serie, un='R$ mi', nd=0, tipo='barra', fonte='CCEE', ref=str(ult.date()),
+        valor=three(lambda l: mi(v12, l)),
+        rotulo=three(lambda l: {'pt': 'Encargos de serviços do sistema (ESS), 12 meses', 'en': 'System service charges (ESS), 12 months', 'es': 'Cargos por servicios del sistema (ESS), 12 meses'}[l]),
+        delta=three(lambda l: ({'pt': f'{sig(g,l)}% sobre os 12 meses anteriores', 'en': f'{sig(g,l)}% vs. prior 12 months', 'es': f'{sig(g,l)}% sobre los 12 meses anteriores'}[l]) if g is not None else {'pt': 'despacho fora da ordem de mérito', 'en': 'out-of-merit dispatch', 'es': 'despacho fuera del orden de mérito'}[l]),
+        leitura=three(lambda l: {'pt': 'Custo de despachar térmicas e serviços fora do preço, rateado entre todos os consumidores.',
+                                 'en': 'Cost of out-of-merit thermal dispatch and services, shared by all consumers.',
+                                 'es': 'Costo de despachar térmicas y servicios fuera del precio, repartido entre todos.'}[l]),
+        periodo=three(lambda l: {'pt': '12 meses até ', 'en': '12 months through ', 'es': '12 meses hasta '}[l] + mlabel(ult, l)))
+
+# Encargo de energia de reserva (CCEE)
+def reserva():
+    m = ccee_mensal('reserva_encargo').sort_values('mes').drop_duplicates('mes', keep='last')
+    q = m.set_index('mes').ENCARGO_ENERGIA_RESERVA.astype(float)
+    ult = q.index[-1]; v12 = q.iloc[-12:].sum()
+    serie = [[str(d.date()), round(float(x) / 1e6, 1)] for d, x in q.iloc[-12:].items()]
+    return dict(id='reserva', serie=serie, un='R$ mi', nd=0, tipo='barra', fonte='CCEE', ref=str(ult.date()),
+        valor=three(lambda l: mi(v12, l)),
+        rotulo=three(lambda l: {'pt': 'Encargo de energia de reserva, 12 meses', 'en': 'Reserve energy charge, 12 months', 'es': 'Cargo de energía de reserva, 12 meses'}[l]),
+        delta=three(lambda l: {'pt': f'{mi(float(q.iloc[-1]),l)} em {mlabel(ult,l)}', 'en': f'{mi(float(q.iloc[-1]),l)} in {mlabel(ult,l)}', 'es': f'{mi(float(q.iloc[-1]),l)} en {mlabel(ult,l)}'}[l]),
+        leitura=three(lambda l: {'pt': 'Segurança de suprimento paga por todos no consumo; entra no custo de quem compra energia.',
+                                 'en': 'Supply security paid for by all consumption; part of every buyer’s cost.',
+                                 'es': 'Seguridad de suministro pagada por todo el consumo; entra en el costo de quien compra.'}[l]),
+        periodo=three(lambda l: {'pt': '12 meses até ', 'en': '12 months through ', 'es': '12 meses hasta '}[l] + mlabel(ult, l)))
+
+# Consumidores no varejo (CCEE)
+def varejo():
+    m = ccee_mensal('varejista_subclasse')
+    q = m.groupby('mes').QUANTIDADE_ATIVO_VAREJISTA.sum().sort_index()
+    ult = q.index[-1]; v = int(q.iloc[-1]); b = int(q.iloc[-13]) if len(q) >= 13 else int(q.iloc[0])
+    serie = [[str(d.date()), int(x)] for d, x in q.iloc[-12:].items()]
+    g = pct(v, b) if b else 0
+    return dict(id='varejo', dir=1 if v > b else -1, serie=serie, un='', nd=0, tipo='linha', fonte='CCEE', ref=str(ult.date()),
+        valor=three(lambda l: fmt(v, 0, l)),
+        rotulo=three(lambda l: {'pt': 'Cargas representadas por comercializadores varejistas', 'en': 'Loads represented by retail suppliers', 'es': 'Cargas representadas por comercializadores minoristas'}[l]),
+        delta=three(lambda l: {'pt': f'{sig(g,l)}% em 12 meses', 'en': f'{sig(g,l)}% in 12 months', 'es': f'{sig(g,l)}% en 12 meses'}[l]),
+        leitura=three(lambda l: {'pt': 'Porta de entrada dos menores consumidores no mercado livre: mede o ritmo da migração.',
+                                 'en': 'Gateway for smaller consumers into the free market: tracks the pace of migration.',
+                                 'es': 'Puerta de entrada de los consumidores menores al mercado libre: mide el ritmo de migración.'}[l]),
+        periodo=three(lambda l: mlabel(ult, l)))
+
+for f in (pld, livre, varejo, liquidacao, ess, reserva, carga, ear, expansao, mmgd, corte, rede, leilao, tarifa, bandeira, cde):
     kpi(f)
 
 dest = sys.argv[1] if len(sys.argv) > 1 else 'data/painel.json'
-ordem = ['pld', 'livre', 'agentes', 'carga', 'ear', 'rede', 'leilao', 'expansao', 'mmgd', 'corte', 'tarifa', 'bandeira', 'cde']
-GRUPO = dict(pld='com', livre='com', agentes='com', carga='op', ear='op', rede='tr', leilao='tr', expansao='ger', mmgd='ger', corte='ger', tarifa='dis', bandeira='dis', cde='dis')
+ordem = ['pld', 'livre', 'varejo', 'liquidacao', 'ess', 'reserva', 'carga', 'ear', 'rede', 'leilao', 'expansao', 'mmgd', 'corte', 'tarifa', 'bandeira', 'cde']
+GRUPO = dict(pld='com', livre='com', varejo='com', liquidacao='com', ess='com', reserva='com', carga='op', ear='op', rede='tr', leilao='tr', expansao='ger', mmgd='ger', corte='ger', tarifa='dis', bandeira='dis', cde='dis')
 antigos = {}
 if os.path.exists(dest):
     try: antigos = {k['id']: k for k in json.load(open(dest))['kpis']}
