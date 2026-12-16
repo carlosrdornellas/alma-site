@@ -12,4 +12,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pandas pyarrow
-      - run: mkdir -p data && python tools/painel.py data/painel.json > /dev/null && echo "JSONSTART" && python -c "import json;print(json.dumps(json.load(open('data/painel.json')),ensure_ascii=False))"
+      - run: mkdir -p data && python tools/painel.py data/painel.json && echo "JSONSTART" && python -c "import json;print(json.dumps(json.load(open('data/painel.json')),ensure_ascii=False))"

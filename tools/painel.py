@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera data/painel.json com grandes números do setor elétrico (dados abertos ONS e ANEEL).
 Roda todo mês pelo GitHub Actions (.github/workflows/painel.yml). Uso: python tools/painel.py [saida.json]"""
-import io, json, sys, time, datetime as dt, urllib.request
+import io, json, os, subprocess, sys, time, datetime as dt, urllib.request
 import pandas as pd
 
 ONS = 'https://ons-aws-prod-opendata.s3.amazonaws.com/dataset'
@@ -18,7 +18,11 @@ def get(url, tries=4):
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r:
                 return r.read()
         except Exception as e:
-            if i == tries - 1: raise
+            if i == tries - 1:
+                # alternativa: curl (outra pilha TLS)
+                r = subprocess.run(['curl', '-sfL', '--retry', '3', '-m', '600', '-A', UA['User-Agent'], url], capture_output=True)
+                if r.returncode == 0: return r.stdout
+                raise
             time.sleep(5 * (i + 1))
 
 def aneel_url(resource_id):
@@ -232,9 +236,18 @@ def livre():
 for f in (pld, livre, ear, carga, corte, expansao, mmgd, cde):
     kpi(f)
 
-out = dict(gerado=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), kpis=kpis, erros=erros)
 dest = sys.argv[1] if len(sys.argv) > 1 else 'data/painel.json'
-if len(kpis) < 7:
-    sys.exit(f'Poucos indicadores ({len(kpis)}); painel mantido. Erros: {erros}')
+ordem = ['pld', 'livre', 'ear', 'carga', 'corte', 'expansao', 'mmgd', 'cde']
+antigos = {}
+if os.path.exists(dest):
+    try: antigos = {k['id']: k for k in json.load(open(dest))['kpis']}
+    except Exception: pass
+novos = {k['id']: k for k in kpis}
+if not novos:
+    sys.exit(f'Nenhum indicador atualizado; painel mantido. Erros: {erros}')
+final = [novos.get(i) or antigos.get(i) for i in ordem]
+final = [k for k in final if k]
+out = dict(gerado=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), kpis=final, erros=erros,
+           mantidos=[i for i in ordem if i not in novos and i in antigos])
 json.dump(out, open(dest, 'w'), ensure_ascii=False, indent=1)
-print(json.dumps(out, ensure_ascii=False, indent=1)[:6000])
+print('atualizados:', list(novos), '| mantidos:', out['mantidos'], '| erros:', erros)
