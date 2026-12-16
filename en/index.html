@@ -53,13 +53,12 @@ header .in{display:flex;align-items:center;justify-content:space-between;gap:16p
 nav{display:flex;gap:2px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 nav a{text-decoration:none;font-weight:500;font-size:15px;padding:11px 12px;border-radius:999px;color:#fff}
 nav a:hover{background:rgba(255,255,255,.08)}
-nav .lang{display:inline-flex;align-items:center;gap:0;margin-left:8px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px}
+nav a.btn{padding:0 18px;min-height:44px;margin-left:6px;color:#1b1007}
+/*lang*/nav .lang{display:inline-flex;align-items:center;gap:0;margin-left:8px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px}
 nav .lang a{display:inline-flex!important;padding:7px 10px;font-size:13px;font-weight:600;letter-spacing:.04em}
 nav .lang a[aria-current]{background:rgba(255,255,255,.14)}
 @media(max-width:560px){nav{flex-wrap:nowrap}nav .lang{margin-left:0}nav .lang a{padding:6px 7px;font-size:12px}nav a.btn{padding:0 11px;font-size:13px;margin-left:4px;white-space:nowrap;min-height:40px}}
-nav a.btn{padding:0 12px;font-size:14px;margin-left:4px}}
-nav a.btn{padding:0 12px;font-size:14px;margin-left:4px}}
-nav a.btn{padding:0 18px;min-height:44px;margin-left:6px;color:#1b1007}
+/*/lang*/
 
 .hero{position:relative;min-height:min(100vh,860px);display:flex;align-items:flex-end;padding-top:120px;padding-bottom:clamp(40px,6vw,80px);overflow:hidden;background:#0d1620}
 .hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
@@ -216,9 +215,9 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <div class="in">
   <h1>Where engineering meets strategy.</h1>
   <p class="lead">Independent boutique consultancy in regulation, markets and strategy for the Brazilian power sector. Studies, expert opinions, modeling and regulatory submissions for those who need to decide with confidence, with senior attention from start to finish.</p>
-  <div class="btns"><a class="btn p" href="#contato">Tell us your decision</a><a class="btn s" href="#contratar">How to engage</a></div>
+  <div class="btns"><a class="btn p" href="#contato">Tell us about your decision</a><a class="btn s" href="#contratar">How to engage</a></div>
   <ul class="chips">
-   <li>Chair of CIGRE-Brazil Study Committee C5, Markets and Regulation</li>
+   <li>Coordinator of CIGRE-Brasil Study Committee C5, Markets and Regulation</li>
    <li>Court-appointed expert in the São Paulo and Rio de Janeiro courts</li>
    <li>COP30 energy infrastructure</li>
   </ul>
@@ -234,7 +233,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="trail"><div class="in"><small>Experience built at</small><b>Cepel</b><b>Duke Energy</b><b>CCEE</b><b>ABSOLAR</b><b>CIGRE-Brasil</b><b>OEI</b><b>UFABC</b></div></div>
 
 <section class="band" id="atuacao"><div class="in">
- <h2>One consultancy, four fronts of value</h2>
+ <h2>One consultancy, four areas of focus</h2>
  <p class="lead">The power sector is regulated, dynamic and full of technical pitfalls. ALMA works where regulation, markets, engineering and institutional engagement meet, independently and free of conflicts of interest.</p>
  <div class="grid g4 fr" id="fronts"></div>
  <ul class="segs" id="segs" aria-label="Segments served"></ul>
@@ -254,13 +253,13 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band alt hire" id="contratar"><div class="in">
  <h2>How to engage</h2>
- <p class="lead">Lean formats, with a clear scope from the first conversation. The person who proposes is the person who delivers.</p>
+ <p class="lead">Lean formats, with a clear scope from the first conversation. The person who scopes the work is the person who does it.</p>
  <div class="grid g4" id="hire"></div>
  <div class="steps" id="steps"></div>
 </div></section>
 
 <section class="band cases" id="casos"><div class="in">
- <h2>Reference engagements</h2>
+ <h2>Selected work</h2>
  <p class="lead">Cases that show technical depth, reach and results.</p>
  <div class="grid g3" id="cases"></div>
 </div></section>
@@ -310,7 +309,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <ul class="l">
    <li>D.Sc. in Electrical Engineering, UNIFEI, and M.Sc., COPPE/UFRJ</li>
    <li>Executive MBA, Fundação Dom Cabral, with a module at the Kellogg School of Management</li>
-   <li>Chair of Study Committee C5 of CIGRE-Brazil</li>
+   <li>Coordinator of CIGRE-Brasil Study Committee C5</li>
    <li>Collaborating researcher at the Federal University of ABC (UFABC), Energ.IA platform</li>
    <li>Registered court-appointed expert in the São Paulo and Rio de Janeiro courts</li>
    <li>COP30 energy infrastructure consultant for the OEI</li>
@@ -379,7 +378,7 @@ const why=[
  ['Senior perspective','More than 30 years in the sector shorten learning curves, anticipate risks and speed up decisions.'],
  ['Cross-cutting view','Engineering, economics, regulation, markets and strategy in a single analysis, with no partial view and no rework.'],
  ['Institutional standing','Recognized dialogue with the sector\'s main players and forums, which strengthens positions.'],
- ['Substantive delivery','Technical depth with practical application: every recommendation is ready to be acted on.']
+ ['Depth that delivers','Technical depth with practical application: every recommendation is ready to be acted on.']
 ];
 $('why').innerHTML=why.map(w=>`<div class="card"><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
 
