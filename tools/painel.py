@@ -192,7 +192,8 @@ def bandeira():
     nome = u.NomBandeiraAcionada
     tr = {'Verde': ('Verde', 'Green', 'Verde'), 'Amarela': ('Amarela', 'Yellow', 'Amarilla'), 'Vermelha P1': ('Vermelha 1', 'Red 1', 'Roja 1'), 'Vermelha P2': ('Vermelha 2', 'Red 2', 'Roja 2'), 'Escassez Hídrica': ('Escassez hídrica', 'Water scarcity', 'Escasez hídrica')}
     t = tr.get(nome, (nome, nome, nome))
-    return dict(id='bandeira', fonte='ANEEL', ref=str(ult.date()), valor=three(lambda l: t[('pt', 'en', 'es').index(l)]),
+    serie = [[str(r.DatCompetencia.date()), float(r.VlrAdicionalBandeira)] for r in ano.itertuples()]
+    return dict(id='bandeira', serie=serie, un='R$/MWh', nd=2, tipo='barra', fonte='ANEEL', ref=str(ult.date()), valor=three(lambda l: t[('pt', 'en', 'es').index(l)]),
         rotulo=three(lambda l: {'pt': 'Bandeira tarifária do mês', 'en': 'Tariff flag this month', 'es': 'Bandera tarifaria del mes'}[l]),
         delta=three(lambda l: {'pt': f'{nv} de 12 meses com bandeira acionada', 'en': f'{nv} of the last 12 months with a surcharge flag', 'es': f'{nv} de 12 meses con bandera activada'}[l]),
         leitura=three(lambda l: {'pt': 'Sinal mensal do custo de gerar energia, repassado direto à conta do mercado cativo.',
@@ -248,20 +249,100 @@ def livre():
                                  'es': 'Con la apertura del mercado, más consumidores eligen proveedor y negocian precio y plazo.'}[l]),
         periodo=three(lambda l: {'pt': '12 meses até ', 'en': '12 months through ', 'es': '12 meses hasta '}[l] + mlabel(ult, l)))
 
-for f in (pld, livre, ear, carga, corte, expansao, mmgd, cde):
+# Transmissão: rede em operação (ONS)
+def rede():
+    lt = csv(get(f'{ONS}/linha_transmissao/LINHA_TRANSMISSAO.csv'))
+    lt['d'] = pd.to_datetime(lt.dat_entradaoperacao, errors='coerce'); lt['x'] = pd.to_datetime(lt.dat_desativacao, errors='coerce')
+    op = lt[lt.d.notna() & lt.x.isna() & (lt.d <= pd.Timestamp(hoje))]
+    ref = op.d.max()
+    km = op.val_comprimento.sum() / 1000
+    novo = op[op.d > pd.Timestamp(hoje) - pd.DateOffset(years=1)]
+    nk = novo.val_comprimento.sum()
+    idx = pd.period_range(end=pd.Timestamp(hoje).to_period('M'), periods=12, freq='M')
+    mon = novo.groupby(novo.d.dt.to_period('M')).val_comprimento.sum()
+    serie = [[str(k.to_timestamp().date()), round(float(mon.get(k, 0)), 1)] for k in idx]
+    return dict(id='rede', dir=1, serie=serie, un='km', nd=0, tipo='barra', fonte='ONS', ref=str(ref.date()),
+        valor=three(lambda l: fmt(km, 1, l) + (' mil km' if l != 'en' else 'k km')),
+        rotulo=three(lambda l: {'pt': 'Linhas de transmissão em operação', 'en': 'Transmission lines in operation', 'es': 'Líneas de transmisión en operación'}[l]),
+        delta=three(lambda l: {'pt': f'+{fmt(nk,0,l)} km em 12 meses', 'en': f'+{fmt(nk,0,l)} km in 12 months', 'es': f'+{fmt(nk,0,l)} km en 12 meses'}[l]),
+        leitura=three(lambda l: {'pt': 'Rede que chega antes do gargalo reduz cortes e libera conexão de novos projetos.',
+                                 'en': 'Grid that arrives ahead of bottlenecks cuts curtailment and frees up connections.',
+                                 'es': 'Red que llega antes del cuello de botella reduce recortes y libera conexión.'}[l]),
+        periodo=three(lambda l: {'pt': 'até ', 'en': 'through ', 'es': 'hasta '}[l] + (ref.strftime('%d/%m/%Y') if l != 'en' else ref.strftime('%b %d, %Y'))))
+
+# Transmissão: leilões (ANEEL)
+def leilao():
+    L = csv(get(aneel_url('453cb742-8089-4c16-aaf2-42088b5553dc')), decimal=',', encoding='latin1')
+    L['DatLeilao'] = pd.to_datetime(L.DatLeilao)
+    u = L.DatLeilao.max(); x = L[L.DatLeilao == u]
+    inv = x.VlrInvestimentoPrevisto.sum() / 1e9
+    des = (1 - x.VlrRAPVencedorLeilao.sum() / x.VlrRAPEditalLeilao.sum()) * 100
+    km = x.MdaExtensaoLinhaTransmissaoKm.sum()
+    a = L.groupby(L.DatLeilao.dt.year).VlrInvestimentoPrevisto.sum() / 1e9
+    serie = [[str(int(k)), round(float(v), 2)] for k, v in a.iloc[-8:].items()]
+    return dict(id='leilao', serie=serie, un='R$ bi', nd=1, tipo='barra', fonte='ANEEL', ref=str(u.date()),
+        valor=three(lambda l: 'R$ ' + fmt(inv, 1, l) + (' bi' if l == 'pt' else (' bn' if l == 'en' else ' mil M'))),
+        rotulo=three(lambda l: {'pt': 'Investimento no último leilão de transmissão', 'en': 'Investment in the latest transmission auction', 'es': 'Inversión en la última subasta de transmisión'}[l]),
+        delta=three(lambda l: {'pt': f'{fmt(km,0,l)} km, deságio de {fmt(des,0,l)}% na receita', 'en': f'{fmt(km,0,l)} km, {fmt(des,0,l)}% revenue discount', 'es': f'{fmt(km,0,l)} km, descuento de {fmt(des,0,l)}% en el ingreso'}[l]),
+        leitura=three(lambda l: {'pt': 'Deságio alto barateia a tarifa, mas exige atenção a prazo e execução das obras.',
+                                 'en': 'Deep discounts lower tariffs but call for close watch on delivery.',
+                                 'es': 'Un descuento alto abarata la tarifa, pero exige atención a plazos y obras.'}[l]),
+        periodo=three(lambda l: mlabel(u, l)))
+
+# Distribuição: tarifa residencial média (ANEEL)
+def tarifa():
+    t = pd.read_parquet(io.BytesIO(get(aneel_url('9af99ef4-376a-4493-a075-5e48ab4da51b'))))
+    t['ini'] = pd.to_datetime(t.DatInicioVigencia, errors='coerce'); t['fim'] = pd.to_datetime(t.DatFimVigencia, errors='coerce')
+    r = t[(t.DscBaseTarifaria == 'Tarifa de Aplicação') & (t.DscSubGrupo == 'B1') & (t.DscModalidadeTarifaria == 'Convencional') & (t.DscSubClasse == 'Residencial') & (t.DscDetalhe == 'Não se aplica')]
+    def at(day):
+        x = r[(r.ini <= day) & (r.fim >= day)].groupby('SigAgente')[['VlrTUSD', 'VlrTE']].first()
+        return float((x.VlrTUSD + x.VlrTE).mean()), len(x)
+    h = pd.Timestamp(hoje); v, n = at(h); a, _ = at(h - pd.DateOffset(years=1)); g = pct(v, a)
+    idx = pd.period_range(end=h.to_period('M'), periods=12, freq='M')
+    serie = [[str(k.to_timestamp().date()), round(at(min(k.to_timestamp(how='end'), h))[0], 1)] for k in idx]
+    return dict(id='tarifa', dir=1 if g > 0 else -1, serie=serie, un='R$/MWh', nd=0, tipo='linha', fonte='ANEEL', ref=str(hoje),
+        valor=three(lambda l: 'R$ ' + fmt(v, 0, l) + '/MWh'),
+        rotulo=three(lambda l: {'pt': 'Tarifa residencial média, sem impostos', 'en': 'Average residential tariff, pre-tax', 'es': 'Tarifa residencial media, sin impuestos'}[l]),
+        delta=three(lambda l: {'pt': f'{sig(g,l)}% em 12 meses, média de {n} distribuidoras', 'en': f'{sig(g,l)}% in 12 months, average of {n} utilities', 'es': f'{sig(g,l)}% en 12 meses, promedio de {n} distribuidoras'}[l]),
+        leitura=three(lambda l: {'pt': 'Referência do custo cativo: base para comparar com o mercado livre e a geração própria.',
+                                 'en': 'Benchmark of regulated cost, to compare with the free market and self-generation.',
+                                 'es': 'Referencia del costo cautivo, para comparar con el mercado libre y la generación propia.'}[l]),
+        periodo=three(lambda l: hoje.strftime('%d/%m/%Y') if l != 'en' else hoje.strftime('%b %d, %Y')))
+
+# Comercialização: consumidores no mercado livre (CCEE)
+def agentes():
+    rows = []
+    for a in (hoje.year - 1, hoje.year): rows += ccee_rows('agente_qtd_contabilizacao', a)
+    m = pd.DataFrame(rows)
+    m['mes'] = pd.to_datetime(m.MES_REFERENCIA.astype(str), format='%Y%m')
+    m = m[m.CLASSE.str.contains('Consumidor', case=False)]
+    q = m.groupby('mes').QUANTIDADE_AGENTE_CONTABILIZACAO.sum().sort_index()
+    ult = q.index[-1]; v = int(q.iloc[-1]); b = int(q.iloc[-13]) if len(q) >= 13 else int(q.iloc[0])
+    serie = [[str(k.date()), int(x)] for k, x in q.iloc[-12:].items()]
+    return dict(id='agentes', dir=1 if v > b else -1, serie=serie, un='', nd=0, tipo='linha', fonte='CCEE', ref=str(ult.date()),
+        valor=three(lambda l: fmt(v, 0, l)),
+        rotulo=three(lambda l: {'pt': 'Consumidores livres e especiais na CCEE', 'en': 'Free-market consumers at CCEE', 'es': 'Consumidores libres y especiales en la CCEE'}[l]),
+        delta=three(lambda l: {'pt': f'{sig(v-b,l)[0]}{fmt(abs(v-b),0,l)} em 12 meses', 'en': f'{sig(v-b,l)[0]}{fmt(abs(v-b),0,l)} in 12 months', 'es': f'{sig(v-b,l)[0]}{fmt(abs(v-b),0,l)} en 12 meses'}[l]),
+        leitura=three(lambda l: {'pt': 'Ritmo da migração: cada novo agente é um contrato a disputar no varejo de energia.',
+                                 'en': 'Migration pace: each new agent is a contract up for grabs in energy retail.',
+                                 'es': 'Ritmo de migración: cada nuevo agente es un contrato a disputar en el minorista.'}[l]),
+        periodo=three(lambda l: mlabel(ult, l)))
+
+for f in (pld, livre, agentes, carga, ear, expansao, mmgd, corte, rede, leilao, tarifa, bandeira, cde):
     kpi(f)
 
 dest = sys.argv[1] if len(sys.argv) > 1 else 'data/painel.json'
-ordem = ['pld', 'livre', 'ear', 'carga', 'corte', 'expansao', 'mmgd', 'cde']
+ordem = ['pld', 'livre', 'agentes', 'carga', 'ear', 'rede', 'leilao', 'expansao', 'mmgd', 'corte', 'tarifa', 'bandeira', 'cde']
+GRUPO = dict(pld='com', livre='com', agentes='com', carga='op', ear='op', rede='tr', leilao='tr', expansao='ger', mmgd='ger', corte='ger', tarifa='dis', bandeira='dis', cde='dis')
 antigos = {}
 if os.path.exists(dest):
     try: antigos = {k['id']: k for k in json.load(open(dest))['kpis']}
     except Exception: pass
 novos = {k['id']: k for k in kpis}
-if not novos:
+if len(novos) < 4:
     sys.exit(f'Nenhum indicador atualizado; painel mantido. Erros: {erros}')
 final = [novos.get(i) or antigos.get(i) for i in ordem]
-final = [k for k in final if k]
+final = [dict(k, grupo=GRUPO[k['id']]) for k in final if k]
 out = dict(gerado=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), kpis=final, erros=erros,
            mantidos=[i for i in ordem if i not in novos and i in antigos])
 json.dump(out, open(dest, 'w'), ensure_ascii=False, indent=1)
