@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brazilian power sector dashboard | ALMA Energia</title>
-<meta name="description" content="Executive dashboard with the key numbers of Brazil’s power sector, by segment, updated from CCEE, ONS and ANEEL open data.">
+<meta name="description" content="Three indices only ALMA calculates and the key numbers of Brazil’s power sector: grid and expansion, market and prices, and the energy transition, from CCEE, ONS, ANEEL and IBGE open data.">
 <link rel="canonical" href="https://almaenergia.com.br/en/painel/">
 <link rel="alternate" hreflang="pt-BR" href="https://almaenergia.com.br/painel/"><link rel="alternate" hreflang="en" href="https://almaenergia.com.br/en/painel/"><link rel="alternate" hreflang="es" href="https://almaenergia.com.br/es/painel/"><link rel="alternate" hreflang="x-default" href="https://almaenergia.com.br/painel/">
 <link rel="icon" href="../../logo.png">
@@ -42,6 +42,32 @@ img{max-width:100%;display:block}
 @media(max-width:980px){.kc{grid-template-columns:repeat(2,minmax(0,1fr))}.kci:nth-child(n){border-left:1px solid var(--line);border-top:1px solid var(--line)}.kci:nth-child(2n+1){border-left:0}.kci:nth-child(-n+2){border-top:0}}
 @media(max-width:560px){.kc{grid-template-columns:minmax(0,1fr)}.kci:nth-child(n){border-left:0;border-top:1px solid var(--line)}.kci:first-child{border-top:0}.kci{padding:16px}}
 .painel{background:linear-gradient(180deg,var(--bg2),#0a1016)}
+.kick{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:12px}
+.ksh{margin:44px 0 0;font-size:clamp(18px,1.8vw,22px)}.kst .kci .v{color:var(--green)}.kmn{max-width:60ch;font-size:14.5px}
+.ixc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.ic{background:#0f171e;border:1px solid var(--line);border-radius:22px;padding:26px 24px 22px;display:flex;flex-direction:column;gap:12px;border-top:3px solid var(--orange);min-width:0}
+.ic h3{font-size:18px;line-height:1.25;margin:0}
+.ic .q{font-size:14px;color:var(--soft);line-height:1.4}
+.ic .big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.ic .v{font-family:Unbounded,Inter,sans-serif;font-weight:700;font-size:clamp(38px,4.2vw,56px);line-height:1;letter-spacing:-.02em;color:var(--orange)}
+.ic .vs{font-size:15px;font-weight:600;line-height:1.35;max-width:24ch}
+.ic .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ic .two div{border-top:1px solid var(--line);padding-top:10px}
+.ic .two b{display:block;font-size:23px;font-weight:700;line-height:1.1}
+.ic .two span{font-size:13px;color:var(--soft);line-height:1.35;display:block}
+.ic p{font-size:15px;line-height:1.5;color:var(--soft);margin:0}
+.ic p strong{color:var(--ink);font-weight:600}
+.ic .bars{display:flex;flex-direction:column;gap:6px}
+.ic .bars .t{font-size:12.5px;color:#7d8b98;margin-bottom:2px}
+.ic .r{display:grid;grid-template-columns:6.2em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:13px}
+.ic .tr{height:10px;background:#18232d;border-radius:5px;overflow:hidden}
+.ic .f{display:block;height:100%;background:#3f4f5d;border-radius:5px}
+.ic .r.hi .f{background:var(--orange)}
+.ic .n{text-align:right;font-variant-numeric:tabular-nums}
+.ic .of{display:block;font-size:14.5px;line-height:1.45;color:var(--ink);font-weight:600;text-decoration:none;border-left:3px solid var(--green);padding:2px 0 2px 12px}.ic .of:hover{color:var(--orange)}
+.ic .src{font-size:12px;color:#7d8b98;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+@media(max-width:1020px){.ixc{grid-template-columns:repeat(2,minmax(0,1fr))}.ixc .ic:last-child{grid-column:1/-1}}
+@media(max-width:640px){.ixc{grid-template-columns:minmax(0,1fr)}.ic{padding:20px 18px}}
 .dash{margin-top:34px;border:1px solid var(--line);border-radius:22px;background:#0f171e;overflow:hidden}
 .dash-h{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
 .dash-h b{color:var(--ink);font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
@@ -214,51 +240,116 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  .logo img{height:30px}
 }
 .media .mlist{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}.media .mlist li{display:flex;flex-direction:column;gap:2px}.media .mlist small{color:var(--green);font-weight:600;font-size:13px;letter-spacing:.02em}.media .mlist a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}.media .mlist a:hover{color:var(--orange);border-color:var(--orange)}.media h3{font-size:20px;margin-bottom:6px}.media .h3b{margin-top:22px}.media details{margin-top:16px}.media summary{cursor:pointer;color:var(--orange);font-weight:600}.media .mlist li.hl{background:rgba(245,130,31,.08);border:1px solid rgba(245,130,31,.35);border-radius:12px;padding:12px 14px}.media .mlist li.hl small{color:var(--orange)}.media .note{color:var(--soft);font-size:15px;margin:14px 0 0}.insta .lead a{color:var(--orange)}.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px;max-width:980px}.reel{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}.reel .th{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:349/483;background:var(--panel)}.reel img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.reel:hover img{transform:scale(1.03)}.reel i{position:absolute;inset:auto auto 14px 14px;width:44px;height:44px;border-radius:50%;background:rgba(11,26,74,.75);color:#fff;display:grid;place-items:center;font-style:normal;font-size:16px;padding-left:3px}.reel small{color:var(--green);font-weight:600;font-size:13px}.reel .rt{font-size:16px;line-height:1.4}.reel:hover .rt{color:var(--orange)}@media(max-width:700px){.reels{grid-template-columns:repeat(3,72vw);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.reel{scroll-snap-align:start}}</style>
+<style>.top{padding:24px max(5vw,16px) 8px;background:linear-gradient(180deg,var(--bg2),var(--bg))}.top h1{font-size:clamp(34px,5vw,62px);font-weight:700;max-width:16ch;margin-bottom:16px}
+.upd{font-size:13px;color:#7d8b98;display:flex;align-items:center;gap:9px;margin-top:6px}.upd .live{flex:none}
+.jump{position:sticky;top:0;z-index:5;background:rgba(17,26,34,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.jump .in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.jump a{flex:none;font-size:14px;text-decoration:none;color:#e3e9ef;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;display:flex;align-items:center;gap:8px}
+.jump a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}.jump a:hover{border-color:var(--orange)}
+.blk{padding:clamp(44px,6vw,84px) max(5vw,16px)}.blk.ix{background:linear-gradient(180deg,#0a1016,var(--bg2))}
+.kick{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:12px}
+.blk h2{font-size:clamp(26px,3.2vw,42px);max-width:24ch;margin-bottom:12px}
+.blk .dash{margin-top:28px}
+.dash>.grp:first-child,.dash>.duo:first-child>.grp{border-top:0}.dash>.grp+.duo{border-top:1px solid var(--line)}
+.grp .gs{padding:4px 22px 0;margin:0 0 14px;font-size:14px;line-height:1.45;color:var(--soft);max-width:72ch}
+.grp .kg{border-top:1px solid var(--line)}
+.ctab{padding:22px;display:flex;flex-direction:column;justify-content:center;gap:12px;border-top:1px solid var(--line);background:linear-gradient(160deg,rgba(139,184,42,.12),transparent 70%)}
+.duo .grp+.ctab{border-left:1px solid var(--line)}
+.ctab h4{margin:0;font:600 19px/1.25 Unbounded,sans-serif;color:var(--ink)}.ctab p{margin:0;color:var(--soft);font-size:15px;line-height:1.5}.ctab .btn{align-self:flex-start}
+.cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:18px;padding:16px 22px;border:1px solid rgba(245,130,31,.35);background:rgba(245,130,31,.06);border-radius:16px}
+.cta p{margin:0;font-size:15.5px;max-width:70ch}
+.ler{color:var(--soft);font-size:15px;max-width:70ch;margin-top:4px}
+.end{background:linear-gradient(160deg,#1d2a10,#111a22 60%);padding:clamp(44px,6vw,84px) max(5vw,16px)}
+.end .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px}.end h2{max-width:20ch;margin-bottom:10px}.end p{color:var(--soft);max-width:60ch;margin:0}
+.met{padding:24px max(5vw,16px) 40px;background:#0a1016}.met summary{cursor:pointer;color:var(--orange);font-weight:600;font-size:15px}.met p{color:var(--soft);font-size:14px;line-height:1.55;max-width:90ch;margin-top:12px}
+@media(max-width:980px){.duo .grp+.ctab{border-left:0}}
+@media(max-width:560px){.grp .gs{padding:4px 16px 0}.cta{padding:14px 16px}.ctab{padding:18px 16px}}</style>
 <style>.pbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}.pbar .r{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.pbar .back{color:var(--soft);text-decoration:none;font-size:15px}.pbar .back:hover{color:var(--orange)}.pbar .logo img{height:44px;width:auto}.painel{padding-top:30px}.pbar{padding-inline:max(5vw,16px);max-width:none}.pbar .lang{display:inline-flex;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px}.pbar .lang a{padding:7px 10px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:999px}.pbar .lang a[aria-current]{background:rgba(255,255,255,.14)}@media(max-width:560px){.pbar{flex-direction:column;align-items:flex-start}.pbar .btn{display:none}}</style>
 </head>
 <body>
 <div class="in pbar"><a class="logo" href="../" aria-label="ALMA Energia"><img src="../../logo.png" alt="ALMA Energia" width="560" height="209"></a><div class="r"><a class="back" href="../">← Back to the site</a><span class="lang"><a href="../../painel/" hreflang="pt-BR" lang="pt-BR">PT</a><a href="../../en/painel/" hreflang="en" lang="en" aria-current="page">EN</a><a href="../../es/painel/" hreflang="es" lang="es">ES</a></span><a class="btn p" href="../#contato">Talk to ALMA</a></div></div>
 <main id="conteudo">
-<section class="band painel" id="painel"><div class="in">
- <h2>Brazil’s power sector in numbers</h2>
- <p class="lead">The indicators that hit the bottom line of those who generate, consume or invest in energy, with ALMA’s reading. Updated monthly from CCEE, ONS and ANEEL open data.</p>
- <div class="dash">
-  <div class="dash-h"><b><i class="live" aria-hidden="true"></i>ALMA Dashboard · Brazilian power sector</b><span id="kpinote"></span></div>
-  <div id="kgrid"></div>
- </div>
+<div class="top"><div class="in">
+ <h1>The power sector in numbers</h1><p class="lead">The numbers that hit the pocket of anyone who generates, consumes or invests in energy, with ALMA’s reading. First, three indices only ALMA calculates. Then grid, market and the energy transition.</p><p class="upd"><i class="live" aria-hidden="true"></i><span id="updd"></span></p>
+</div></div>
+<nav class="jump" aria-label="Sections"><div class="in"><a href="#indices">ALMA indices</a><a href="#rede">Grid and expansion</a><a href="#mercado">Market and prices</a><a href="#transicao">Energy transition</a></div></nav>
+<section class="blk ix" id="indices"><div class="in">
+ <span class="kick">Exclusive</span><h2>Three indices only ALMA calculates</h2><p class="lead">Calculated by ALMA from open official ANEEL data, as of December 2026. Each answers a question investors, generators and regulators ask, which no public dashboard answers with a single number.</p>
+ <div class="ixc" id="ixc"></div>
+ <div class="cta"><p>Want this view applied to your projects or portfolio?</p><a class="btn p" href="../#contato">Talk to ALMA</a></div>
 </div></section>
+<section class="blk" id="rede"><div class="in">
+ <span class="kick">Where a project gains or loses revenue</span><h2>Grid and expansion</h2><p class="lead">How fast generation grows, how much transmission line goes into service and how much clean energy is lost on the way.</p>
+ <div class="dash" id="dash-rd"></div>
+ <div class="cta"><p>Plant waiting for connection or losing revenue to curtailment? ALMA studies grid access, transmission and curtailment risk.</p><a class="btn p" href="../#contato">Talk to ALMA</a></div>
+</div></section>
+<section class="blk alt" id="mercado"><div class="in">
+ <span class="kick">What changes the cost of energy</span><h2>Market and prices</h2><p class="lead">Spot price, migration to the free market and the charges every consumer pays.</p>
+ <div class="dash" id="dash-mk"></div>
+ <div class="cta"><p>Moving to the free market, renewing a contract or trying to understand a charge? ALMA helps you decide with the numbers in hand.</p><a class="btn p" href="../#contato">Talk to ALMA</a></div>
+</div></section>
+<section class="blk" id="transicao"><div class="in">
+ <span class="kick">New</span><h2>The energy transition in numbers</h2><p class="lead">The energy transition is not just a change of source. It means generating with less carbon without leaving anyone out, without straining budgets and without losing trust in the grid. The four blocks below track each of these fronts.</p><p class="ler">Arrows show which way the number moved, not whether that is good or bad: each card’s note explains.</p>
+ <div class="dash" id="dash-tr"></div>
+</div></section>
+<section class="end"><div class="in"><div><h2>Do these numbers affect your business?</h2><p>Energy planning, transmission, regulation, free market, industrial decarbonization and expert witness work. Tell us your case.</p></div><a class="btn p" href="../#contato">Talk to ALMA</a></div></section>
+<section class="met"><div class="in"><details><summary>How the numbers are calculated</summary><p>ALMA indices. Fines: ANEEL and 12 state agencies’ infraction notices, before Board decision; share in court from principal amounts in SIGEC, excluding interest. IPE: simple average, equal weights, of generation (capacity of high-viability plants under construction, more than 30 days behind the granted date) and transmission (projects under way in SIGET). Mismatch: main justification recorded by ANEEL inspection for each plant in RALIE. Other cards: only indicators with open official data and regular updates, from CCEE, ONS, ANEEL and IBGE. ANEEL data under the ODbL licence.</p></details></div></section>
+
 </main>
 <footer><div class="in"><span>ALMA Energia · São Paulo</span><span>© 2026</span></div></footer>
 <script>
 {
 const $=id=>document.getElementById(id);
-
-(()=>{const L=(document.documentElement.lang||'pt').slice(0,2),LOC={pt:'pt-BR',en:'en-US',es:'es-ES'}[L]||'pt-BR',
-T={pt:['Fonte','Atualizado em','Passe o cursor ou toque no gráfico para ver cada mês'],en:['Source','Updated on','Hover or tap the chart to see each month'],es:['Fuente','Actualizado el','Pase el cursor o toque el gráfico para ver cada mes']}[L];
+const X={"fale": "Talk to ALMA", "h1": "The power sector in numbers", "lead": "The numbers that hit the pocket of anyone who generates, consumes or invests in energy, with ALMA’s reading. First, three indices only ALMA calculates. Then grid, market and the energy transition.", "upd": "Updated on", "chip_ix": "ALMA indices", "chip_rd": "Grid and expansion", "chip_mk": "Market and prices", "chip_tr": "Energy transition", "ix_k": "Exclusive", "ix_h": "Three indices only ALMA calculates", "ix_lead": "Calculated by ALMA from open official ANEEL data, as of December 2026. Each answers a question investors, generators and regulators ask, which no public dashboard answers with a single number.", "ix_cta": "Want this view applied to your projects or portfolio?", "rd_k": "Where a project gains or loses revenue", "rd_h": "Grid and expansion", "rd_lead": "How fast generation grows, how much transmission line goes into service and how much clean energy is lost on the way.", "rd_cta": "Plant waiting for connection or losing revenue to curtailment? ALMA studies grid access, transmission and curtailment risk.", "mk_k": "What changes the cost of energy", "mk_h": "Market and prices", "mk_lead": "Spot price, migration to the free market and the charges every consumer pays.", "g_op": "Price and operation", "s_op": "Water in the reservoirs and the pace of demand set the spot price.", "g_ml": "Free market", "s_ml": "How many already choose who to buy power from, and how much goes unpaid at settlement.", "g_enc": "Charges on the bill", "s_enc": "System costs shared by all consumers, free or regulated.", "mk_cta": "Moving to the free market, renewing a contract or trying to understand a charge? ALMA helps you decide with the numbers in hand.", "tr_k": "New", "tr_h": "The energy transition in numbers", "tr_lead": "The energy transition is not just a change of source. It means generating with less carbon without leaving anyone out, without straining budgets and without losing trust in the grid. The four blocks below track each of these fronts.", "tr_ler": "Arrows show which way the number moved, not whether that is good or bad: each card’s note explains.", "g_descarb": "Decarbonization", "s_descarb": "Brazil starts from a clean power mix. The test is keeping the renewable share high in dry years while absorbing the growth of wind, solar and rooftop generation.", "g_acesso": "Energy access", "s_acesso": "Power now reaches almost every home. Inclusion today means low-income families being able to afford it.", "g_tarifas": "Fair tariffs", "s_tarifas": "The transition only holds if the bill fits the budget. The first two cards show the tariff ANEEL approves, before taxes and flags. The last two show the bill families actually pay, all included, as measured by IBGE. That is why the numbers differ.", "g_integracao": "Grid integration and resilience", "s_integracao": "More variable sources and more extreme weather test the grid. Here you see how long power is out; wind and solar curtailment is under Grid and expansion.", "tr_cta_h": "The transition in your company", "tr_cta": "Decarbonizing starts with measuring consumption and emissions. ALMA builds the diagnosis and the industrial decarbonization plan.", "end_h": "Do these numbers affect your business?", "end_p": "Energy planning, transmission, regulation, free market, industrial decarbonization and expert witness work. Tell us your case.", "met_h": "How the numbers are calculated", "met": "ALMA indices. Fines: ANEEL and 12 state agencies’ infraction notices, before Board decision; share in court from principal amounts in SIGEC, excluding interest. IPE: simple average, equal weights, of generation (capacity of high-viability plants under construction, more than 30 days behind the granted date) and transmission (projects under way in SIGET). Mismatch: main justification recorded by ANEEL inspection for each plant in RALIE. Other cards: only indicators with open official data and regular updates, from CCEE, ONS, ANEEL and IBGE. ANEEL data under the ODbL licence.", "src": "Source", "ix_src": "Source", "nav": "Sections"};const UP='../../',HOME='../';
+(()=>{const OF=HOME+'#contato',L=(document.documentElement.lang||'pt').slice(0,2),LOC={pt:'pt-BR',en:'en-US',es:'es-ES'}[L]||'pt-BR';
 const nf=(v,nd)=>new Intl.NumberFormat(LOC,{minimumFractionDigits:nd,maximumFractionDigits:nd}).format(v);
-const U=(v,u,nd)=>{const n=nf(v,nd);return u==='R$/MWh'?`R$ ${n}/MWh`:u==='R$ bi'?`R$ ${n} ${L==='en'?'bn':L==='es'?'mil M':'bi'}`:u==='%'?`${n}%`:u==='GWmed'?`${n} ${L==='en'?'GW avg':'GWmed'}`:`${n} ${u}`};
+const U=(v,u,nd)=>{const n=nf(v,nd);return u==='R$/MWh'?`R$ ${n}/MWh`:u==='R$ bi'?`R$ ${n} ${L==='en'?'bn':L==='es'?'mil M':'bi'}`:u==='R$ mi'?`R$ ${n} ${L==='en'?'m':'mi'}`:u==='%'?`${n}%`:u==='p.p.'?`${n} ${L==='en'?'pp':'p.p.'}`:u==='GWmed'?`${n} ${L==='en'?'GW avg':'GWmed'}`:u?`${n} ${u}`:n};
 const D=x=>x.length===4?x:new Date(x+'T12:00:00').toLocaleDateString(LOC,{month:'short',year:'2-digit'}).replace(' de ',' ');
 function spark(k){const s=k.serie||[];if(s.length<2)return'';const v=s.map(p=>p[1]),mn=Math.min(...v,k.tipo==='barra'?0:Infinity),mx=Math.max(...v),r=(mx-mn)||1,n=s.length,W=240,H=50;
 const y=x=>H-4-(x-mn)/r*(H-8);let g='';
 if(k.tipo==='barra'){const bw=W/n;g=v.map((x,i)=>`<rect x="${(i*bw+1).toFixed(1)}" y="${y(x).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${(H-4-y(x)).toFixed(1)}" fill="${i===n-1?'#f5821f':'#3f4f5d'}"/>`).join('')}
-else{const X=i=>i/(n-1)*W;g=`<polyline fill="none" stroke="#6b7a88" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" points="${v.map((x,i)=>X(i).toFixed(1)+','+y(x).toFixed(1)).join(' ')}"/>`}
+else{const Xp=i=>i/(n-1)*W;g=`<polyline fill="none" stroke="#6b7a88" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" points="${v.map((x,i)=>Xp(i).toFixed(1)+','+y(x).toFixed(1)).join(' ')}"/>`}
 const px=i=>k.tipo==='barra'?((i+.5)/n*100):(i/(n-1)*100),py=i=>y(v[i])/H*100;
 const lab=`${D(s[0][0])}–${D(s[n-1][0])}: ${v.map((x,i)=>D(s[i][0])+' '+U(x,k.un,k.nd)).join('; ')}`;
-return `<div class="sp" tabindex="0" role="img" aria-label="${lab}" data-i="${n-1}"><div class="pl"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${g}</svg>${k.tipo==='barra'?'':`<span class="dot" style="left:${px(n-1)}%;top:${py(n-1)}%"></span>`}<span class="dot h" style="display:none"></span><span class="tip"></span></div><div class="ax"><span>${D(s[0][0])}</span><span>${D(s[n-1][0])}</span></div></div>`}
+return `<div class="sp" tabindex="0" role="img" aria-label="${lab}" data-k="${k.id}" data-i="${n-1}"><div class="pl"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${g}</svg>${k.tipo==='barra'?'':`<span class="dot" style="left:${px(n-1)}%;top:${py(n-1)}%"></span>`}<span class="dot h" style="display:none"></span><span class="tip"></span></div><div class="ax"><span>${D(s[0][0])}</span><span>${D(s[n-1][0])}</span></div></div>`}
 function wire(el,k){const s=k.serie,n=s.length,h=el.querySelector('.dot.h'),t=el.querySelector('.tip'),v=s.map(p=>p[1]),mn=Math.min(...v,k.tipo==='barra'?0:Infinity),r=(Math.max(...v)-mn)||1;
 const show=i=>{const x=k.tipo==='barra'?(i+.5)/n*100:i/(n-1)*100,yy=(50-4-(v[i]-mn)/r*42)/50*100;h.style.display='block';h.style.left=x+'%';h.style.top=yy+'%';t.style.left=Math.min(Math.max(x,18),82)+'%';t.textContent=D(s[i][0])+' · '+U(v[i],k.un,k.nd)};
 const at=e=>{const b=el.getBoundingClientRect();return Math.max(0,Math.min(n-1,Math.round(((e.clientX-b.left)/b.width)*(k.tipo==='barra'?n:n-1)-(k.tipo==='barra'?.5:0))))};
 el.addEventListener('pointermove',e=>show(at(e)));el.addEventListener('pointerdown',e=>show(at(e)));
 el.addEventListener('focus',()=>show(n-1));el.addEventListener('keydown',e=>{let i=+el.dataset.i;if(e.key==='ArrowLeft')i=Math.max(0,i-1);else if(e.key==='ArrowRight')i=Math.min(n-1,i+1);else return;el.dataset.i=i;show(i);e.preventDefault()});
 el.addEventListener('pointerleave',()=>{h.style.display='none'})}
-const tile=k=>`<div class="kt"><span class="lb">${k.rotulo[L]}</span><span class="v">${k.valor[L]}</span><span class="dl">${k.dir?`<span class="ar" aria-hidden="true">${k.dir>0?'▲':'▼'}</span>`:''}${k.delta[L]}</span>${spark(k)}<p>${k.leitura[L]}</p><span class="src">${T[0]}: ${k.fonte} · ${k.periodo[L]}</span></div>`;
-fetch('../../data/painel.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const K=d.kpis;
-const G={pt:{com:'Comercialização e mercado livre',op:'Operação do sistema',tr:'Transmissão',ger:'Geração',dis:'Distribuição e tarifas'},en:{com:'Trading and free market',op:'System operation',tr:'Transmission',ger:'Generation',dis:'Distribution and tariffs'},es:{com:'Comercialización y mercado libre',op:'Operación del sistema',tr:'Transmisión',ger:'Generación',dis:'Distribución y tarifas'}}[L];
-const by=g=>K.filter(k=>k.grupo===g),ord=[],grp=g=>{const ks=by(g);ord.push(...ks);return ks.length?`<div class="grp"><h4>${G[g]}</h4><div class="kg" style="--n:${Math.min(ks.length,3)}">${ks.map(tile).join('')}</div></div>`:''};
-$('kgrid').innerHTML=grp('com')+`<div class="duo">${grp('op')}${grp('tr')}</div>`+grp('ger')+grp('dis');
-document.querySelectorAll('#painel .sp').forEach((el,i)=>wire(el,ord.filter(k=>k.serie&&k.serie.length>1)[i]));
-const g=new Date(d.gerado.replace('Z',':00Z'));$('kpinote').textContent=T[1]+' '+g.toLocaleDateString(LOC)+' · CCEE · ONS · ANEEL';
-}).catch(()=>{$('painel').style.display='none'})})();
+const LAY={rede:['expansao','rede','leilao','corte'],
+ mercado:[['op',['ear','carga','pld']],['ml',['livre','varejo','liquidacao']],['enc',['ess','reserva','cde']]],
+ transicao:{descarb:['renovaveis','mmgd'],acesso:['domicilios','tarifa_social'],tarifas:['tarifa','bandeira','tarifa_ipca','sobrecusto'],integracao:['dec','fec']}};
+const OV={tarifa:{rotulo:{pt:'Tarifa residencial aprovada pela ANEEL, sem impostos nem bandeira',en:'Residential tariff approved by ANEEL, before taxes and flags',es:'Tarifa residencial aprobada por la ANEEL, sin impuestos ni bandera'},
+ leitura:{pt:'Quanto as distribuidoras estão autorizadas a cobrar. É a base para comparar com o mercado livre e com a geração própria.',en:'What utilities are allowed to charge. The benchmark to compare with the free market and self-generation.',es:'Lo que las distribuidoras están autorizadas a cobrar. Es la base para comparar con el mercado libre y la generación propia.'}}};
+const SIN={pt:'da geração do SIN',en:'of SIN generation',es:'de la generación del SIN'};
+const J=u=>fetch(UP+'data/'+u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const opt=p=>p.catch(()=>null);
+Promise.all([J('painel.json'),opt(J('transicao.json')),opt(J('indices_alma.json'))]).then(([P,T,I])=>{
+const K={};P.kpis.forEach(k=>K[k.id]=k);
+if(T){const t={};T.kpis.forEach(k=>t[k.id]=k);
+ if(t.corte)K.corte=Object.assign({},K.corte||t.corte,{leitura:t.corte.leitura});
+ if(K.mmgd&&t.mmgd_ger){const m=K.mmgd,g=t.mmgd_ger,d={};for(const l in m.delta)d[l]=`${m.delta[l]}; ${g.valor[l]} ${SIN[l]}`;K.mmgd=Object.assign({},m,{delta:d,leitura:g.leitura,fonte:'ANEEL · ONS'})}
+ ['renovaveis','domicilios','tarifa_social','tarifa_ipca','sobrecusto','dec','fec'].forEach(i=>{if(t[i])K[i]=t[i]})}
+for(const i in OV)if(K[i])K[i]=Object.assign({},K[i],OV[i]);
+const has=ids=>ids.filter(i=>K[i]);
+const tile=id=>{const k=K[id];return `<div class="kt"><span class="lb">${k.rotulo[L]}</span><span class="v">${k.valor[L]}</span><span class="dl">${k.dir?`<span class="ar" aria-hidden="true">${k.dir>0?'▲':'▼'}</span>`:''}${k.delta[L]}</span>${spark(k)}<p>${k.leitura[L]}</p><span class="src">${X.src}: ${k.fonte} · ${k.periodo[L]}</span></div>`};
+const kg=ids=>`<div class="kg" style="--n:${ids.length}">${ids.map(tile).join('')}</div>`;
+const grp=(g,ids)=>{ids=has(ids);return ids.length?`<div class="grp"><h4>${X['g_'+g]}</h4><p class="gs">${X['s_'+g]}</p>${kg(ids)}</div>`:''};
+$('dash-rd').innerHTML=kg(has(LAY.rede));
+$('dash-mk').innerHTML=LAY.mercado.map(([g,ids])=>grp(g,ids)).join('');
+const tr=LAY.transicao;
+$('dash-tr').innerHTML=`<div class="duo">${grp('descarb',tr.descarb)}${grp('acesso',tr.acesso)}</div>${grp('tarifas',tr.tarifas)}<div class="duo">${grp('integracao',tr.integracao)}<div class="ctab"><h4>${X.tr_cta_h}</h4><p>${X.tr_cta}</p><a class="btn s" href="${HOME}#contato">${X.fale} →</a></div></div>`;
+document.querySelectorAll('#conteudo .sp').forEach(el=>wire(el,K[el.dataset.k]));
+if(I&&I.cartoes&&I.cartoes[L]){$('ixc').innerHTML=I.cartoes[L].map(c=>{const mx=Math.max(...c.bars.map(b=>b[1])),last=c.fmt==='mi'?c.bars.length-1:0,fv=b=>c.fmt==='%'?nf(b,1)+'%':nf(b,0);
+return `<article class="ic"><h3>${c.h}</h3><span class="q">${c.q}</span><div class="big"><span class="v">${c.v}</span><span class="vs">${c.vs}</span></div>
+<div class="two">${c.duo.map(d=>`<div><b>${d[0]}</b><span>${d[1]}</span></div>`).join('')}</div><p>${c.p}</p>
+<div class="bars" role="img" aria-label="${c.bt}: ${c.bars.map(b=>b[0]+' '+fv(b[1])).join('; ')}"><span class="t">${c.bt}</span>
+${c.bars.map((b,i)=>`<div class="r${i===last?' hi':''}"><span>${b[0]}</span><span class="tr"><span class="f" style="width:${(b[1]/mx*100).toFixed(1)}%"></span></span><span class="n">${fv(b[1])}</span></div>`).join('')}</div>${c.o?`<a class="of" href="${OF}">${c.o}</a>`:''}
+<span class="src">${X.ix_src}: ${c.s}</span></article>`}).join('')}else{$('indices').style.display='none'}
+const g=new Date(P.gerado.replace('Z',':00Z'));$('updd').textContent=X.upd+' '+g.toLocaleDateString(LOC)+' · CCEE · ONS · ANEEL'+(T?' · IBGE':'');
+}).catch(()=>{$('updd').textContent=''})})();
 
 }
 </script>

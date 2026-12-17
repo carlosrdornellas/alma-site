@@ -1,0 +1,399 @@
+{
+ "calculado": "2026-12-17",
+ "nota": "Índices calculados pela ALMA com dados abertos da ANEEL (RALIE, SIGET, Autos de Infração e SIGEC). Valores fixos até o próximo cálculo.",
+ "cartoes": {
+  "pt": [
+   {
+    "h": "Multas da ANEEL",
+    "q": "Quanto o regulador pune, e quanto disso a Justiça segura?",
+    "v": "R$ 294 mi",
+    "vs": "em multas aplicadas em 2026",
+    "duo": [
+     [
+      "31,6%",
+      "do valor das multas está suspenso ou em discussão na Justiça"
+     ],
+     [
+      "50%",
+      "do valor foi efetivamente pago"
+     ]
+    ],
+    "p": "Multa da ANEEL vira <strong>passivo que se arrasta</strong>. Quase um terço do valor está em disputa na Justiça, e nas multas vencidas em 2024 a fatia chega a 54%.",
+    "bt": "Multas aplicadas por ano, R$ milhões",
+    "bars": [
+     [
+      "2022",
+      503
+     ],
+     [
+      "2023",
+      319
+     ],
+     [
+      "2024",
+      906
+     ],
+     [
+      "2025",
+      241
+     ],
+     [
+      "2026",
+      294
+     ]
+    ],
+    "fmt": "mi",
+    "s": "ANEEL: Autos de Infração e SIGEC, dez. 2026. O pico de 2024 inclui 630 autos de uma campanha sobre desempenho de eólicas.",
+    "o": "Tem auto de infração ou processo na ANEEL? A ALMA dá o apoio técnico e regulatório."
+   },
+   {
+    "h": "Índice de Pontualidade da Expansão (IPE)",
+    "q": "Quanto da expansão contratada está chegando fora do prazo?",
+    "v": "24,2%",
+    "vs": "da expansão do sistema está atrasada",
+    "duo": [
+     [
+      "28,5%",
+      "da potência de geração em obra (2.659 de 9.339 MW)"
+     ],
+     [
+      "19,8%",
+      "das obras de transmissão em andamento (143 de 724)"
+     ]
+    ],
+    "p": "Atraso é energia contratada que não chega. Na geração, <strong>pequenas hidrelétricas e solares</strong> concentram a maior parte da potência atrasada.",
+    "bt": "Potência de geração atrasada, por fonte",
+    "bars": [
+     [
+      "PCH",
+      70.8
+     ],
+     [
+      "Solar",
+      50.0
+     ],
+     [
+      "Térmica",
+      29.2
+     ],
+     [
+      "Eólica",
+      12.9
+     ],
+     [
+      "Hidrelétrica",
+      3.7
+     ]
+    ],
+    "fmt": "%",
+    "s": "ANEEL: RALIE de 15/12/2026 e SIGET de 17/12/2026. Atraso de mais de 30 dias contra o cronograma outorgado.",
+    "o": "Tem usina ou linha em obra? A ALMA avalia o risco de atraso no cronograma e no contrato."
+   },
+   {
+    "h": "Descompasso Geração e Transmissão",
+    "q": "Quanta geração em implantação depende da rede para sair do papel?",
+    "v": "16,2 GW",
+    "vs": "têm o acesso à rede como principal pendência",
+    "duo": [
+     [
+      "17,2%",
+      "da potência em implantação no país"
+     ],
+     [
+      "11,9 GW",
+      "no Nordeste, um quinto da região"
+     ]
+    ],
+    "p": "Usina outorgada não vira energia sem conexão. O índice mostra <strong>onde a geração avança mais rápido que a rede</strong>; 12,2 GW são solares e 3,9 GW, eólicas.",
+    "bt": "Potência com pendência de rede, por região",
+    "bars": [
+     [
+      "Sul",
+      24.8
+     ],
+     [
+      "Nordeste",
+      20.9
+     ],
+     [
+      "Sudeste",
+      10.8
+     ],
+     [
+      "Centro-Oeste",
+      8.7
+     ],
+     [
+      "Norte",
+      0.2
+     ]
+    ],
+    "fmt": "%",
+    "s": "ANEEL: RALIE de 15/12/2026, justificativa registrada pela fiscalização. 14,9 GW estão em usinas de viabilidade média, ainda sem obra.",
+    "o": "Projeto esperando rede? A ALMA estuda o acesso, a transmissão e o risco de corte."
+   }
+  ],
+  "en": [
+   {
+    "h": "ANEEL fines",
+    "q": "How much does the regulator penalize, and how much do the courts hold back?",
+    "v": "R$ 294 m",
+    "vs": "in fines issued in 2026",
+    "duo": [
+     [
+      "31.6%",
+      "of the value of fines is suspended or disputed in court"
+     ],
+     [
+      "50%",
+      "of the value has actually been paid"
+     ]
+    ],
+    "p": "An ANEEL fine becomes <strong>a liability that drags on</strong>. Almost a third of the value is disputed in court, and for fines due in 2024 the share reaches 54%.",
+    "bt": "Fines issued per year, R$ million",
+    "bars": [
+     [
+      "2022",
+      503
+     ],
+     [
+      "2023",
+      319
+     ],
+     [
+      "2024",
+      906
+     ],
+     [
+      "2025",
+      241
+     ],
+     [
+      "2026",
+      294
+     ]
+    ],
+    "fmt": "mi",
+    "s": "ANEEL: Infraction notices and SIGEC, Dec 2026. The 2024 peak includes 630 notices from one wind-performance campaign.",
+    "o": "Facing an ANEEL infraction notice or case? ALMA provides technical and regulatory support."
+   },
+   {
+    "h": "Expansion Punctuality Index (IPE)",
+    "q": "How much of the contracted expansion is arriving late?",
+    "v": "24.2%",
+    "vs": "of system expansion is behind schedule",
+    "duo": [
+     [
+      "28.5%",
+      "of generation capacity under construction (2,659 of 9,339 MW)"
+     ],
+     [
+      "19.8%",
+      "of transmission projects under way (143 of 724)"
+     ]
+    ],
+    "p": "Delay is contracted energy that does not arrive. In generation, <strong>small hydro and solar</strong> hold most of the delayed capacity.",
+    "bt": "Delayed generation capacity, by source",
+    "bars": [
+     [
+      "Small hydro",
+      70.8
+     ],
+     [
+      "Solar",
+      50.0
+     ],
+     [
+      "Thermal",
+      29.2
+     ],
+     [
+      "Wind",
+      12.9
+     ],
+     [
+      "Large hydro",
+      3.7
+     ]
+    ],
+    "fmt": "%",
+    "s": "ANEEL: RALIE of 15 Dec 2026 and SIGET of 17 Dec 2026. Delay of more than 30 days against the granted schedule.",
+    "o": "Have a plant or line under construction? ALMA assesses schedule and contract delay risk."
+   },
+   {
+    "h": "Generation–Transmission Mismatch",
+    "q": "How much generation under development depends on the grid to get built?",
+    "v": "16.2 GW",
+    "vs": "have grid access as their main open issue",
+    "duo": [
+     [
+      "17.2%",
+      "of capacity under development nationwide"
+     ],
+     [
+      "11.9 GW",
+      "in the Northeast, a fifth of the region"
+     ]
+    ],
+    "p": "A licensed plant becomes energy only once connected. The index shows <strong>where generation moves faster than the grid</strong>; 12.2 GW are solar and 3.9 GW wind.",
+    "bt": "Capacity with a grid issue, by region",
+    "bars": [
+     [
+      "South",
+      24.8
+     ],
+     [
+      "Northeast",
+      20.9
+     ],
+     [
+      "Southeast",
+      10.8
+     ],
+     [
+      "Center-West",
+      8.7
+     ],
+     [
+      "North",
+      0.2
+     ]
+    ],
+    "fmt": "%",
+    "s": "ANEEL: RALIE of 15 Dec 2026, justification recorded by inspection. 14.9 GW are medium-viability plants not yet under construction.",
+    "o": "Project waiting for the grid? ALMA studies grid access, transmission and curtailment risk."
+   }
+  ],
+  "es": [
+   {
+    "h": "Multas de la ANEEL",
+    "q": "¿Cuánto sanciona el regulador, y cuánto de eso retiene la Justicia?",
+    "v": "R$ 294 mi",
+    "vs": "en multas aplicadas en 2026",
+    "duo": [
+     [
+      "31,6%",
+      "del valor de las multas está suspendido o en discusión judicial"
+     ],
+     [
+      "50%",
+      "del valor fue efectivamente pagado"
+     ]
+    ],
+    "p": "Una multa de la ANEEL se vuelve <strong>un pasivo que se arrastra</strong>. Casi un tercio del valor está en disputa en la Justicia, y en las multas vencidas en 2024 la parte llega al 54%.",
+    "bt": "Multas aplicadas por año, R$ millones",
+    "bars": [
+     [
+      "2022",
+      503
+     ],
+     [
+      "2023",
+      319
+     ],
+     [
+      "2024",
+      906
+     ],
+     [
+      "2025",
+      241
+     ],
+     [
+      "2026",
+      294
+     ]
+    ],
+    "fmt": "mi",
+    "s": "ANEEL: Autos de Infracción y SIGEC, dic. 2026. El pico de 2024 incluye 630 autos de una campaña sobre desempeño de eólicas.",
+    "o": "¿Tiene un auto de infracción o un proceso en la ANEEL? ALMA brinda el apoyo técnico y regulatorio."
+   },
+   {
+    "h": "Índice de Puntualidad de la Expansión (IPE)",
+    "q": "¿Cuánto de la expansión contratada está llegando fuera de plazo?",
+    "v": "24,2%",
+    "vs": "de la expansión del sistema está atrasada",
+    "duo": [
+     [
+      "28,5%",
+      "de la potencia de generación en obra (2.659 de 9.339 MW)"
+     ],
+     [
+      "19,8%",
+      "de las obras de transmisión en curso (143 de 724)"
+     ]
+    ],
+    "p": "Atraso es energía contratada que no llega. En generación, <strong>pequeñas hidroeléctricas y solares</strong> concentran la mayor parte de la potencia atrasada.",
+    "bt": "Potencia de generación atrasada, por fuente",
+    "bars": [
+     [
+      "PCH",
+      70.8
+     ],
+     [
+      "Solar",
+      50.0
+     ],
+     [
+      "Térmica",
+      29.2
+     ],
+     [
+      "Eólica",
+      12.9
+     ],
+     [
+      "Hidroeléctrica",
+      3.7
+     ]
+    ],
+    "fmt": "%",
+    "s": "ANEEL: RALIE del 15/12/2026 y SIGET del 17/12/2026. Atraso de más de 30 días frente al cronograma otorgado.",
+    "o": "¿Tiene una planta o línea en obra? ALMA evalúa el riesgo de atraso en el cronograma y en el contrato."
+   },
+   {
+    "h": "Descompás Generación y Transmisión",
+    "q": "¿Cuánta generación en implantación depende de la red para salir del papel?",
+    "v": "16,2 GW",
+    "vs": "tienen el acceso a la red como principal pendiente",
+    "duo": [
+     [
+      "17,2%",
+      "de la potencia en implantación en el país"
+     ],
+     [
+      "11,9 GW",
+      "en el Nordeste, un quinto de la región"
+     ]
+    ],
+    "p": "Una planta otorgada no se vuelve energía sin conexión. El índice muestra <strong>dónde la generación avanza más rápido que la red</strong>; 12,2 GW son solares y 3,9 GW, eólicas.",
+    "bt": "Potencia con pendiente de red, por región",
+    "bars": [
+     [
+      "Sur",
+      24.8
+     ],
+     [
+      "Nordeste",
+      20.9
+     ],
+     [
+      "Sudeste",
+      10.8
+     ],
+     [
+      "Centro-Oeste",
+      8.7
+     ],
+     [
+      "Norte",
+      0.2
+     ]
+    ],
+    "fmt": "%",
+    "s": "ANEEL: RALIE del 15/12/2026, justificación registrada por la fiscalización. 14,9 GW están en plantas de viabilidad media, aún sin obra.",
+    "o": "¿Proyecto esperando la red? ALMA estudia el acceso, la transmisión y el riesgo de recorte."
+   }
+  ]
+ }
+}

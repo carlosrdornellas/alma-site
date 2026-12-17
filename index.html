@@ -51,6 +51,32 @@ img{max-width:100%;display:block}
 @media(max-width:980px){.kc{grid-template-columns:repeat(2,minmax(0,1fr))}.kci:nth-child(n){border-left:1px solid var(--line);border-top:1px solid var(--line)}.kci:nth-child(2n+1){border-left:0}.kci:nth-child(-n+2){border-top:0}}
 @media(max-width:560px){.kc{grid-template-columns:minmax(0,1fr)}.kci:nth-child(n){border-left:0;border-top:1px solid var(--line)}.kci:first-child{border-top:0}.kci{padding:16px}}
 .painel{background:linear-gradient(180deg,var(--bg2),#0a1016)}
+.kick{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:12px}
+.ksh{margin:44px 0 0;font-size:clamp(18px,1.8vw,22px)}.kst .kci .v{color:var(--green)}.kmn{max-width:60ch;font-size:14.5px}
+.ixc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.ic{background:#0f171e;border:1px solid var(--line);border-radius:22px;padding:26px 24px 22px;display:flex;flex-direction:column;gap:12px;border-top:3px solid var(--orange);min-width:0}
+.ic h3{font-size:18px;line-height:1.25;margin:0}
+.ic .q{font-size:14px;color:var(--soft);line-height:1.4}
+.ic .big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.ic .v{font-family:Unbounded,Inter,sans-serif;font-weight:700;font-size:clamp(38px,4.2vw,56px);line-height:1;letter-spacing:-.02em;color:var(--orange)}
+.ic .vs{font-size:15px;font-weight:600;line-height:1.35;max-width:24ch}
+.ic .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ic .two div{border-top:1px solid var(--line);padding-top:10px}
+.ic .two b{display:block;font-size:23px;font-weight:700;line-height:1.1}
+.ic .two span{font-size:13px;color:var(--soft);line-height:1.35;display:block}
+.ic p{font-size:15px;line-height:1.5;color:var(--soft);margin:0}
+.ic p strong{color:var(--ink);font-weight:600}
+.ic .bars{display:flex;flex-direction:column;gap:6px}
+.ic .bars .t{font-size:12.5px;color:#7d8b98;margin-bottom:2px}
+.ic .r{display:grid;grid-template-columns:6.2em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:13px}
+.ic .tr{height:10px;background:#18232d;border-radius:5px;overflow:hidden}
+.ic .f{display:block;height:100%;background:#3f4f5d;border-radius:5px}
+.ic .r.hi .f{background:var(--orange)}
+.ic .n{text-align:right;font-variant-numeric:tabular-nums}
+.ic .of{display:block;font-size:14.5px;line-height:1.45;color:var(--ink);font-weight:600;text-decoration:none;border-left:3px solid var(--green);padding:2px 0 2px 12px}.ic .of:hover{color:var(--orange)}
+.ic .src{font-size:12px;color:#7d8b98;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+@media(max-width:1020px){.ixc{grid-template-columns:repeat(2,minmax(0,1fr))}.ixc .ic:last-child{grid-column:1/-1}}
+@media(max-width:640px){.ixc{grid-template-columns:minmax(0,1fr)}.ic{padding:20px 18px}}
 .dash{margin-top:34px;border:1px solid var(--line);border-radius:22px;background:#0f171e;overflow:hidden}
 .dash-h{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
 .dash-h b{color:var(--ink);font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
@@ -279,6 +305,16 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></div>
 <div class="trail"><div class="in"><small>Experiência construída em</small><b>Cepel</b><b>Duke Energy</b><b>CCEE</b><b>ABSOLAR</b><b>CIGRE-Brasil</b><b>OEI</b><b>UFABC</b></div></div>
 
+<section class="band painel" id="painel"><div class="in">
+ <span class="kick">Exclusivo</span>
+ <h2>Três índices do setor elétrico que só a ALMA calcula</h2>
+ <p class="lead">Calculados pela ALMA com bases oficiais abertas da ANEEL, com dados de dezembro de 2026. Cada um responde a uma pergunta que investidores, geradores e reguladores fazem, e que nenhum painel público responde com um número.</p>
+ <div class="ixc" id="ixhome"></div>
+ <h3 class="ksh">E três números que o mercado acompanha todo mês</h3>
+ <div class="kc kst" id="kcomp"></div>
+ <p class="kmore"><a class="btn p" href="#contato">Fale com a ALMA</a><a class="btn s" href="painel/">Ver o painel completo</a><span class="kmn">Mais de vinte indicadores de rede, mercado e transição energética, com a leitura da ALMA.</span><span id="kpinote"></span></p>
+</div></section>
+
 <section class="band" id="atuacao"><div class="in">
  <h2>Uma consultoria, quatro frentes de valor</h2>
  <p class="lead">O setor elétrico é regulado, dinâmico e cheio de armadilhas técnicas. A ALMA atua na interseção entre regulação, mercados, engenharia e articulação institucional, de forma independente e sem conflitos de interesse.</p>
@@ -303,13 +339,6 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <p class="lead">Formatos enxutos, com escopo claro desde a primeira conversa. Quem propõe é quem entrega.</p>
  <div class="grid g4" id="hire"></div>
  <div class="steps" id="steps"></div>
-</div></section>
-
-<section class="band painel" id="painel"><div class="in">
- <h2>O setor elétrico em números</h2>
- <p class="lead">Os números que o mercado mais acompanha, com a leitura da ALMA. Atualizados com dados abertos da CCEE, do ONS e da ANEEL.</p>
- <div class="kc" id="kcomp"></div>
- <p class="kmore"><a class="btn s" href="painel/">Ver o painel completo</a><span id="kpinote"></span></p>
 </div></section>
 
 <section class="band cases" id="casos"><div class="in">
@@ -421,12 +450,21 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 {
 const $=id=>document.getElementById(id);
 
-(()=>{const L=(document.documentElement.lang||'pt').slice(0,2),LOC={pt:'pt-BR',en:'en-US',es:'es-ES'}[L]||'pt-BR',T={pt:['Fonte','Atualizado em'],en:['Source','Updated on'],es:['Fuente','Actualizado el']}[L];
-const IDS=['pld','bandeira','ear','carga','livre','corte'];
-fetch((L==='pt'?'':'../')+'data/painel.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const K=IDS.map(i=>d.kpis.find(k=>k.id===i)).filter(Boolean);
-$('kcomp').innerHTML=K.map(k=>`<div class="kci"><span class="lb">${k.rotulo[L]}</span><span class="v">${k.valor[L]}</span><span class="dl">${k.dir?`<span class="ar" aria-hidden="true">${k.dir>0?'▲':'▼'}</span>`:''}${k.delta[L]}</span><p>${k.leitura[L]}</p><span class="src">${T[0]}: ${k.fonte} · ${k.periodo[L]}</span></div>`).join('');
+(()=>{const L=(document.documentElement.lang||'pt').slice(0,2),LOC={pt:'pt-BR',en:'en-US',es:'es-ES'}[L]||'pt-BR',T={pt:['Fonte','Atualizado em'],en:['Source','Updated on'],es:['Fuente','Actualizado el']}[L],UP=L==='pt'?'':'../',OF='#contato';
+const nf=(v,nd)=>new Intl.NumberFormat(LOC,{minimumFractionDigits:nd,maximumFractionDigits:nd}).format(v);
+const IDS=['pld','ear','corte'],J=u=>fetch(UP+'data/'+u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+J('indices_alma.json').then(I=>{const C=I.cartoes&&I.cartoes[L];if(!C)throw 0;
+$('ixhome').innerHTML=C.map(c=>{const mx=Math.max(...c.bars.map(b=>b[1])),last=c.fmt==='mi'?c.bars.length-1:0,fv=b=>c.fmt==='%'?nf(b,1)+'%':nf(b,0);
+return `<article class="ic"><h3>${c.h}</h3><span class="q">${c.q}</span><div class="big"><span class="v">${c.v}</span><span class="vs">${c.vs}</span></div>
+<div class="two">${c.duo.map(d=>`<div><b>${d[0]}</b><span>${d[1]}</span></div>`).join('')}</div><p>${c.p}</p>
+<div class="bars" role="img" aria-label="${c.bt}: ${c.bars.map(b=>b[0]+' '+fv(b[1])).join('; ')}"><span class="t">${c.bt}</span>
+${c.bars.map((b,i)=>`<div class="r${i===last?' hi':''}"><span>${b[0]}</span><span class="tr"><span class="f" style="width:${(b[1]/mx*100).toFixed(1)}%"></span></span><span class="n">${fv(b[1])}</span></div>`).join('')}</div>${c.o?`<a class="of" href="${OF}">${c.o}</a>`:''}
+<span class="src">${T[0]}: ${c.s}</span></article>`}).join('')}).catch(()=>{const x=$('ixhome');x.style.display='none';x.previousElementSibling.style.display='none'});
+J('painel.json').then(d=>{const K=IDS.map(i=>d.kpis.find(k=>k.id===i)).filter(Boolean);
+const dl=k=>{if(k.id!=='pld'||!(k.serie||[]).length)return k.delta[L];const v=k.serie.map(p=>p[1]),a=nf(Math.min(...v),0),b=nf(Math.max(...v),0);return {pt:`entre R$ ${a} e R$ ${b} nos últimos 12 meses`,en:`between R$ ${a} and R$ ${b} over the last 12 months`,es:`entre R$ ${a} y R$ ${b} en los últimos 12 meses`}[L]};
+$('kcomp').innerHTML=K.map(k=>`<div class="kci"><span class="lb">${k.rotulo[L]}</span><span class="v">${k.valor[L]}</span><span class="dl">${k.id!=='pld'&&k.dir?`<span class="ar" aria-hidden="true">${k.dir>0?'▲':'▼'}</span>`:''}${dl(k)}</span><p>${k.leitura[L]}</p><span class="src">${T[0]}: ${k.fonte} · ${k.periodo[L]}</span></div>`).join('');
 const g=new Date(d.gerado.replace('Z',':00Z'));$('kpinote').textContent=T[1]+' '+g.toLocaleDateString(LOC)+' · CCEE · ONS · ANEEL';
-}).catch(()=>{$('painel').style.display='none'})})();
+}).catch(()=>{['kcomp'].forEach(i=>{$(i).style.display='none';$(i).previousElementSibling.style.display='none'})})})();
 const hdr=$('hdr');const onS=()=>hdr.classList.toggle('on',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
 
 const fronts=[

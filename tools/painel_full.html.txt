@@ -1,8 +1,25 @@
-<section class="band painel" id="painel"><div class="in">
- <h2>O setor elétrico em números</h2>
- <p class="lead">Os indicadores que pesam no bolso de quem gera, consome ou investe em energia, com a leitura da ALMA. Atualizados todo mês com dados abertos da CCEE, do ONS e da ANEEL.</p>
- <div class="dash">
-  <div class="dash-h"><b><i class="live" aria-hidden="true"></i>Painel ALMA · Setor elétrico brasileiro</b><span id="kpinote"></span></div>
-  <div id="kgrid"></div>
- </div>
+<div class="top"><div class="in">
+ <h1>{{h1}}</h1><p class="lead">{{lead}}</p><p class="upd"><i class="live" aria-hidden="true"></i><span id="updd"></span></p>
+</div></div>
+<nav class="jump" aria-label="{{nav}}"><div class="in"><a href="#indices">{{chip_ix}}</a><a href="#rede">{{chip_rd}}</a><a href="#mercado">{{chip_mk}}</a><a href="#transicao">{{chip_tr}}</a></div></nav>
+<section class="blk ix" id="indices"><div class="in">
+ <span class="kick">{{ix_k}}</span><h2>{{ix_h}}</h2><p class="lead">{{ix_lead}}</p>
+ <div class="ixc" id="ixc"></div>
+ <div class="cta"><p>{{ix_cta}}</p><a class="btn p" href="{{home}}#contato">{{fale}}</a></div>
 </div></section>
+<section class="blk" id="rede"><div class="in">
+ <span class="kick">{{rd_k}}</span><h2>{{rd_h}}</h2><p class="lead">{{rd_lead}}</p>
+ <div class="dash" id="dash-rd"></div>
+ <div class="cta"><p>{{rd_cta}}</p><a class="btn p" href="{{home}}#contato">{{fale}}</a></div>
+</div></section>
+<section class="blk alt" id="mercado"><div class="in">
+ <span class="kick">{{mk_k}}</span><h2>{{mk_h}}</h2><p class="lead">{{mk_lead}}</p>
+ <div class="dash" id="dash-mk"></div>
+ <div class="cta"><p>{{mk_cta}}</p><a class="btn p" href="{{home}}#contato">{{fale}}</a></div>
+</div></section>
+<section class="blk" id="transicao"><div class="in">
+ <span class="kick">{{tr_k}}</span><h2>{{tr_h}}</h2><p class="lead">{{tr_lead}}</p><p class="ler">{{tr_ler}}</p>
+ <div class="dash" id="dash-tr"></div>
+</div></section>
+<section class="end"><div class="in"><div><h2>{{end_h}}</h2><p>{{end_p}}</p></div><a class="btn p" href="{{home}}#contato">{{fale}}</a></div></section>
+<section class="met"><div class="in"><details><summary>{{met_h}}</summary><p>{{met}}</p></details></div></section>

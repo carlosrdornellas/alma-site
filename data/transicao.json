@@ -1,0 +1,486 @@
+{
+ "gerado": "2026-12-17T16:25Z",
+ "kpis": [
+  {
+   "id": "renovaveis",
+   "dir": 1,
+   "serie": [
+    [
+     "2025-12-01",
+     87.73
+    ],
+    [
+     "2026-01-01",
+     89.48
+    ],
+    [
+     "2026-02-01",
+     91.24
+    ],
+    [
+     "2026-03-01",
+     89.73
+    ],
+    [
+     "2026-04-01",
+     91.03
+    ],
+    [
+     "2026-05-01",
+     89.52
+    ],
+    [
+     "2026-06-01",
+     87.22
+    ],
+    [
+     "2026-07-01",
+     86.39
+    ],
+    [
+     "2026-08-01",
+     88.08
+    ],
+    [
+     "2026-09-01",
+     88.39
+    ],
+    [
+     "2026-10-01",
+     88.27
+    ],
+    [
+     "2026-11-01",
+     87.88
+    ]
+   ],
+   "un": "%",
+   "nd": 1,
+   "tipo": "linha",
+   "fonte": "ONS",
+   "ref": "2026-11-01",
+   "valor": {
+    "pt": "88,7%",
+    "en": "88.7%",
+    "es": "88,7%"
+   },
+   "rotulo": {
+    "pt": "Renováveis na geração do SIN",
+    "en": "Renewables in SIN generation",
+    "es": "Renovables en la generación del SIN"
+   },
+   "delta": {
+    "pt": "eólica e solar: 30,0%; +0,5 p.p. sobre os 12 meses anteriores",
+    "en": "wind and solar: 30.0%; +0.5 pp vs. prior 12 months",
+    "es": "eólica y solar: 30,0%; +0,5 p.p. sobre los 12 meses anteriores"
+   },
+   "leitura": {
+    "pt": "Quase toda a eletricidade do país já vem de fonte limpa. Em ano de pouca chuva as térmicas entram e a conta sobe com a bandeira tarifária.",
+    "en": "Almost all of Brazil's electricity already comes from clean sources. In dry years thermal plants step in and bills rise with the tariff flag.",
+    "es": "Casi toda la electricidad del país ya viene de fuente limpia. En año de poca lluvia entran las térmicas y la cuenta sube con la bandera tarifaria."
+   },
+   "periodo": {
+    "pt": "12 meses até nov. 2026",
+    "en": "12 months through Nov 2026",
+    "es": "12 meses hasta nov. 2026"
+   },
+   "origem": "auto",
+   "grupo": "descarb"
+  },
+  {
+   "id": "mmgd_ger",
+   "dir": 1,
+   "serie": [
+    [
+     "2025-12-01",
+     9.85
+    ],
+    [
+     "2026-01-01",
+     9.74
+    ],
+    [
+     "2026-02-01",
+     8.66
+    ],
+    [
+     "2026-03-01",
+     8.55
+    ],
+    [
+     "2026-04-01",
+     8.19
+    ],
+    [
+     "2026-05-01",
+     7.36
+    ],
+    [
+     "2026-06-01",
+     7.57
+    ],
+    [
+     "2026-07-01",
+     9.45
+    ],
+    [
+     "2026-08-01",
+     10.8
+    ],
+    [
+     "2026-09-01",
+     11.34
+    ],
+    [
+     "2026-10-01",
+     11.77
+    ],
+    [
+     "2026-11-01",
+     12.03
+    ]
+   ],
+   "un": "%",
+   "nd": 1,
+   "tipo": "barra",
+   "fonte": "ONS",
+   "ref": "2026-11-01",
+   "valor": {
+    "pt": "9,7%",
+    "en": "9.7%",
+    "es": "9,7%"
+   },
+   "rotulo": {
+    "pt": "Micro e minigeração na geração do SIN",
+    "en": "Distributed generation share of SIN output",
+    "es": "Micro y minigeneración en la generación del SIN"
+   },
+   "delta": {
+    "pt": "69,2 TWh em 12 meses; 12,0% em nov. 2026",
+    "en": "69.2 TWh in 12 months; 12.0% in Nov 2026",
+    "es": "69,2 TWh en 12 meses; 12,0% en nov. 2026"
+   },
+   "leitura": {
+    "pt": "Painéis solares em telhados, comércios e pequenas usinas: a parte da transição que o próprio consumidor faz, e que reduz a conta de quem instala.",
+    "en": "Solar panels on rooftops, shops and small plants: the part of the transition consumers build themselves, cutting the bill of whoever installs them.",
+    "es": "Paneles solares en techos, comercios y pequeñas plantas: la parte de la transición que hace el propio consumidor, y que reduce la cuenta de quien instala."
+   },
+   "periodo": {
+    "pt": "12 meses até nov. 2026",
+    "en": "12 months through Nov 2026",
+    "es": "12 meses hasta nov. 2026"
+   },
+   "origem": "auto",
+   "grupo": "descarb"
+  },
+  {
+   "origem": "base",
+   "conferido": "2026-12-17",
+   "id": "domicilios",
+   "fonte": "IBGE, PNAD Contínua",
+   "ref": "2025",
+   "un": "%",
+   "nd": 1,
+   "valor": {
+    "pt": "99,8%",
+    "en": "99.8%",
+    "es": "99,8%"
+   },
+   "rotulo": {
+    "pt": "Domicílios com energia elétrica",
+    "en": "Households with electricity",
+    "es": "Hogares con energía eléctrica"
+   },
+   "delta": {
+    "pt": "estável desde 2019; Norte rural com 84,9% pela rede",
+    "en": "stable since 2019; rural North at 84.9% on the grid",
+    "es": "estable desde 2019; Norte rural con 84,9% por la red"
+   },
+   "leitura": {
+    "pt": "Quase todo lar tem luz. Quem ainda não tem vive em áreas isoladas do Norte, onde levar a rede é mais caro e mais lento.",
+    "en": "Almost every home has power. Those still without it live in isolated areas of the North, where extending the grid costs more and takes longer.",
+    "es": "Casi todo hogar tiene luz. Quien aún no la tiene vive en zonas aisladas del Norte, donde llevar la red es más caro y más lento."
+   },
+   "periodo": {
+    "pt": "2025",
+    "en": "2025",
+    "es": "2025"
+   },
+   "atualizar": "Anual, em abril, quando o IBGE publica o módulo de domicílios da PNAD Contínua.",
+   "grupo": "acesso"
+  },
+  {
+   "origem": "base",
+   "conferido": "2026-12-17",
+   "id": "tarifa_social",
+   "fonte": "MME, a partir de dados da ANEEL",
+   "ref": "2026-04",
+   "un": "",
+   "nd": 1,
+   "valor": {
+    "pt": "16,6 milhões",
+    "en": "16.6 million",
+    "es": "16,6 millones"
+   },
+   "rotulo": {
+    "pt": "Unidades com tarifa social",
+    "en": "Homes with the social tariff",
+    "es": "Unidades con tarifa social"
+   },
+   "delta": {
+    "pt": "19,3% das residenciais; eram 17,1 milhões em abr. 2025",
+    "en": "19.3% of residential units; 17.1 million in Apr 2025",
+    "es": "19,3% de las residenciales; eran 17,1 millones en abr. 2025"
+   },
+   "leitura": {
+    "pt": "Famílias de baixa renda inscritas no CadÚnico pagam a conta de luz com desconto. Quem tem direito e não recebe pode procurar a distribuidora.",
+    "en": "Low-income families registered in CadÚnico pay a discounted power bill. Those entitled who do not get it can contact their utility.",
+    "es": "Las familias de bajos ingresos inscritas en el CadÚnico pagan la luz con descuento. Quien tiene derecho y no lo recibe puede acudir a la distribuidora."
+   },
+   "periodo": {
+    "pt": "abr. 2026",
+    "en": "Apr 2026",
+    "es": "abr. 2026"
+   },
+   "atualizar": "A confirmar: base aberta da ANEEL com o número de beneficiários. Hoje o número vem de divulgação do MME.",
+   "grupo": "acesso"
+  },
+  {
+   "origem": "base",
+   "conferido": "2026-12-17",
+   "id": "tarifa_ipca",
+   "fonte": "IBGE",
+   "ref": "2026-11-01",
+   "un": "p.p.",
+   "nd": 1,
+   "valor": {
+    "pt": "−2,4 p.p.",
+    "en": "−2.4 pp",
+    "es": "−2,4 p.p."
+   },
+   "rotulo": {
+    "pt": "Conta de luz das famílias contra a inflação",
+    "en": "Household power bill vs. inflation",
+    "es": "Cuenta de luz de las familias frente a la inflación"
+   },
+   "delta": {
+    "pt": "conta de luz +2,4%, IPCA +4,8%",
+    "en": "power bill +2.4%, IPCA +4.8%",
+    "es": "cuenta de luz +2,4%, IPCA +4,8%"
+   },
+   "leitura": {
+    "pt": "Negativo quer dizer que a conta de luz subiu menos que os outros preços do dia a dia.",
+    "en": "Negative means the power bill rose less than other everyday prices.",
+    "es": "Negativo quiere decir que la cuenta de luz subió menos que los demás precios del día a día."
+   },
+   "periodo": {
+    "pt": "12 meses até nov. 2026",
+    "en": "12 months through Nov 2026",
+    "es": "12 meses hasta nov. 2026"
+   },
+   "grupo": "tarifas"
+  },
+  {
+   "origem": "base",
+   "conferido": "2026-12-17",
+   "id": "sobrecusto",
+   "fonte": "IBGE e decreto do salário mínimo",
+   "ref": "2026-11-01",
+   "un": "p.p.",
+   "nd": 1,
+   "valor": {
+    "pt": "−4,4 p.p.",
+    "en": "−4.4 pp",
+    "es": "−4,4 p.p."
+   },
+   "rotulo": {
+    "pt": "Conta de luz contra o salário mínimo",
+    "en": "Power bill vs. minimum wage",
+    "es": "Cuenta de luz frente al salario mínimo"
+   },
+   "delta": {
+    "pt": "conta de luz +2,4%, salário mínimo +6,8% (R$ 1.621)",
+    "en": "power bill +2.4%, minimum wage +6.8% (R$ 1,621)",
+    "es": "cuenta de luz +2,4%, salario mínimo +6,8% (R$ 1.621)"
+   },
+   "leitura": {
+    "pt": "Negativo quer dizer que a conta de luz pesa menos no orçamento de quem ganha o salário mínimo.",
+    "en": "Negative means the power bill weighs less on the budget of minimum-wage earners.",
+    "es": "Negativo quiere decir que la cuenta de luz pesa menos en el presupuesto de quien gana el salario mínimo."
+   },
+   "periodo": {
+    "pt": "12 meses até nov. 2026",
+    "en": "12 months through Nov 2026",
+    "es": "12 meses hasta nov. 2026"
+   },
+   "grupo": "tarifas"
+  },
+  {
+   "origem": "base",
+   "conferido": "2026-12-17",
+   "id": "dec",
+   "fonte": "ANEEL",
+   "ref": "2025",
+   "valor": {
+    "pt": "9 h 18 min",
+    "en": "9 h 18 min",
+    "es": "9 h 18 min"
+   },
+   "rotulo": {
+    "pt": "Horas sem luz por consumidor no ano (DEC)",
+    "en": "Outage hours per customer (SAIDI)",
+    "es": "Horas sin luz por consumidor en el año (DEC)"
+   },
+   "delta": {
+    "pt": "−9,1% sobre 2024 (10 h 14 min)",
+    "en": "−9.1% vs. 2024 (10 h 14 min)",
+    "es": "−9,1% sobre 2024 (10 h 14 min)"
+   },
+   "leitura": {
+    "pt": "Cada hora a menos no escuro é menos comida perdida na geladeira e menos comércio parado.",
+    "en": "Every hour less in the dark means less food spoiled in the fridge and fewer businesses at a standstill.",
+    "es": "Cada hora menos a oscuras es menos comida perdida en la heladera y menos comercio parado."
+   },
+   "periodo": {
+    "pt": "2025",
+    "en": "2025",
+    "es": "2025"
+   },
+   "grupo": "integracao"
+  },
+  {
+   "origem": "base",
+   "conferido": "2026-12-17",
+   "id": "fec",
+   "fonte": "ANEEL",
+   "ref": "2025",
+   "valor": {
+    "pt": "4,66",
+    "en": "4.66",
+    "es": "4,66"
+   },
+   "rotulo": {
+    "pt": "Interrupções por consumidor no ano (FEC)",
+    "en": "Interruptions per customer (SAIFI)",
+    "es": "Interrupciones por consumidor en el año (FEC)"
+   },
+   "delta": {
+    "pt": "eram 4,89 em 2024",
+    "en": "4.89 in 2024",
+    "es": "eran 4,89 en 2024"
+   },
+   "leitura": {
+    "pt": "Quantas vezes por ano a luz cai, em média, em cada casa ou empresa. Para quem trabalha ligado na tomada, cada queda conta.",
+    "en": "How many times a year the power goes out, on average, at each home or business. For anyone who works plugged in, every outage counts.",
+    "es": "Cuántas veces al año se corta la luz, en promedio, en cada casa o empresa. Para quien trabaja enchufado, cada corte cuenta."
+   },
+   "periodo": {
+    "pt": "2025",
+    "en": "2025",
+    "es": "2025"
+   },
+   "grupo": "integracao"
+  },
+  {
+   "id": "corte",
+   "serie": [
+    [
+     "2025-12-01",
+     16.33
+    ],
+    [
+     "2026-01-01",
+     21.79
+    ],
+    [
+     "2026-02-01",
+     9.4
+    ],
+    [
+     "2026-03-01",
+     15.73
+    ],
+    [
+     "2026-04-01",
+     19.23
+    ],
+    [
+     "2026-05-01",
+     20.93
+    ],
+    [
+     "2026-06-01",
+     18.46
+    ],
+    [
+     "2026-07-01",
+     24.88
+    ],
+    [
+     "2026-08-01",
+     28.21
+    ],
+    [
+     "2026-09-01",
+     27.3
+    ],
+    [
+     "2026-10-01",
+     23.97
+    ],
+    [
+     "2026-11-01",
+     20.77
+    ]
+   ],
+   "un": "%",
+   "nd": 1,
+   "tipo": "barra",
+   "fonte": "ONS",
+   "ref": "2026-11-01",
+   "valor": {
+    "pt": "21,6%",
+    "en": "21.6%",
+    "es": "21,6%"
+   },
+   "rotulo": {
+    "pt": "Geração eólica e solar cortada pelo ONS",
+    "en": "Wind and solar output curtailed by ONS",
+    "es": "Generación eólica y solar recortada por el ONS"
+   },
+   "delta": {
+    "pt": "38,9 TWh em 12 meses",
+    "en": "38.9 TWh in 12 months",
+    "es": "38,9 TWh en 12 meses"
+   },
+   "leitura": {
+    "pt": "Vento e sol jogados fora porque a rede não deu conta de levar ou usar a energia. Mais corte deixa a próxima usina limpa mais cara de financiar.",
+    "en": "Wind and sun thrown away because the grid could not carry or use the power. More curtailment makes the next clean plant costlier to finance.",
+    "es": "Viento y sol desperdiciados porque la red no pudo llevar ni usar la energía. Más corte encarece financiar la próxima planta limpia."
+   },
+   "periodo": {
+    "pt": "até nov. 2026",
+    "en": "through Nov 2026",
+    "es": "hasta nov. 2026"
+   },
+   "grupo": "integracao",
+   "origem": "painel"
+  }
+ ],
+ "erros": [],
+ "mantidos": [
+  "domicilios",
+  "tarifa_social",
+  "tarifa_ipca",
+  "sobrecusto",
+  "dec",
+  "fec"
+ ],
+ "pendentes": [
+  "emissoes",
+  "intensidade",
+  "clima_frequencia",
+  "clima_duracao",
+  "iasc"
+ ]
+}
