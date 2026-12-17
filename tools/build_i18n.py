@@ -278,7 +278,7 @@ T = [
 ('Audiência pública da Comissão de Infraestrutura sobre o PL 576/2021 (eólicas offshore)','Public hearing of the Infrastructure Committee on Bill 576/2021 (offshore wind)','Audiencia pública de la Comisión de Infraestructura sobre el PL 576/2021 (eólica marina)'),
 ('O consumo de energia durante a pandemia','Electricity consumption during the pandemic','El consumo de energía durante la pandemia'),
 ('Revista FotoVolt','FotoVolt magazine','Revista FotoVolt'),
-('Coluna “Fios e Fatos”, como em “Entre engenharia e mercado: o novo risco do integrador”','“Fios e Fatos” column, e.g. “Between engineering and market: the integrator’s new risk”','Columna “Fios e Fatos”, como “Entre ingeniería y mercado: el nuevo riesgo del integrador”'),
+('Coluna “Fios e Fatos”, como em “Energia solar e distribuidoras: uma relação que precisa evoluir”','“Fios e Fatos” column, e.g. “Solar energy and distribution utilities: a relationship that needs to evolve”','Columna “Fios e Fatos”, como “Energía solar y distribuidoras: una relación que necesita evolucionar”'),
 ('Indicadores de Segurança do Mercado, enviados à ANEEL','Market Security Indicators, submitted to ANEEL','Indicadores de Seguridad del Mercado, enviados a ANEEL'),
 ('Tese de doutorado · UNIFEI','Doctoral thesis · UNIFEI','Tesis doctoral · UNIFEI'),
 ('Revista Eletroevolução','Eletroevolução journal','Revista Eletroevolução'),
