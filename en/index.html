@@ -408,7 +408,8 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <label>Timeline<select id="prazo" name="prazo"><option>This month</option><option>Within 3 months</option><option>More than 3 months</option><option>No set deadline</option></select></label>
   <label>Your email<input id="email" name="email" type="email" autocomplete="email" required></label>
   <label class="w">Data or documents you already have<textarea id="dados" name="dados" placeholder="E.g. feasibility study, contracts, ANEEL technical note"></textarea></label>
-  <button class="btn p" type="submit">Send from your email</button>
+  <input id="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px;width:1px;height:1px;opacity:0">
+  <button class="btn p" type="submit">Send message</button>
   <p id="ok" role="status"></p>
  </form>
 </div></section>
@@ -484,13 +485,25 @@ const y0=1995,W=2027-y0;
 const tl=[['Cepel','Applied R&D Project Manager',1995.92,2000.42],['Duke Energy','Regulatory Affairs Manager',2000.42,2009.67],['Diferencial Energia','Technical and Regulatory Director',2009.83,2013.67],['CCEE','Executive Manager, Market Monitoring, Penalties and Information',2014.83,2021.75,0,2013.67,'Previously Customer Service Manager (2013–2014)'],['ABSOLAR','Technical and Regulatory Director',2021.83,2025.17],['CIGRE-Brasil','Coordinator, Study Committee C5, markets and regulation',2022.58,2027,2],['ALMA Energia','Founder and Principal Consultant',2025.17,2027,1],['OEI · COP30','Energy Infrastructure Consultant',2025.58,2026.17]];
 $('tl').innerHTML=tl.map(t=>{const l=(t[2]-y0)/W*100,w=(t[3]-t[2])/W*100,a=Math.floor(t[2]),b=t[4]?'today':Math.floor(t[3]);const pre=t[5]?`<div class="bar pre" title="${t[6]}" style="left:${(t[5]-y0)/W*100}%;width:${(t[2]-t[5])/W*100}%"></div>`:'';const lk={'CIGRE-Brasil':'https://cigre.org.br/ce-c5-mercados-de-eletricidade-e-regulacao/'}[t[0]];return `<div class="row"><div class="n">${lk?`<a href="${lk}" target="_blank" rel="noopener">${t[0]} ↗</a>`:t[0]}<small>${t[1]} · ${a}–${b}</small>${t[6]?`<small class="pre">${t[6]}</small>`:''}</div><div class="trk">${pre}<div class="bar${t[4]===1?' now':''}" style="left:${l}%;width:${w}%">${w>14?a+'–'+b:''}</div>${w>14?'':`<span class="tlb" style="${l+w>70?`right:${100-l+1}%`:`left:${l+w+1}%`}">${a}–${b}</span>`}</div></div>`}).join('')+`<div class="axis"><span></span><div><span>1995</span><span>2005</span><span>2015</span><span>2026</span></div></div>`;
 
-$('f').addEventListener('submit',e=>{
+const t0=Date.now();
+$('f').addEventListener('submit',async e=>{
  e.preventDefault();
  const v=id=>$(id).value.trim();
  if(!v('nome')||!v('dec')||!v('email')||!$('email').checkValidity()){$('ok').textContent='Please fill in your name, email and the decision to be made.';return}
  const body=`Name: ${v('nome')}\nOrganization: ${v('org')}\nType: ${v('tipo')}\nEmail: ${v('email')}\nTimeline: ${v('prazo')}\n\nDecision to be made:\n${v('dec')}\n\nData available:\n${v('dados')}`;
- location.href='mailto:contato@almaenergia.com.br?subject='+encodeURIComponent('Website contact: '+(v('org')||v('nome')))+'&body='+encodeURIComponent(body);
- $('ok').textContent='We opened your email program with the message ready. If it does not open, write to contato@almaenergia.com.br.';
+ const okmsg='Message sent. Thank you! We will reply to the email address you provided.';
+ if($('hp').value||Date.now()-t0<3000){$('f').reset();$('ok').textContent=okmsg;return}
+ const btn=$('f').querySelector('button');btn.disabled=true;$('ok').textContent='Sending...';
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/contato@almaenergia.com.br',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Novo contato pelo site: '+(v('org')||v('nome')),_template:'box',_captcha:'false',nome:v('nome'),email:v('email'),organizacao:v('org'),tipo:v('tipo'),prazo:v('prazo'),decisao:v('dec'),dados:v('dados'),pagina:location.pathname})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);
+  $('f').reset();$('ok').textContent=okmsg;
+ }catch(err){
+  const mail='mailto:contato@almaenergia.com.br?subject='+encodeURIComponent('Website contact: '+(v('org')||v('nome')))+'&body='+encodeURIComponent(body);
+  $('ok').innerHTML='We could not send it right now. <a href="'+mail+'">Send it from your email</a> or write to contato@almaenergia.com.br.';
+ }
+ btn.disabled=false;
 });
 }
 </script>
