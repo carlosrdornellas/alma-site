@@ -92,7 +92,6 @@ def secao(d, lang):
             f' <p class="lead">{x["lead"]}</p>\n'
             f' <div class="evs">{"".join(card(v, lang) for v in evs)}</div>\n'
             f' <p class="nota">{x["ali"]}</p>\n'
-            f' <div class="cta"><p>{x["cta"]}</p><a class="btn p" href="{BOOK}" target="_blank" rel="noopener">{x["ctab"]}</a></div>\n'
             f' <p class="conf">{x["conf"]} {conf}.</p>\n'
             f'</div>{JS}</section>')
 

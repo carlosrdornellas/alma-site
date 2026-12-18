@@ -27,8 +27,7 @@ def lang_div(cur, prefix):
         out.append(f'<a href="{href}" hreflang="{hl}" lang="{hl}"{cur_attr}>{code}</a>')
     return '<span class="lang" aria-label="Idioma / Language / Idioma">' + ''.join(out) + '</span>'
 s = re.sub(r'<span class="lang".*?</span>', '', s)
-s = s.replace('<a class="btn p" href="#contato">Fale com a ALMA</a></nav>',
-              lang_div('PT', '') + '<a class="btn p" href="#contato">Fale com a ALMA</a></nav>', 1)
+s = s.replace('</nav>', lang_div('PT', '') + '</nav>', 1)
 s = s.replace('href="/" hreflang="pt-BR" lang', 'href="./" hreflang="pt-BR" lang').replace('href="/en/" hreflang="en" lang','href="en/" hreflang="en" lang').replace('href="/es/" hreflang="es" lang','href="es/" hreflang="es" lang')
 open(SRC, 'w', encoding='utf-8').write(s)
 PT = s
@@ -59,7 +58,6 @@ T = [
 ('<a href="#atuacao">Atuação</a><a href="#para-quem">Para quem</a><a href="#contratar">Como contratar</a><a href="#casos">Casos</a><a href="#parcerias">Parcerias</a><a href="#carlos">Quem lidera</a>',
  '<a href="#atuacao">Expertise</a><a href="#para-quem">Clients</a><a href="#contratar">How to engage</a><a href="#casos">Cases</a><a href="#parcerias">Partners</a><a href="#carlos">Leadership</a>',
  '<a href="#atuacao">Áreas</a><a href="#para-quem">Clientes</a><a href="#contratar">Cómo contratar</a><a href="#casos">Casos</a><a href="#parcerias">Alianzas</a><a href="#carlos">Liderazgo</a>'),
-('href="#contato">Fale com a ALMA</a></nav>', 'href="#contato">Talk to ALMA</a></nav>', 'href="#contato">Hable con ALMA</a></nav>'),
 ('aria-current="page">PT</a>', '>PT</a>', '>PT</a>'),
 ('lang="en">EN</a>', 'lang="en" aria-current="page">EN</a>', 'lang="en">EN</a>'),
 ('lang="es">ES</a>', 'lang="es">ES</a>', 'lang="es" aria-current="page">ES</a>'),
@@ -68,9 +66,12 @@ T = [
 ('<p class="lead">Consultoria boutique em regulação, mercados e estratégia no setor elétrico. Estudos, pareceres, modelagem e contribuições regulatórias para quem precisa decidir com segurança, com atenção sênior do início ao fim.</p>',
  '<p class="lead">Independent boutique consultancy in regulation, markets and strategy for the Brazilian power sector. Studies, expert opinions, modeling and regulatory submissions for those who need to decide with confidence, with senior attention from start to finish.</p>',
  '<p class="lead">Consultoría boutique independiente en regulación, mercados y estrategia para el sector eléctrico de Brasil. Estudios, dictámenes, modelación y contribuciones regulatorias para quien necesita decidir con seguridad, con atención senior de principio a fin.</p>'),
-('href="#contato">Conte sua decisão</a><a class="btn s" href="#contratar">Como contratar</a>',
- 'href="#contato">Tell us about your decision</a><a class="btn s" href="#contratar">How to engage</a>',
- 'href="#contato">Cuéntenos su decisión</a><a class="btn s" href="#contratar">Cómo contratar</a>'),
+('<div class="btns"><a class="btn s" href="#contratar">Como contratar</a></div>',
+ '<div class="btns"><a class="btn s" href="#contratar">How to engage</a></div>',
+ '<div class="btns"><a class="btn s" href="#contratar">Cómo contratar</a></div>'),
+('<p class="agenda"><a class="btn p" href="#contato">Fale com a ALMA</a><span>Tem um desafio parecido? Conte o seu caso.</span></p>',
+ '<p class="agenda"><a class="btn p" href="#contato">Talk to ALMA</a><span>Facing a similar challenge? Tell us about your case.</span></p>',
+ '<p class="agenda"><a class="btn p" href="#contato">Hable con ALMA</a><span>¿Tiene un desafío parecido? Cuéntenos su caso.</span></p>'),
 ('<li>Coordenação do CIGRE-Brasil C5, Mercados e Regulação</li>', '<li>Coordinator of CIGRE-Brasil Study Committee C5, Markets and Regulation</li>', '<li>Coordinación del Comité C5 de CIGRE-Brasil, Mercados y Regulación</li>'),
 ('<li>Perito judicial no TJSP e no TJRJ</li>', '<li>Court-appointed expert in the São Paulo and Rio de Janeiro courts</li>', '<li>Perito judicial en los tribunales de São Paulo y Río de Janeiro</li>'),
 ('<li>Infraestrutura energética da COP30</li>', '<li>COP30 energy infrastructure</li>', '<li>Infraestructura energética de la COP30</li>'),
@@ -305,7 +306,6 @@ T = [
 ('<p>Carlos Dornellas assina a coluna Fios &amp; Fatos na FotoVolt, revista da Aranda Editora dedicada à energia solar fotovoltaica. A coluna traduz regulação e mercado em decisões para quem investe, integra e opera.</p>','<p>Carlos Dornellas writes the column Fios &amp; Fatos (Wires &amp; Facts) in FotoVolt, Aranda Editora’s magazine on solar photovoltaics. The column turns regulation and markets into decisions for those who invest, integrate and operate.</p>','<p>Carlos Dornellas firma la columna Fios &amp; Fatos (Cables y Hechos) en FotoVolt, revista de Aranda Editora dedicada a la energía solar fotovoltaica. La columna traduce regulación y mercado en decisiones para quien invierte, integra y opera.</p>'),
 ('>Ler a coluna da edição mais recente (nov./dez. 2026, p. 39)</a>','>Read the column in the latest issue (Nov/Dec 2026, p. 39, in Portuguese)</a>','>Leer la columna de la edición más reciente (nov./dic. 2026, p. 39, en portugués)</a>'),
 ('<p class="sub"><b>IllumiNexo</b>, a solução da Illuminatio para geração distribuída, que conecta quem gera energia a quem consome:</p>','<p class="sub"><b>IllumiNexo</b>, Illuminatio\'s distributed generation solution, connecting those who generate energy with those who consume it:</p>','<p class="sub"><b>IllumiNexo</b>, la solución de Illuminatio para generación distribuida, que conecta a quien genera energía con quien la consume:</p>'),
-('>Agende 30 min por vídeo</a>','>Book a 30-min video call</a>','>Agende 30 min por video</a>'),
 ('>Agende 30 min com a ALMA</a>','>Book 30 min with ALMA</a>','>Agende 30 min con ALMA</a>'),
 ('<span>Prefere conversar por vídeo? Escolha um horário de 30 minutos com Carlos Dornellas, de terça a quinta. São poucos horários por semana.</span>','<span>Prefer a video call? Pick a 30-minute slot with Carlos Dornellas, Tuesday to Thursday. Only a few slots each week.</span>','<span>¿Prefiere hablar por video? Elija un horario de 30 minutos con Carlos Dornellas, de martes a jueves. Hay pocos horarios por semana.</span>'),
 ]

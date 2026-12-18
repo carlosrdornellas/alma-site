@@ -37,7 +37,7 @@ const grp=(g,ids)=>{ids=has(ids);return ids.length?`<div class="grp"><h4>${X['g_
 $('dash-rd').innerHTML=kg(has(LAY.rede));
 $('dash-mk').innerHTML=LAY.mercado.map(([g,ids])=>grp(g,ids)).join('');
 const tr=LAY.transicao;
-$('dash-tr').innerHTML=`<div class="duo">${grp('descarb',tr.descarb)}${grp('acesso',tr.acesso)}</div>${grp('tarifas',tr.tarifas)}<div class="duo">${grp('integracao',tr.integracao)}<div class="ctab"><h4>${X.tr_cta_h}</h4><p>${X.tr_cta}</p><a class="btn s" href="${HOME}#contato">${X.fale} →</a></div></div>`;
+$('dash-tr').innerHTML=`<div class="duo">${grp('descarb',tr.descarb)}${grp('acesso',tr.acesso)}</div>${grp('tarifas',tr.tarifas)}${grp('integracao',tr.integracao)}`;
 document.querySelectorAll('#conteudo .sp').forEach(el=>wire(el,K[el.dataset.k]));
 if(I&&I.cartoes&&I.cartoes[L]){$('ixc').innerHTML=I.cartoes[L].map(c=>{const mx=Math.max(...c.bars.map(b=>b[1])),last=c.fmt==='mi'?c.bars.length-1:0,fv=b=>c.fmt==='%'?nf(b,1)+'%':nf(b,0);
 return `<article class="ic"><h3>${c.h}</h3><span class="q">${c.q}</span><div class="big"><span class="v">${c.v}</span><span class="vs">${c.vs}</span></div>

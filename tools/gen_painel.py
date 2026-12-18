@@ -64,7 +64,7 @@ for lang, src, out, up in (('pt', 'index.html', 'painel/index.html', '../'), ('e
 <style>.pbar{{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}}.pbar .r{{display:flex;align-items:center;gap:14px;flex-wrap:wrap}}.pbar .back{{color:var(--soft);text-decoration:none;font-size:15px}}.pbar .back:hover{{color:var(--orange)}}.pbar .logo img{{height:44px;width:auto}}.painel{{padding-top:30px}}.pbar{{padding-inline:max(5vw,16px);max-width:none}}.pbar .lang{{display:inline-flex;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px}}.pbar .lang a{{padding:7px 10px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:999px}}.pbar .lang a[aria-current]{{background:rgba(255,255,255,.14)}}@media(max-width:560px){{.pbar{{flex-direction:column;align-items:flex-start}}.pbar .btn{{display:none}}}}</style>
 </head>
 <body>
-<div class="in pbar"><a class="logo" href="{home}" aria-label="ALMA Energia"><img src="{up}logo.png" alt="ALMA Energia" width="560" height="209"></a><div class="r"><a class="back" href="{home}">← {t["back"]}</a><span class="lang">{langs}</span><a class="btn p" href="{home}#contato">{t["fale"]}</a></div></div>
+<div class="in pbar"><a class="logo" href="{home}" aria-label="ALMA Energia"><img src="{up}logo.png" alt="ALMA Energia" width="560" height="209"></a><div class="r"><a class="back" href="{home}">← {t["back"]}</a><span class="lang">{langs}</span></div></div>
 <main id="conteudo">
 {sec}
 </main>
