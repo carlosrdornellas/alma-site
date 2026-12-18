@@ -17,19 +17,19 @@ MES = {"pt": "janeiro fevereiro março abril maio junho julho agosto setembro ou
        "es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()}
 TXT = {
     "pt": dict(h="Agenda do setor", kick="Próximos eventos",
-               lead="Os encontros que vão pautar o setor elétrico em 2027. Onde a ALMA estiver, dá para marcar uma conversa no próprio evento.",
+               lead="Os encontros que vão pautar o setor elétrico em 2027.",
                ali="* Carlos Dornellas pode estar neste evento.", pauta="Boa conversa para levar:", site="Site oficial",
                bt="Vamos conversar no evento?",
                cta="Vai a algum destes eventos? Chegue com a pauta pronta: em 30 minutos a ALMA ajuda a definir o que perguntar e o que levar.",
                ctab="Agende 30 min com a ALMA", conf="Datas conferidas nos sites oficiais em"),
     "en": dict(h="Sector agenda", kick="Upcoming events",
-               lead="The meetings that will shape Brazil's power sector in 2027. Where ALMA is attending, you can book a conversation at the event itself.",
+               lead="The meetings that will shape Brazil's power sector in 2027.",
                ali="* Carlos Dornellas may attend this event.", pauta="A good topic to bring:", site="Official site",
                bt="Let's meet at the event?",
                cta="Going to one of these events? Arrive with your agenda ready: in 30 minutes ALMA helps you decide what to ask and what to bring.",
                ctab="Book 30 min with ALMA", conf="Dates checked on the official sites on"),
     "es": dict(h="Agenda del sector", kick="Próximos eventos",
-               lead="Los encuentros que marcarán el sector eléctrico brasileño en 2027. Donde ALMA esté, se puede agendar una conversación en el propio evento.",
+               lead="Los encuentros que marcarán el sector eléctrico brasileño en 2027.",
                ali="* Carlos Dornellas puede estar en este evento.", pauta="Buen tema para llevar:", site="Sitio oficial",
                bt="¿Conversamos en el evento?",
                cta="¿Va a alguno de estos eventos? Llegue con la pauta lista: en 30 minutos ALMA le ayuda a definir qué preguntar y qué llevar.",
@@ -79,8 +79,6 @@ def card(ev, lang):
            f'<h3>{e(ev["nome"])}{'<span class="ast" aria-hidden="true">*</span>' if ev.get("carlos") is True else ""}</h3><p class="sub">{e(ev["sub"][lang])}</p>',
            f'<p class="lc">{e(ev["cidade"][lang])}</p>']
     out.append(f'<p class="pt"><b>{x["pauta"]}</b> {e(ev["tema"][lang])}.</p><div class="ac">')
-    if eu:
-        out.append(f'<a class="btn p" href="{BOOK}" target="_blank" rel="noopener">{x["bt"]}</a>')
     out.append(f'<a class="of" href="{e(ev["url"])}" target="_blank" rel="noopener">{x["site"]} ↗</a></div></article>')
     return "".join(out)
 
