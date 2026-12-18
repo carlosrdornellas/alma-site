@@ -18,19 +18,19 @@ MES = {"pt": "janeiro fevereiro março abril maio junho julho agosto setembro ou
 TXT = {
     "pt": dict(h="Agenda do setor", kick="Próximos eventos",
                lead="Os encontros que vão pautar o setor elétrico em 2027. Onde a ALMA estiver, dá para marcar uma conversa no próprio evento.",
-               ali="Dornellas deve estar lá", pauta="Boa conversa para levar:", site="Site oficial",
+               ali="* Carlos Dornellas pode estar neste evento.", pauta="Boa conversa para levar:", site="Site oficial",
                bt="Vamos conversar no evento?",
                cta="Vai a algum destes eventos? Chegue com a pauta pronta: em 30 minutos a ALMA ajuda a definir o que perguntar e o que levar.",
                ctab="Agende 30 min com a ALMA", conf="Datas conferidas nos sites oficiais em"),
     "en": dict(h="Sector agenda", kick="Upcoming events",
                lead="The meetings that will shape Brazil's power sector in 2027. Where ALMA is attending, you can book a conversation at the event itself.",
-               ali="Dornellas expects to be there", pauta="A good topic to bring:", site="Official site",
+               ali="* Carlos Dornellas may attend this event.", pauta="A good topic to bring:", site="Official site",
                bt="Let's meet at the event?",
                cta="Going to one of these events? Arrive with your agenda ready: in 30 minutes ALMA helps you decide what to ask and what to bring.",
                ctab="Book 30 min with ALMA", conf="Dates checked on the official sites on"),
     "es": dict(h="Agenda del sector", kick="Próximos eventos",
                lead="Los encuentros que marcarán el sector eléctrico brasileño en 2027. Donde ALMA esté, se puede agendar una conversación en el propio evento.",
-               ali="Dornellas debe estar allí", pauta="Buen tema para llevar:", site="Sitio oficial",
+               ali="* Carlos Dornellas puede estar en este evento.", pauta="Buen tema para llevar:", site="Sitio oficial",
                bt="¿Conversamos en el evento?",
                cta="¿Va a alguno de estos eventos? Llegue con la pauta lista: en 30 minutos ALMA le ayuda a definir qué preguntar y qué llevar.",
                ctab="Agende 30 min con ALMA", conf="Fechas verificadas en los sitios oficiales el"),
@@ -41,14 +41,14 @@ CSS = (".agenda .evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(
        ".ev .dt{font-family:Unbounded,sans-serif;font-size:15px;color:var(--orange);letter-spacing:.02em}"
        ".ev h3{font-size:17px;margin:0;line-height:1.3}.ev .sub{color:var(--soft);font-size:14px;margin:0}"
        ".ev .lc{font-size:14px;margin:0}.ev .lc::before{content:'\\1F4CD  '}"
-       ".ev .tag{align-self:flex-start;background:var(--olive);color:var(--ink);font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}"
+       ".ev h3 .ast{color:var(--green);margin-left:3px}.agenda .nota{color:var(--soft);font-size:13px;margin:16px 0 0}"
        ".ev .pp{font-size:14px;margin:0}.ev .pp strong{color:var(--green);font-weight:600}.ev .pt{font-size:14px;margin:4px 0 0;color:var(--soft)}.ev .pt b{color:var(--ink);font-weight:600}"
        ".ev .ac{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}"
        ".ev .ac .btn{font-size:14px;padding:9px 14px}.ev a.of{color:var(--soft);font-size:14px}"
        ".agenda .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}"
        ".agenda .cta p{margin:0;max-width:720px}.agenda .conf{color:var(--soft);font-size:12px;margin-top:14px}")
-CSS_MARK = "/*agenda-v2*/"
-OLD_CSS = re.compile(r"/\*agenda-v1\*/.*?(?=</style>)", re.S)
+CSS_MARK = "/*agenda-v3*/"
+OLD_CSS = re.compile(r"/\*agenda-v[12]\*/.*?(?=</style>)", re.S)
 JS = ("<script>(function(){var h=new Date().toISOString().slice(0,10),s=document.getElementById('agenda');"
       "if(!s)return;var v=0;s.querySelectorAll('.ev').forEach(function(c){if(c.dataset.fim<h)c.remove();"
       "else if(++v>12)c.remove();});if(!v)s.remove();})();</script>")
@@ -76,12 +76,12 @@ def card(ev, lang):
     eu = ev.get("carlos") is True
     out = [f'<article class="ev{" eu" if eu else ""}" data-fim="{e(ev["fim"])}">',
            f'<span class="dt">{e(quando(ev["inicio"], ev["fim"], lang))}</span>',
-           f'<h3>{e(ev["nome"])}</h3><p class="sub">{e(ev["sub"][lang])}</p>',
+           f'<h3>{e(ev["nome"])}{'<span class="ast" aria-hidden="true">*</span>' if ev.get("carlos") is True else ""}</h3><p class="sub">{e(ev["sub"][lang])}</p>',
            f'<p class="lc">{e(ev["cidade"][lang])}</p>']
     if eu:
         cargo = f'<strong>{e(ev["cargo"][lang])}</strong> ' if ev.get("cargo") else ""
         pp = f'<p class="pp">{cargo}{e(ev["papel"][lang])}.</p>' if ev.get("papel") else ""
-        out.append(f'<span class="tag">{x["ali"]}</span>{pp}')
+        out.append(pp)
     out.append(f'<p class="pt"><b>{x["pauta"]}</b> {e(ev["tema"][lang])}.</p><div class="ac">')
     if eu:
         out.append(f'<a class="btn p" href="{BOOK}" target="_blank" rel="noopener">{x["bt"]}</a>')
@@ -97,6 +97,7 @@ def secao(d, lang):
             f' <p class="kick">{x["kick"]}</p>\n <h2>{x["h"]}</h2>\n'
             f' <p class="lead">{x["lead"]}</p>\n'
             f' <div class="evs">{"".join(card(v, lang) for v in evs)}</div>\n'
+            f' <p class="nota">{x["ali"]}</p>\n'
             f' <div class="cta"><p>{x["cta"]}</p><a class="btn p" href="{BOOK}" target="_blank" rel="noopener">{x["ctab"]}</a></div>\n'
             f' <p class="conf">{x["conf"]} {conf}.</p>\n'
             f'</div>{JS}</section>')
