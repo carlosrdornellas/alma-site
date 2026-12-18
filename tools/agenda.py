@@ -80,7 +80,8 @@ def card(ev, lang):
            f'<p class="lc">{e(ev["cidade"][lang])}</p>']
     if eu:
         cargo = f'<strong>{e(ev["cargo"][lang])}</strong> ' if ev.get("cargo") else ""
-        out.append(f'<span class="tag">{x["ali"]}</span><p class="pp">{cargo}{e(ev["papel"][lang])}.</p>')
+        pp = f'<p class="pp">{cargo}{e(ev["papel"][lang])}.</p>' if ev.get("papel") else ""
+        out.append(f'<span class="tag">{x["ali"]}</span>{pp}')
     out.append(f'<p class="pt"><b>{x["pauta"]}</b> {e(ev["tema"][lang])}.</p><div class="ac">')
     if eu:
         out.append(f'<a class="btn p" href="{BOOK}" target="_blank" rel="noopener">{x["bt"]}</a>')

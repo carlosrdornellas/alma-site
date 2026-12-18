@@ -63,9 +63,9 @@
    "url": "https://www.cigre.org/article/GB/events/cigre-symposia/cigre-symposium-2027-in-heidelberg-germany-april-27-30-2027",
    "carlos": true,
    "papel": {
-    "pt": "revisor do simpósio no C5 e coautor de trabalhos brasileiros selecionados, deve estar lá com a delegação brasileira",
-    "en": "reviewer for the symposium in Study Committee C5 and co-author of selected Brazilian papers, expects to be there with the Brazilian delegation",
-    "es": "revisor del simposio en el C5 y coautor de trabajos brasileños seleccionados, debe estar allí con la delegación brasileña"
+    "pt": "é revisor do simpósio no C5 e coautor de trabalhos brasileiros selecionados",
+    "en": "is a reviewer for the symposium in Study Committee C5 and co-author of selected Brazilian papers",
+    "es": "es revisor del simposio en el C5 y coautor de trabajos brasileños seleccionados"
    },
    "tema": {
     "pt": "Lições internacionais de mercados e regulação aplicadas ao Brasil",
@@ -218,11 +218,6 @@
     "pt": "Solar com baterias: quando o projeto fecha a conta e como contratar",
     "en": "Solar plus batteries: when the project pays off and how to contract it",
     "es": "Solar con baterías: cuándo el proyecto cierra la cuenta y cómo contratarlo"
-   },
-   "papel": {
-    "pt": "Carlos Dornellas deve estar lá",
-    "en": "Carlos Dornellas expects to be there",
-    "es": "Carlos Dornellas debe estar allí"
    }
   },
   {
@@ -269,9 +264,9 @@
     "es": "Transmisión, almacenamiento y el costo de integrar las renovables"
    },
    "papel": {
-    "pt": "é relator do seminário e deve estar lá nas sessões de mercados e regulação",
-    "en": "is a rapporteur at the seminar and expects to attend the markets and regulation sessions",
-    "es": "es relator del seminario y debe estar allí en las sesiones de mercados y regulación"
+    "pt": "é relator do seminário, com foco em mercados e regulação",
+    "en": "is a rapporteur at the seminar, focused on markets and regulation",
+    "es": "es relator del seminario, con foco en mercados y regulación"
    },
    "cargo": {
     "pt": "Carlos Dornellas, coordenador do Comitê de Estudo C5 – Mercados de Eletricidade e Regulação do CIGRE-Brasil,",
@@ -296,9 +291,9 @@
    "url": "https://www.cigre.org/article/GB/events/cigre-symposia/cigre-2027-international-symposium-in-bangkok-thailand-8-12-november-2027",
    "carlos": true,
    "papel": {
-    "pt": "deve estar lá representando o comitê brasileiro",
-    "en": "expects to be there representing the Brazilian committee",
-    "es": "debe estar allí representando al comité brasileño"
+    "pt": "representa o comitê brasileiro no simpósio",
+    "en": "represents the Brazilian committee at the symposium",
+    "es": "representa al comité brasileño en el simposio"
    },
    "tema": {
     "pt": "Redes resilientes e o que elas exigem de planejamento e regulação no Brasil",
