@@ -1,0 +1,295 @@
+{
+ "_leia": "Fonte da seção 'Agenda do setor' (PT/EN/ES). Só eventos com data, cidade e link conferidos no site oficial do organizador. 'carlos': true só quando a agenda ou o e-mail do Carlos mostram que ele vai. Atualize 'conferido' a cada conferência e rode: python3 tools/agenda.py",
+ "conferido": "2026-12-18",
+ "eventos": [
+  {
+   "inicio": "2027-03-03",
+   "fim": "2027-03-03",
+   "nome": "Agenda Setorial de Energia",
+   "sub": {
+    "pt": "Encontro de um dia sobre o ano do setor",
+    "en": "A one-day meeting on the year ahead for the sector",
+    "es": "Encuentro de un día sobre el año del sector"
+   },
+   "cidade": {
+    "pt": "Rio de Janeiro",
+    "en": "Rio de Janeiro",
+    "es": "Río de Janeiro"
+   },
+   "url": "https://www.agendasetorial.com.br/",
+   "carlos": false,
+   "tema": {
+    "pt": "A agenda regulatória de 2027 e o que ela muda no seu negócio",
+    "en": "The 2027 regulatory agenda and what it changes for your business",
+    "es": "La agenda regulatoria de 2027 y qué cambia en su negocio"
+   }
+  },
+  {
+   "inicio": "2027-03-04",
+   "fim": "2027-03-04",
+   "nome": "Workshop PSR/CanalEnergia",
+   "sub": {
+    "pt": "Análises de mercado e planejamento, 17ª edição",
+    "en": "Market and planning analysis, 17th edition",
+    "es": "Análisis de mercado y planificación, 17.ª edición"
+   },
+   "cidade": {
+    "pt": "Rio de Janeiro",
+    "en": "Rio de Janeiro",
+    "es": "Río de Janeiro"
+   },
+   "url": "https://workshoppsr.ctee.com.br/",
+   "carlos": false,
+   "tema": {
+    "pt": "Cenários de preço e expansão para decidir contratos e investimentos",
+    "en": "Price and expansion scenarios to decide contracts and investments",
+    "es": "Escenarios de precio y expansión para decidir contratos e inversiones"
+   }
+  },
+  {
+   "inicio": "2027-04-27",
+   "fim": "2027-04-30",
+   "nome": "CIGRE Symposium 2027",
+   "sub": {
+    "pt": "One Grid: inovação para sistemas elétricos integrados",
+    "en": "One Grid: technological innovations for integrated power systems",
+    "es": "One Grid: innovación para sistemas eléctricos integrados"
+   },
+   "cidade": {
+    "pt": "Heidelberg (Alemanha)",
+    "en": "Heidelberg (Germany)",
+    "es": "Heidelberg (Alemania)"
+   },
+   "url": "https://www.cigre.org/article/GB/events/cigre-symposia/cigre-symposium-2027-in-heidelberg-germany-april-27-30-2027",
+   "carlos": true,
+   "papel": {
+    "pt": "Carlos Dornellas deve estar lá com a delegação brasileira de Mercados e Regulação do CIGRE",
+    "en": "Carlos Dornellas expects to be there with CIGRE Brazil's Markets and Regulation delegation",
+    "es": "Carlos Dornellas debe estar allí con la delegación brasileña de Mercados y Regulación del CIGRE"
+   },
+   "tema": {
+    "pt": "Lições internacionais de mercados e regulação aplicadas ao Brasil",
+    "en": "International lessons on markets and regulation, applied to Brazil",
+    "es": "Lecciones internacionales de mercados y regulación aplicadas a Brasil"
+   }
+  },
+  {
+   "inicio": "2027-06-09",
+   "fim": "2027-06-11",
+   "nome": "CITEENEL 2027",
+   "sub": {
+    "pt": "Congresso de Inovação Tecnológica e Eficiência Energética do Setor Elétrico",
+    "en": "Power Sector Technological Innovation and Energy Efficiency Congress",
+    "es": "Congreso de Innovación Tecnológica y Eficiencia Energética del Sector Eléctrico"
+   },
+   "cidade": {
+    "pt": "Florianópolis",
+    "en": "Florianópolis",
+    "es": "Florianópolis"
+   },
+   "url": "https://citeenel.com.br/",
+   "carlos": false,
+   "tema": {
+    "pt": "PD&I com escopo, parceiro e prazo, do edital ao resultado",
+    "en": "R&D with scope, partner and timeline, from the call to the result",
+    "es": "I+D+i con alcance, socio y plazo, de la convocatoria al resultado"
+   }
+  },
+  {
+   "inicio": "2027-06-14",
+   "fim": "2027-06-18",
+   "nome": "SENDI 2027",
+   "sub": {
+    "pt": "Seminário Nacional de Distribuição e Inovação de Energia Elétrica",
+    "en": "National Seminar on Electricity Distribution and Innovation",
+    "es": "Seminario Nacional de Distribución e Innovación de Energía Eléctrica"
+   },
+   "cidade": {
+    "pt": "São Paulo",
+    "en": "São Paulo",
+    "es": "São Paulo"
+   },
+   "url": "https://sendi.org.br/",
+   "carlos": false,
+   "tema": {
+    "pt": "Flexibilidade, recursos distribuídos e o novo papel da distribuidora",
+    "en": "Flexibility, distributed resources and the new role of distribution utilities",
+    "es": "Flexibilidad, recursos distribuidos y el nuevo papel de la distribuidora"
+   }
+  },
+  {
+   "inicio": "2027-06-16",
+   "fim": "2027-06-17",
+   "nome": "ENASE 2027",
+   "sub": {
+    "pt": "Encontro Nacional de Agentes do Setor Elétrico, 24ª edição",
+    "en": "National Meeting of Power Sector Agents, 24th edition",
+    "es": "Encuentro Nacional de Agentes del Sector Eléctrico, 24.ª edición"
+   },
+   "cidade": {
+    "pt": "Rio de Janeiro",
+    "en": "Rio de Janeiro",
+    "es": "Río de Janeiro"
+   },
+   "url": "https://www.enase.com.br/",
+   "carlos": false,
+   "tema": {
+    "pt": "Abertura do mercado e risco regulatório para quem vai investir",
+    "en": "Market opening and regulatory risk for investors",
+    "es": "Apertura del mercado y riesgo regulatorio para quien va a invertir"
+   }
+  },
+  {
+   "inicio": "2027-07-01",
+   "fim": "2027-07-01",
+   "nome": "SINREM 2027",
+   "sub": {
+    "pt": "Seminário de Inovação em Regulação e Mercados de Energia, do CIGRE-Brasil",
+    "en": "CIGRE Brazil's Seminar on Innovation in Energy Regulation and Markets",
+    "es": "Seminario de Innovación en Regulación y Mercados de Energía del CIGRE-Brasil"
+   },
+   "cidade": {
+    "pt": "São Paulo",
+    "en": "São Paulo",
+    "es": "São Paulo"
+   },
+   "url": "https://www.sinrem.com.br/",
+   "carlos": true,
+   "papel": {
+    "pt": "Carlos Dornellas coordena o comitê de Mercados e Regulação que organiza o seminário",
+    "en": "Carlos Dornellas coordinates the Markets and Regulation committee that runs the seminar",
+    "es": "Carlos Dornellas coordina el comité de Mercados y Regulación que organiza el seminario"
+   },
+   "tema": {
+    "pt": "O que a regulação de 2027 pede de quem gera, distribui e compra energia",
+    "en": "What 2027 regulation asks of generators, distributors and buyers",
+    "es": "Qué pide la regulación de 2027 a quien genera, distribuye y compra energía"
+   }
+  },
+  {
+   "inicio": "2027-08-09",
+   "fim": "2027-08-13",
+   "nome": "CIGRE SC A1 International Colloquium 2027",
+   "sub": {
+    "pt": "Geração e conversão eletromecânica de energia",
+    "en": "Power generation and electromechanical energy conversion",
+    "es": "Generación y conversión electromecánica de energía"
+   },
+   "cidade": {
+    "pt": "Rio de Janeiro",
+    "en": "Rio de Janeiro",
+    "es": "Río de Janeiro"
+   },
+   "url": "https://cigre.org.br/blog/2026/10/06/cigre-sc-a1-international-colloquium-2027/",
+   "carlos": false,
+   "tema": {
+    "pt": "Quanto vale modernizar uma usina no mercado que vem aí",
+    "en": "What modernizing a plant is worth in the market ahead",
+    "es": "Cuánto vale modernizar una central en el mercado que viene"
+   }
+  },
+  {
+   "inicio": "2027-08-24",
+   "fim": "2027-08-26",
+   "nome": "Intersolar South America 2027",
+   "sub": {
+    "pt": "Feira e congresso de energia solar, armazenamento e hidrogênio, parte do The smarter E South America",
+    "en": "Solar, storage and hydrogen trade show and conference, part of The smarter E South America",
+    "es": "Feria y congreso de energía solar, almacenamiento e hidrógeno, parte de The smarter E South America"
+   },
+   "cidade": {
+    "pt": "São Paulo",
+    "en": "São Paulo",
+    "es": "São Paulo"
+   },
+   "url": "https://intersolar.net.br/",
+   "carlos": true,
+   "tema": {
+    "pt": "Solar com baterias: quando o projeto fecha a conta e como contratar",
+    "en": "Solar plus batteries: when the project pays off and how to contract it",
+    "es": "Solar con baterías: cuándo el proyecto cierra la cuenta y cómo contratarlo"
+   },
+   "papel": {
+    "pt": "Carlos Dornellas deve estar lá",
+    "en": "Carlos Dornellas expects to be there",
+    "es": "Carlos Dornellas debe estar allí"
+   }
+  },
+  {
+   "inicio": "2027-10-19",
+   "fim": "2027-10-21",
+   "nome": "Brazil Windpower 2027",
+   "sub": {
+    "pt": "Congresso e feira de energia eólica, 18ª edição",
+    "en": "Wind energy conference and trade show, 18th edition",
+    "es": "Congreso y feria de energía eólica, 18.ª edición"
+   },
+   "cidade": {
+    "pt": "São Paulo",
+    "en": "São Paulo",
+    "es": "São Paulo"
+   },
+   "url": "https://www.brazilwindpower.com.br/",
+   "carlos": false,
+   "tema": {
+    "pt": "Corte de geração e como reduzir a exposição da sua carteira",
+    "en": "Curtailment and how to reduce your portfolio's exposure",
+    "es": "Recorte de generación y cómo reducir la exposición de su cartera"
+   }
+  },
+  {
+   "inicio": "2027-10-24",
+   "fim": "2027-10-27",
+   "nome": "XXIX SNPTEE",
+   "sub": {
+    "pt": "Seminário Nacional de Produção e Transmissão de Energia Elétrica",
+    "en": "National Seminar on Electric Power Production and Transmission",
+    "es": "Seminario Nacional de Producción y Transmisión de Energía Eléctrica"
+   },
+   "cidade": {
+    "pt": "Foz do Iguaçu",
+    "en": "Foz do Iguaçu",
+    "es": "Foz do Iguaçu"
+   },
+   "url": "https://snptee.com.br/",
+   "carlos": true,
+   "tema": {
+    "pt": "Transmissão, armazenamento e a conta da integração das renováveis",
+    "en": "Transmission, storage and the cost of integrating renewables",
+    "es": "Transmisión, almacenamiento y el costo de integrar las renovables"
+   },
+   "papel": {
+    "pt": "Carlos Dornellas deve estar lá nas sessões de mercados e regulação",
+    "en": "Carlos Dornellas expects to attend the markets and regulation sessions",
+    "es": "Carlos Dornellas debe estar allí en las sesiones de mercados y regulación"
+   }
+  },
+  {
+   "inicio": "2027-11-08",
+   "fim": "2027-11-12",
+   "nome": "CIGRE International Symposium 2027",
+   "sub": {
+    "pt": "Redes do futuro: resiliência, inteligência e inovação para a transição energética",
+    "en": "Shaping the future of grids: resilience, intelligence and innovation for the energy transition",
+    "es": "Redes del futuro: resiliencia, inteligencia e innovación para la transición energética"
+   },
+   "cidade": {
+    "pt": "Bangkok (Tailândia)",
+    "en": "Bangkok (Thailand)",
+    "es": "Bangkok (Tailandia)"
+   },
+   "url": "https://www.cigre.org/article/GB/events/cigre-symposia/cigre-2027-international-symposium-in-bangkok-thailand-8-12-november-2027",
+   "carlos": true,
+   "papel": {
+    "pt": "Carlos Dornellas deve estar lá pelo comitê de Mercados e Regulação do CIGRE-Brasil",
+    "en": "Carlos Dornellas expects to be there for CIGRE Brazil's Markets and Regulation committee",
+    "es": "Carlos Dornellas debe estar allí por el comité de Mercados y Regulación del CIGRE-Brasil"
+   },
+   "tema": {
+    "pt": "Redes resilientes e o que elas exigem de planejamento e regulação no Brasil",
+    "en": "Resilient grids and what they demand of planning and regulation in Brazil",
+    "es": "Redes resilientes y lo que exigen de planificación y regulación en Brasil"
+   }
+  }
+ ]
+}
