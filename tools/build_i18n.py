@@ -288,7 +288,7 @@ T = [
 ('Revista Eletroevolução','Eletroevolução journal','Revista Eletroevolução'),
 (', entre outros artigos de 1997 a 2002',', among other papers from 1997 to 2002',', entre otros artículos de 1997 a 2002'),
 (' · vídeo</small>',' · video</small>',' · video</small>'),
-# insta strip
+# insta strip (a seção é gerada por tools/insta.py a partir de data/instagram.json: rode insta.py depois deste script)
 ('<h2>No Instagram</h2>','<h2>On Instagram</h2>','<h2>En Instagram</h2>'),
 ('Vídeos curtos sobre regulação e mercado. Siga ','Short videos on regulation and markets. Follow ','Videos cortos sobre regulación y mercado. Siga '),
 ('src="media/reels/','src="../media/reels/','src="../media/reels/'),

@@ -1,0 +1,23 @@
+{
+  "_leia": "Fonte da seção 'No Instagram' (PT/EN/ES). Edite aqui e rode: python3 tools/insta.py. Só links reais do @almaenergia.br. Novidades: as 3 mais recentes, da mais nova para a mais antiga. Vídeos: os atuais, sem tema repetido.",
+  "novidades": [
+    {"url": "https://www.instagram.com/p/DhF0oinjsbz/", "img": "media/novidades/2026-12-18.jpg", "data": {"pt": "18 dez. 2026", "en": "Dec. 18, 2026", "es": "18 dic. 2026"},
+     "titulo": {"pt": "Data centers, demanda flexível e corte de GD", "en": "Data centers, flexible demand and DG curtailment", "es": "Centros de datos, demanda flexible y recorte de GD"}},
+    {"url": "https://www.instagram.com/p/DhDPf5JDLYS/", "img": "media/novidades/2026-12-17.jpg", "data": {"pt": "17 dez. 2026", "en": "Dec. 17, 2026", "es": "17 dic. 2026"},
+     "titulo": {"pt": "Conta das baterias, subsídios de 2027 e Itaipu em queda", "en": "The battery bill, 2027 subsidies and a lower Itaipu tariff", "es": "La cuenta de las baterías, subsidios de 2027 e Itaipu a la baja"}},
+    {"url": "https://www.instagram.com/p/DhAsamiD-Ei/", "img": "media/novidades/2026-12-16.jpg", "data": {"pt": "16 dez. 2026", "en": "Dec. 16, 2026", "es": "16 dic. 2026"},
+     "titulo": {"pt": "GD pelo inversor, Tarifa Social com fôlego e varejo no radar", "en": "DG measured at the inverter, more time for the Social Tariff and retail on the radar", "es": "GD medida en el inversor, más plazo para la Tarifa Social y el minorista en el radar"}}
+  ],
+  "videos": [
+    {"url": "https://www.instagram.com/reel/DhEDHhiuaF0/", "img": "media/reels/curso.jpg", "tema": {"pt": "Curso", "en": "Course", "es": "Curso"},
+     "titulo": {"pt": "Energia no Brasil: onde está o dinheiro? Curso ao vivo para equipes e lideranças", "en": "Energy in Brazil: where is the money? A live course for teams and leaders", "es": "Energía en Brasil: ¿dónde está el dinero? Curso en vivo para equipos y líderes"}},
+    {"url": "https://www.instagram.com/reel/DhFvASaugmG/", "img": "media/reels/illuminatio-mmgd.jpg", "tema": {"pt": "Carteira de MMGD", "en": "Distributed generation portfolio", "es": "Cartera de GD"},
+     "titulo": {"pt": "Com a Illuminatio: diagnóstico de exposição da carteira de minigeração distribuída", "en": "With Illuminatio: an exposure diagnosis for distributed generation portfolios", "es": "Con Illuminatio: diagnóstico de exposición de la cartera de minigeneración distribuida"}},
+    {"url": "https://www.instagram.com/reel/DhFvPfouLAU/", "img": "media/reels/gd-subsidio.jpg", "tema": {"pt": "Subsídio da GD", "en": "DG subsidy", "es": "Subsidio de la GD"},
+     "titulo": {"pt": "Quem paga a conta do subsídio da geração distribuída? Cenários de transição para decidir", "en": "Who pays for the distributed generation subsidy? Transition scenarios to decide", "es": "¿Quién paga el subsidio de la generación distribuida? Escenarios de transición para decidir"}},
+    {"url": "https://www.instagram.com/reel/DhFvUlsuGm4/", "img": "media/reels/pdi.jpg", "tema": {"pt": "PD&I", "en": "R&D", "es": "I+D+i"},
+     "titulo": {"pt": "Inovação com universidade, sem virar papel: PD&I com escopo, parceiro e prazo", "en": "Innovation with universities that leaves the paper: R&D with scope, partner and timeline", "es": "Innovación con universidades que sale del papel: I+D+i con alcance, socio y plazo"}},
+    {"url": "https://www.instagram.com/reel/Dg8c4UmJoDv/", "img": "media/reels/cp43.jpg", "tema": {"pt": "Consulta Pública 43/2026", "en": "Public Consultation 43/2026", "es": "Consulta Pública 43/2026"},
+     "titulo": {"pt": "Contribuição conjunta à Consulta Pública 43/2026 da ANEEL, sobre geração compartilhada", "en": "Joint submission to ANEEL Public Consultation 43/2026 on shared generation", "es": "Contribución conjunta a la Consulta Pública 43/2026 de ANEEL sobre generación compartida"}}
+  ]
+}
