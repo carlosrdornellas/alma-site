@@ -37,7 +37,7 @@ TXT = {
 }
 CSS = (".agenda .evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:26px}"
        ".ev{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px}"
-       ".ev.eu{border-color:var(--green);box-shadow:inset 0 3px 0 var(--green)}"
+       ""
        ".ev .dt{font-family:Unbounded,sans-serif;font-size:15px;color:var(--orange);letter-spacing:.02em}"
        ".ev h3{font-size:17px;margin:0;line-height:1.3}.ev .sub{color:var(--soft);font-size:14px;margin:0}"
        ".ev .lc{font-size:14px;margin:0}.ev .lc::before{content:'\\1F4CD  '}"
@@ -47,8 +47,8 @@ CSS = (".agenda .evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(
        ".ev .ac .btn{font-size:14px;padding:9px 14px}.ev a.of{color:var(--soft);font-size:14px}"
        ".agenda .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}"
        ".agenda .cta p{margin:0;max-width:720px}.agenda .conf{color:var(--soft);font-size:12px;margin-top:14px}")
-CSS_MARK = "/*agenda-v3*/"
-OLD_CSS = re.compile(r"/\*agenda-v[12]\*/.*?(?=</style>)", re.S)
+CSS_MARK = "/*agenda-v4*/"
+OLD_CSS = re.compile(r"/\*agenda-v[123]\*/.*?(?=</style>)", re.S)
 JS = ("<script>(function(){var h=new Date().toISOString().slice(0,10),s=document.getElementById('agenda');"
       "if(!s)return;var v=0;s.querySelectorAll('.ev').forEach(function(c){if(c.dataset.fim<h)c.remove();"
       "else if(++v>12)c.remove();});if(!v)s.remove();})();</script>")
@@ -78,10 +78,6 @@ def card(ev, lang):
            f'<span class="dt">{e(quando(ev["inicio"], ev["fim"], lang))}</span>',
            f'<h3>{e(ev["nome"])}{'<span class="ast" aria-hidden="true">*</span>' if ev.get("carlos") is True else ""}</h3><p class="sub">{e(ev["sub"][lang])}</p>',
            f'<p class="lc">{e(ev["cidade"][lang])}</p>']
-    if eu:
-        cargo = f'<strong>{e(ev["cargo"][lang])}</strong> ' if ev.get("cargo") else ""
-        pp = f'<p class="pp">{cargo}{e(ev["papel"][lang])}.</p>' if ev.get("papel") else ""
-        out.append(pp)
     out.append(f'<p class="pt"><b>{x["pauta"]}</b> {e(ev["tema"][lang])}.</p><div class="ac">')
     if eu:
         out.append(f'<a class="btn p" href="{BOOK}" target="_blank" rel="noopener">{x["bt"]}</a>')
