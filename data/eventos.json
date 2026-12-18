@@ -63,14 +63,19 @@
    "url": "https://www.cigre.org/article/GB/events/cigre-symposia/cigre-symposium-2027-in-heidelberg-germany-april-27-30-2027",
    "carlos": true,
    "papel": {
-    "pt": "Carlos Dornellas deve estar lá com a delegação brasileira de Mercados e Regulação do CIGRE",
-    "en": "Carlos Dornellas expects to be there with CIGRE Brazil's Markets and Regulation delegation",
-    "es": "Carlos Dornellas debe estar allí con la delegación brasileña de Mercados y Regulación del CIGRE"
+    "pt": "deve estar lá com a delegação brasileira",
+    "en": "expects to be there with the Brazilian delegation",
+    "es": "debe estar allí con la delegación brasileña"
    },
    "tema": {
     "pt": "Lições internacionais de mercados e regulação aplicadas ao Brasil",
     "en": "International lessons on markets and regulation, applied to Brazil",
     "es": "Lecciones internacionales de mercados y regulación aplicadas a Brasil"
+   },
+   "cargo": {
+    "pt": "Carlos Dornellas, coordenador do Comitê de Estudo C5 – Mercados de Eletricidade e Regulação do CIGRE-Brasil,",
+    "en": "Carlos Dornellas, chair of CIGRE Brazil's Study Committee C5 – Electricity Markets and Regulation,",
+    "es": "Carlos Dornellas, coordinador del Comité de Estudio C5 – Mercados de Electricidad y Regulación del CIGRE-Brasil,"
    }
   },
   {
@@ -156,14 +161,19 @@
    "url": "https://www.sinrem.com.br/",
    "carlos": true,
    "papel": {
-    "pt": "Carlos Dornellas coordena o comitê de Mercados e Regulação que organiza o seminário",
-    "en": "Carlos Dornellas coordinates the Markets and Regulation committee that runs the seminar",
-    "es": "Carlos Dornellas coordina el comité de Mercados y Regulación que organiza el seminario"
+    "pt": "organiza o seminário",
+    "en": "organizes the seminar",
+    "es": "organiza el seminario"
    },
    "tema": {
     "pt": "O que a regulação de 2027 pede de quem gera, distribui e compra energia",
     "en": "What 2027 regulation asks of generators, distributors and buyers",
     "es": "Qué pide la regulación de 2027 a quien genera, distribuye y compra energía"
+   },
+   "cargo": {
+    "pt": "Carlos Dornellas, coordenador do Comitê de Estudo C5 – Mercados de Eletricidade e Regulação do CIGRE-Brasil,",
+    "en": "Carlos Dornellas, chair of CIGRE Brazil's Study Committee C5 – Electricity Markets and Regulation,",
+    "es": "Carlos Dornellas, coordinador del Comité de Estudio C5 – Mercados de Electricidad y Regulación del CIGRE-Brasil,"
    }
   },
   {
@@ -259,9 +269,14 @@
     "es": "Transmisión, almacenamiento y el costo de integrar las renovables"
    },
    "papel": {
-    "pt": "Carlos Dornellas deve estar lá nas sessões de mercados e regulação",
-    "en": "Carlos Dornellas expects to attend the markets and regulation sessions",
-    "es": "Carlos Dornellas debe estar allí en las sesiones de mercados y regulación"
+    "pt": "deve estar lá nas sessões de mercados e regulação",
+    "en": "expects to attend the markets and regulation sessions",
+    "es": "debe estar allí en las sesiones de mercados y regulación"
+   },
+   "cargo": {
+    "pt": "Carlos Dornellas, coordenador do Comitê de Estudo C5 – Mercados de Eletricidade e Regulação do CIGRE-Brasil,",
+    "en": "Carlos Dornellas, chair of CIGRE Brazil's Study Committee C5 – Electricity Markets and Regulation,",
+    "es": "Carlos Dornellas, coordinador del Comité de Estudio C5 – Mercados de Electricidad y Regulación del CIGRE-Brasil,"
    }
   },
   {
@@ -281,14 +296,19 @@
    "url": "https://www.cigre.org/article/GB/events/cigre-symposia/cigre-2027-international-symposium-in-bangkok-thailand-8-12-november-2027",
    "carlos": true,
    "papel": {
-    "pt": "Carlos Dornellas deve estar lá pelo comitê de Mercados e Regulação do CIGRE-Brasil",
-    "en": "Carlos Dornellas expects to be there for CIGRE Brazil's Markets and Regulation committee",
-    "es": "Carlos Dornellas debe estar allí por el comité de Mercados y Regulación del CIGRE-Brasil"
+    "pt": "deve estar lá representando o comitê brasileiro",
+    "en": "expects to be there representing the Brazilian committee",
+    "es": "debe estar allí representando al comité brasileño"
    },
    "tema": {
     "pt": "Redes resilientes e o que elas exigem de planejamento e regulação no Brasil",
     "en": "Resilient grids and what they demand of planning and regulation in Brazil",
     "es": "Redes resilientes y lo que exigen de planificación y regulación en Brasil"
+   },
+   "cargo": {
+    "pt": "Carlos Dornellas, coordenador do Comitê de Estudo C5 – Mercados de Eletricidade e Regulação do CIGRE-Brasil,",
+    "en": "Carlos Dornellas, chair of CIGRE Brazil's Study Committee C5 – Electricity Markets and Regulation,",
+    "es": "Carlos Dornellas, coordinador del Comité de Estudio C5 – Mercados de Electricidad y Regulación del CIGRE-Brasil,"
    }
   }
  ]

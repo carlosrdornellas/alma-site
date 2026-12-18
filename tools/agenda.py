@@ -42,12 +42,13 @@ CSS = (".agenda .evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(
        ".ev h3{font-size:17px;margin:0;line-height:1.3}.ev .sub{color:var(--soft);font-size:14px;margin:0}"
        ".ev .lc{font-size:14px;margin:0}.ev .lc::before{content:'\\1F4CD  '}"
        ".ev .tag{align-self:flex-start;background:var(--olive);color:var(--ink);font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}"
-       ".ev .pp{font-size:14px;margin:0}.ev .pt{font-size:14px;margin:4px 0 0;color:var(--soft)}.ev .pt b{color:var(--ink);font-weight:600}"
+       ".ev .pp{font-size:14px;margin:0}.ev .pp strong{color:var(--green);font-weight:600}.ev .pt{font-size:14px;margin:4px 0 0;color:var(--soft)}.ev .pt b{color:var(--ink);font-weight:600}"
        ".ev .ac{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}"
        ".ev .ac .btn{font-size:14px;padding:9px 14px}.ev a.of{color:var(--soft);font-size:14px}"
        ".agenda .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}"
        ".agenda .cta p{margin:0;max-width:720px}.agenda .conf{color:var(--soft);font-size:12px;margin-top:14px}")
-CSS_MARK = "/*agenda-v1*/"
+CSS_MARK = "/*agenda-v2*/"
+OLD_CSS = re.compile(r"/\*agenda-v1\*/.*?(?=</style>)", re.S)
 JS = ("<script>(function(){var h=new Date().toISOString().slice(0,10),s=document.getElementById('agenda');"
       "if(!s)return;var v=0;s.querySelectorAll('.ev').forEach(function(c){if(c.dataset.fim<h)c.remove();"
       "else if(++v>12)c.remove();});if(!v)s.remove();})();</script>")
@@ -78,7 +79,8 @@ def card(ev, lang):
            f'<h3>{e(ev["nome"])}</h3><p class="sub">{e(ev["sub"][lang])}</p>',
            f'<p class="lc">{e(ev["cidade"][lang])}</p>']
     if eu:
-        out.append(f'<span class="tag">{x["ali"]}</span><p class="pp">{e(ev["papel"][lang])}.</p>')
+        cargo = f'<strong>{e(ev["cargo"][lang])}</strong> ' if ev.get("cargo") else ""
+        out.append(f'<span class="tag">{x["ali"]}</span><p class="pp">{cargo}{e(ev["papel"][lang])}.</p>')
     out.append(f'<p class="pt"><b>{x["pauta"]}</b> {e(ev["tema"][lang])}.</p><div class="ac">')
     if eu:
         out.append(f'<a class="btn p" href="{BOOK}" target="_blank" rel="noopener">{x["bt"]}</a>')
@@ -113,6 +115,7 @@ def main():
         s, n = pat_nov.subn(lambda m: m.group(0) + "\n\n" + secao(d, lang), s, count=1)
         if n != 1:
             sys.exit("seção Novidades (#novidades) não encontrada em " + rel)
+        s = OLD_CSS.sub("", s)
         if CSS_MARK not in s:
             s = s.replace("</style>", CSS_MARK + CSS + "</style>", 1)
         open(p, "w", encoding="utf-8").write(s)
