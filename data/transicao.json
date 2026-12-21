@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-17T16:25Z",
+ "gerado": "2026-12-21T09:56Z",
  "kpis": [
   {
    "id": "renovaveis",
@@ -246,13 +246,63 @@
    "grupo": "acesso"
   },
   {
-   "origem": "base",
-   "conferido": "2026-12-17",
    "id": "tarifa_ipca",
-   "fonte": "IBGE",
-   "ref": "2026-11-01",
+   "dir": -1,
+   "serie": [
+    [
+     "2025-12-01",
+     8.05
+    ],
+    [
+     "2026-01-01",
+     22.9
+    ],
+    [
+     "2026-02-01",
+     5.57
+    ],
+    [
+     "2026-03-01",
+     5.25
+    ],
+    [
+     "2026-04-01",
+     5.88
+    ],
+    [
+     "2026-05-01",
+     5.6
+    ],
+    [
+     "2026-06-01",
+     4.15
+    ],
+    [
+     "2026-07-01",
+     4.41
+    ],
+    [
+     "2026-08-01",
+     0.73
+    ],
+    [
+     "2026-09-01",
+     -1.84
+    ],
+    [
+     "2026-10-01",
+     -1.4
+    ],
+    [
+     "2026-11-01",
+     -2.38
+    ]
+   ],
    "un": "p.p.",
    "nd": 1,
+   "tipo": "barra",
+   "fonte": "IBGE",
+   "ref": "2026-11-01",
    "valor": {
     "pt": "−2,4 p.p.",
     "en": "−2.4 pp",
@@ -278,16 +328,14 @@
     "en": "12 months through Nov 2026",
     "es": "12 meses hasta nov. 2026"
    },
+   "origem": "auto",
    "grupo": "tarifas"
   },
   {
-   "origem": "base",
-   "conferido": "2026-12-17",
    "id": "sobrecusto",
+   "dir": -1,
    "fonte": "IBGE e decreto do salário mínimo",
    "ref": "2026-11-01",
-   "un": "p.p.",
-   "nd": 1,
    "valor": {
     "pt": "−4,4 p.p.",
     "en": "−4.4 pp",
@@ -313,6 +361,7 @@
     "en": "12 months through Nov 2026",
     "es": "12 meses hasta nov. 2026"
    },
+   "origem": "auto",
    "grupo": "tarifas"
   },
   {
@@ -467,12 +516,13 @@
    "origem": "painel"
   }
  ],
- "erros": [],
+ "erros": [
+  "dec: StopIteration()",
+  "fec: StopIteration()"
+ ],
  "mantidos": [
   "domicilios",
   "tarifa_social",
-  "tarifa_ipca",
-  "sobrecusto",
   "dec",
   "fec"
  ],

@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-16T17:26Z",
+ "gerado": "2026-12-21T09:55Z",
  "kpis": [
   {
    "id": "pld",
@@ -647,18 +647,18 @@
     ],
     [
      "2026-12-01",
-     61.81
+     61.95
     ]
    ],
    "un": "%",
    "nd": 1,
    "tipo": "linha",
    "fonte": "ONS",
-   "ref": "2026-12-15",
+   "ref": "2026-12-19",
    "valor": {
-    "pt": "61,8%",
-    "en": "61.8%",
-    "es": "61,8%"
+    "pt": "61,9%",
+    "en": "61.9%",
+    "es": "61,9%"
    },
    "rotulo": {
     "pt": "Nível dos reservatórios do SIN",
@@ -666,9 +666,9 @@
     "es": "Nivel de los embalses del SIN"
    },
    "delta": {
-    "pt": "+17,1 p.p. sobre um ano antes",
-    "en": "+17.1 pp vs. a year earlier",
-    "es": "+17,1 p.p. sobre un año antes"
+    "pt": "+16,5 p.p. sobre um ano antes",
+    "en": "+16.5 pp vs. a year earlier",
+    "es": "+16,5 p.p. sobre un año antes"
    },
    "leitura": {
     "pt": "Água guardada é o principal motor do preço de curto prazo e das bandeiras.",
@@ -676,9 +676,9 @@
     "es": "El agua almacenada es el principal motor del precio de corto plazo y de las banderas."
    },
    "periodo": {
-    "pt": "15/12/2026",
-    "en": "Dec 15, 2026",
-    "es": "15/12/2026"
+    "pt": "19/12/2026",
+    "en": "Dec 19, 2026",
+    "es": "19/12/2026"
    },
    "grupo": "op"
   },
@@ -724,7 +724,7 @@
     ],
     [
      "2026-10-01",
-     209.9
+     134.9
     ],
     [
      "2026-11-01",
@@ -732,18 +732,18 @@
     ],
     [
      "2026-12-01",
-     133.9
+     331.9
     ]
    ],
    "un": "km",
    "nd": 0,
    "tipo": "barra",
    "fonte": "ONS",
-   "ref": "2026-12-12",
+   "ref": "2026-12-18",
    "valor": {
-    "pt": "197,1 mil km",
-    "en": "197.1k km",
-    "es": "197,1 mil km"
+    "pt": "197,2 mil km",
+    "en": "197.2k km",
+    "es": "197,2 mil km"
    },
    "rotulo": {
     "pt": "Linhas de transmissão em operação",
@@ -751,9 +751,9 @@
     "es": "Líneas de transmisión en operación"
    },
    "delta": {
-    "pt": "+8.062 km em 12 meses",
-    "en": "+8,062 km in 12 months",
-    "es": "+8.062 km en 12 meses"
+    "pt": "+8.185 km em 12 meses",
+    "en": "+8,185 km in 12 months",
+    "es": "+8.185 km en 12 meses"
    },
    "leitura": {
     "pt": "Rede que chega antes do gargalo reduz cortes e libera conexão de novos projetos.",
@@ -761,9 +761,9 @@
     "es": "Red que llega antes del cuello de botella reduce recortes y libera conexión."
    },
    "periodo": {
-    "pt": "até 12/12/2026",
-    "en": "through Dec 12, 2026",
-    "es": "hasta 12/12/2026"
+    "pt": "até 18/12/2026",
+    "en": "through Dec 18, 2026",
+    "es": "hasta 18/12/2026"
    },
    "grupo": "tr"
   },
@@ -926,62 +926,62 @@
    "serie": [
     [
      "2026-01-01",
-     50.26
+     50.42
     ],
     [
      "2026-02-01",
-     51.0
+     51.16
     ],
     [
      "2026-03-01",
-     51.89
+     52.05
     ],
     [
      "2026-04-01",
-     52.82
+     52.98
     ],
     [
      "2026-05-01",
-     53.65
+     53.82
     ],
     [
      "2026-06-01",
-     54.34
+     54.5
     ],
     [
      "2026-07-01",
-     54.98
+     55.16
     ],
     [
      "2026-08-01",
-     55.52
+     55.77
     ],
     [
      "2026-09-01",
-     55.91
+     56.21
     ],
     [
      "2026-10-01",
-     56.42
+     56.72
     ],
     [
      "2026-11-01",
-     56.55
+     56.99
     ],
     [
      "2026-12-01",
-     56.55
+     56.99
     ]
    ],
    "un": "GW",
    "nd": 1,
    "tipo": "linha",
    "fonte": "ANEEL",
-   "ref": "2026-12-16",
+   "ref": "2026-12-21",
    "valor": {
-    "pt": "56,5 GW",
-    "en": "56.5 GW",
-    "es": "56,5 GW"
+    "pt": "57,0 GW",
+    "en": "57.0 GW",
+    "es": "57,0 GW"
    },
    "rotulo": {
     "pt": "Micro e minigeração distribuída instalada",
@@ -989,9 +989,9 @@
     "es": "Micro y minigeneración distribuida instalada"
    },
    "delta": {
-    "pt": "7,4 GW conectados em 12 meses",
-    "en": "7.4 GW connected in 12 months",
-    "es": "7,4 GW conectados en 12 meses"
+    "pt": "7,6 GW conectados em 12 meses",
+    "en": "7.6 GW connected in 12 months",
+    "es": "7,6 GW conectados en 12 meses"
    },
    "leitura": {
     "pt": "Muda a curva de carga das distribuidoras e a divisão de custos entre consumidores.",
@@ -999,9 +999,9 @@
     "es": "Cambia la curva de carga de las distribuidoras y el reparto de costos entre consumidores."
    },
    "periodo": {
-    "pt": "16/12/2026",
-    "en": "Dec 16, 2026",
-    "es": "16/12/2026"
+    "pt": "21/12/2026",
+    "en": "Dec 21, 2026",
+    "es": "21/12/2026"
    },
    "grupo": "ger"
   },
@@ -1139,18 +1139,18 @@
     ],
     [
      "2026-12-01",
-     844.9
+     845.7
     ]
    ],
    "un": "R$/MWh",
    "nd": 0,
    "tipo": "linha",
    "fonte": "ANEEL",
-   "ref": "2026-12-16",
+   "ref": "2026-12-21",
    "valor": {
-    "pt": "R$ 845/MWh",
-    "en": "R$ 845/MWh",
-    "es": "R$ 845/MWh"
+    "pt": "R$ 846/MWh",
+    "en": "R$ 846/MWh",
+    "es": "R$ 846/MWh"
    },
    "rotulo": {
     "pt": "Tarifa residencial média, sem impostos",
@@ -1158,9 +1158,9 @@
     "es": "Tarifa residencial media, sin impuestos"
    },
    "delta": {
-    "pt": "+7,5% em 12 meses, média de 101 distribuidoras",
-    "en": "+7.5% in 12 months, average of 101 utilities",
-    "es": "+7,5% en 12 meses, promedio de 101 distribuidoras"
+    "pt": "+7,6% em 12 meses, média de 103 distribuidoras",
+    "en": "+7.6% in 12 months, average of 103 utilities",
+    "es": "+7,6% en 12 meses, promedio de 103 distribuidoras"
    },
    "leitura": {
     "pt": "Referência do custo cativo: base para comparar com o mercado livre e a geração própria.",
@@ -1168,9 +1168,9 @@
     "es": "Referencia del costo cautivo, para comparar con el mercado libre y la generación propia."
    },
    "periodo": {
-    "pt": "16/12/2026",
-    "en": "Dec 16, 2026",
-    "es": "16/12/2026"
+    "pt": "21/12/2026",
+    "en": "Dec 21, 2026",
+    "es": "21/12/2026"
    },
    "grupo": "dis"
   },
@@ -1328,20 +1328,6 @@
    "grupo": "dis"
   }
  ],
- "erros": [
-  "expansao: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
-  "mmgd: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
-  "leilao: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
-  "tarifa: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
-  "bandeira: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))",
-  "cde: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'))"
- ],
- "mantidos": [
-  "leilao",
-  "expansao",
-  "mmgd",
-  "tarifa",
-  "bandeira",
-  "cde"
- ]
+ "erros": [],
+ "mantidos": []
 }
